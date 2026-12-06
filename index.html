@@ -201,6 +201,7 @@ div.brand small { font-size:12px; margin-top:6px; }
 .bands span { color:var(--muted); }
 .pm { display:inline-block; font-family:var(--body); font-size:10.5px; font-weight:500; letter-spacing:.04em; color:#7A5C9E; background:linear-gradient(90deg,#F1E6FB,#FBEFF6); border:1px solid #E2D2F0; border-radius:999px; padding:2px 8px; vertical-align:4px; margin-left:6px; white-space:nowrap; }
 .tile .pm { margin:0; vertical-align:0; }
+.sess .n .pm { text-transform:none; vertical-align:1px; }
 body.paid .pm { display:none; }
 .shead { display:flex; justify-content:space-between; align-items:center; }
 .fav { width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.75); font-size:20px; line-height:1; cursor:pointer; color:#B07AA6; }
@@ -247,7 +248,7 @@ body.paid .pm { display:none; }
   <div class="menu">
     <button class="mi" type="button" data-go="s-favs" id="miFavs" hidden><span class="ic" style="background:#FBEAF2">❤️</span><span><b>Moje obľúbené</b><span class="d" id="favCount"></span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8">〰️</span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8">🌬️</span><span><b>Dýchanie</b><span class="pm">💎 Premium</span><span class="d">7 vedených dýchaní so zvukom. Appka ťa povedie nádychom aj výdychom.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8">🌬️</span><span><b>Dýchanie</b><span class="d">7 vedených dýchaní so zvukom. Hojdačka je zadarmo, ostatné sú Premium.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE">✦</span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC">🎛️</span><span><b>Vytvoriť vlastný program</b><span class="pm">💎 Premium</span><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2">📖</span><span><b>Vysvetlenie frekvencií</b><span class="d">Čo sú Hz, vlnenie a pásma a ako si zostaviť vlastný program.</span></span><span class="ch">›</span></button>
@@ -871,7 +872,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const S = SESSIONS[id], b = document.createElement('button');
     b.type = 'button'; b.className = 'sess';
     b.innerHTML = '<span class="n"></span><span class="p"></span><span class="b"></span><span class="m"></span>';
-    b.querySelector('.n').textContent = S.name; b.querySelector('.p').textContent = S.purpose; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = lenLabel(S.min);
+    b.querySelector('.n').textContent = S.name; b.querySelector('.p').textContent = S.purpose; if (id !== 'hojdacka') b.querySelector('.n').insertAdjacentHTML('beforeend', '<span class="pm">💎 Premium</span>'); else b.querySelector('.n').textContent = S.name + ' · zadarmo'; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = lenLabel(S.min);
     b.addEventListener('click', () => openSession(id, null, 's-breath')); list.appendChild(b);
   });
   let backTo = 'home';
