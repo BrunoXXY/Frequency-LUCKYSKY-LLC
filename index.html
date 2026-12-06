@@ -184,6 +184,8 @@ div.brand small { font-size:12px; margin-top:6px; }
 .res { text-align:center; display:flex; flex-direction:column; gap:6px; align-items:center; }
 .res .hz { font-family:var(--display); font-size:22px; color:var(--accent); }
 [hidden] { display:none !important; }
+.start { min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); justify-content:center; gap:18px; }
+.start .ask { margin:6px 0 10px; }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -193,27 +195,24 @@ div.brand small { font-size:12px; margin-top:6px; }
 <body>
 <main>
 
-<!-- ============ ÚVOD ============ -->
-<section class="screen intro" id="intro">
-  <div class="brand" style="font-family:var(--display);letter-spacing:.3em;padding-left:.3em;font-size:22px;color:#4A4450">shambala</div>
-  <h1>Pamätaj,<br><em>si energia</em></h1>
-  <div class="halo lg" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
-  <button class="primary" id="begin" type="button">Začať</button>
-  <p class="hint">Nadýchni sa. Si tu a teraz.</p>
-</section>
-
 <!-- ============ DOMOV ============ -->
-<section class="screen" id="home">
-  <div class="halo sm" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
+<section class="screen start" id="home">
+  <div class="halo" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
   <div class="brand">shambala<small>frequencies</small></div>
   <h1 class="ask">Ako sa dnes<br>cítiš?</h1>
   <div class="two">
     <button class="tile" id="goQuiz" type="button"><span class="ic">✦</span><b>Vytvor si frekvenciu</b><span>Podľa toho, ako sa práve cítiš</span></button>
     <button class="tile b2" id="goExplore" type="button"><span class="ic">≋</span><b>Preskúmaj appku</b><span>Frekvencie, dýchanie a viac</span></button>
   </div>
+</section>
+
+<!-- ============ PRESKÚMAJ ============ -->
+<section class="screen" id="explore">
+  <button class="back" id="backExplore" type="button">← Späť</button>
+  <h2>Preskúmaj</h2>
   <div class="week"><div class="t">Tvoj týždeň</div><div class="dots" id="dots"></div><div class="h" id="weekHint"></div></div>
   <div class="thought"><div class="t">Myšlienka dňa</div><q id="thought"></q></div>
-  <h3 class="sec-title" id="explore">Frekvencie</h3>
+  <h3 class="sec-title">Frekvencie</h3>
   <p class="lead">Pokojný tón s jemným vlnením. Zvoľ podľa toho, čo potrebuješ.</p>
   <div id="freqs" style="display:flex;flex-direction:column;gap:10px"></div>
   <h3 class="sec-title">Dýchanie so zvukom</h3>
@@ -710,7 +709,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     b.type = 'button'; b.className = 'sess';
     b.innerHTML = '<span class="n"></span><span class="p"></span><span class="b"></span><span class="m"></span>';
     b.querySelector('.n').textContent = S.name; b.querySelector('.p').textContent = S.purpose; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = lenLabel(S.min);
-    b.addEventListener('click', () => openSession(id)); list.appendChild(b);
+    b.addEventListener('click', () => openSession(id, null, 'explore')); list.appendChild(b);
   });
   let backTo = 'home';
   $('back').addEventListener('click', () => { if (playing || paused) endSession(); cur = null; show(backTo); });
@@ -974,7 +973,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function addDel() {
     if ($('bdel')) return;
     const d = document.createElement('button'); d.type = 'button'; d.className = 'linkbtn'; d.id = 'bdel'; d.textContent = 'Zmazať program'; d.style.color = '#B4584A';
-    d.addEventListener('click', () => { st.progs = st.progs.filter(p => p.id !== editId); save(); renderSaved(); d.remove(); show('home'); });
+    d.addEventListener('click', () => { st.progs = st.progs.filter(p => p.id !== editId); save(); renderSaved(); d.remove(); show('explore'); });
     $('bsave').after(d);
   }
   function renderSaved() {
@@ -984,14 +983,14 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
       b.innerHTML = '<span class="n">Vlastný</span><span class="p"></span><span class="b"></span><span class="m"></span>';
       b.querySelector('.p').textContent = S.name; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = S.purpose;
-      b.addEventListener('click', () => openSession(null, S, 'home'));
+      b.addEventListener('click', () => openSession(null, S, 'explore'));
       const e = document.createElement('button'); e.type = 'button'; e.className = 'del'; e.textContent = 'Upraviť'; e.style.fontSize = '11px';
       e.addEventListener('click', () => openBuild(P, P.id));
       r.appendChild(b); r.appendChild(e); box.appendChild(r);
     });
   }
   $('goBuild').addEventListener('click', () => openBuild());
-  $('backBuild').addEventListener('click', () => { renderSaved(); show('home'); });
+  $('backBuild').addEventListener('click', () => { renderSaved(); show('explore'); });
   $('addSeg').addEventListener('click', () => { const l = draft.segs[draft.segs.length - 1] || { L: 200, R: 206 }; draft.segs.push({ L: l.L, R: l.R, min: 5, glide: draft.segs.length ? 60 : 0 }); renderSegs(); });
   $('bname').addEventListener('input', () => { draft.name = $('bname').value.trim(); });
   $('bsave').addEventListener('click', () => {
@@ -1021,7 +1020,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
     b.innerHTML = '<span class="n"></span><span class="p"></span><span class="b"></span><span class="m"></span>';
     b.querySelector('.n').textContent = S.hz + ' Hz · ' + S.sub; b.querySelector('.p').textContent = S.name; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = lenLabel(S.min);
-    b.addEventListener('click', () => openSession(null, S, 'home')); fbox.appendChild(b);
+    b.addEventListener('click', () => openSession(null, S, 'explore')); fbox.appendChild(b);
   });
 
   // ---------- týždeň a myšlienka dňa
@@ -1043,8 +1042,8 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const THOUGHTS = ['Nie všetko musí byť vyriešené ešte dnes.', 'Dych je kotva, ktorú máš vždy pri sebe.', 'Spomaľ. Nič ti neujde.', 'Si presne tam, kde máš teraz byť.', 'Ticho nie je prázdne. Je plné odpovedí.', 'Aj malá chvíľa pokoja sa počíta.', 'Nemusíš nič. Stačí byť.', 'Pusti, čo už nepotrebuješ niesť.', 'Tvoje telo vie, ako sa upokojiť. Daj mu čas.', 'Jeden pomalý výdych mení viac, než si myslíš.', 'Buď k sebe taký láskavý ako k niekomu, koho máš rád.', 'Myšlienky sú oblaky. Ty si obloha.', 'Dnes stačí urobiť len ďalší krok.', 'Energia ide tam, kam ide tvoja pozornosť.'];
   { const n = new Date(), doy = Math.floor((n - new Date(n.getFullYear(), 0, 0)) / 864e5); $('thought').textContent = THOUGHTS[doy % THOUGHTS.length]; }
   renderWeek();
-  $('begin').addEventListener('click', () => show('home'));
-  $('goExplore').addEventListener('click', () => $('explore').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  $('backExplore').addEventListener('click', () => show('home'));
+  $('goExplore').addEventListener('click', () => { renderWeek(); show('explore'); });
 
   // ---------- dotazník → vlastná frekvencia
   const MOODS = [
@@ -1106,7 +1105,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   $('qBack').addEventListener('click', () => { if (qi > 0) { qi--; renderQuiz(); } else show('home'); });
   $('qNext').addEventListener('click', () => { if (qi < Q.length) { qi++; renderQuiz(); window.scrollTo(0, 0); } else openSession(null, profile(), 'home'); });
 
-  show('intro');
+  show('home');
 })();
 </script>
 </body>
