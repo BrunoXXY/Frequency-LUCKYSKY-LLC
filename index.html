@@ -247,7 +247,7 @@ body.paid .pm { display:none; }
   <div class="thought"><div class="t">Myšlienka dňa</div><q id="thought"></q></div>
   <div class="menu">
     <button class="mi" type="button" data-go="s-favs" id="miFavs" hidden><span class="ic" style="background:#FBEAF2">❤️</span><span><b>Moje obľúbené</b><span class="d" id="favCount"></span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8">〰️</span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8">〰️</span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie. Zadarmo do 30 minút.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8">🌬️</span><span><b>Dýchanie</b><span class="d">7 vedených dýchaní so zvukom. Hojdačka je zadarmo, ostatné sú Premium.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE">✦</span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC">🎛️</span><span><b>Vytvoriť vlastný program</b><span class="pm">💎 Premium</span><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
@@ -385,7 +385,7 @@ body.paid .pm { display:none; }
   </section>
 
   <section class="card" aria-labelledby="h-why">
-    <h4 id="h-why">Prečo takto a čo je za tým overené</h4>
+    <h4 id="h-why">Prečo práve takto</h4>
     <div id="why" style="display:flex;flex-direction:column;gap:10px"></div>
   </section>
 
@@ -958,7 +958,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const sb = $('sleep'); sb.innerHTML = ''; sb.hidden = $('sleepLbl').hidden = minOf(S) !== 0;
     [[0, 'Nikdy'], [15, '15 min'], [30, '30 min'], [60, '1 h'], [120, '2 h'], [480, '8 h']].forEach(([m, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String((st.sleep || 0) === m));
       c.addEventListener('click', () => { st.sleep = m; save(); armSleep(true); renderEdit(); }); sb.appendChild(c); });
-    LENGTHS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m); c.setAttribute('aria-pressed', String(minOf(S) === m));
+    LENGTHS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m) + (m === 0 || m > 30 ? ' 💎' : ''); c.setAttribute('aria-pressed', String(minOf(S) === m));
       c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); }); lens.appendChild(c); });
     const gb = $('guides'); gb.innerHTML = '';
     [['wave', 'Šum vlnenia'], ['tone', 'Jemný tón'], ['off', 'Bez zvuku']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(st.guide === k));
@@ -975,7 +975,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     slider('Tóny do uší', 'dva tóny, z ktorých vzniká vlnenie', () => st.toneLv, v => { st.toneLv = v; if (engine) engine.setTone(v); });
     slider('Vedenie dychu', 'šum alebo tón', () => st.breathLv, v => { st.breathLv = v; if (engine) engine.setBreath(v); });
     slider('Signály nádychu a výdychu', 'tón pri každej zmene', () => st.markLv, v => { st.markLv = v; if (engine) engine.setMarks(v); renderHear(); });
-    LAYERS.forEach(l => slider(l.label, 'zvuky prírody', () => lvOf(S, l.id), v => {
+    LAYERS.forEach(l => slider(l.label + ' 💎', 'zvuky prírody · Premium', () => lvOf(S, l.id), v => {
       st.lv[S.id] = Object.assign({}, st.lv[S.id], { [l.id]: v }); if (engine) { engine.setLayerLevel(l.id, v); if (v > 0) ensureLayer(l.id); } renderHear();
     }));
   }
@@ -1209,7 +1209,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     { id: 'f528', name: 'Energia', hz: 528, beat: [12, 16], min: 30, lv: { birds: 22, chimes: 0 }, blurb: 'Na ráno a nový štart. Jasný tón s vtákmi.', sub: 'Alfa → Beta' },
     { id: 'f440', name: 'Sústredenie', hz: 440, beat: [12, 14], min: 30, lv: { birds: 0, chimes: 0 }, blurb: 'Na prácu a učenie. Čistý tón bez rušenia.', sub: 'Beta' },
     { id: 'f432', name: 'Rovnováha', hz: 432, beat: [10, 10], min: 30, lv: { ocean: 28 }, blurb: 'Na celý deň. Harmonický tón s vlnami oceánu.', sub: 'Alfa' }
-  ].map(f => Object.assign({}, FREE, f, { purpose: f.hz + ' Hz', fl: f.hz, why: [['tr', 'Tón ' + f.hz + ' Hz. ' + NOTE]] }));
+  ].map(f => Object.assign({}, FREE, f, { purpose: f.hz + ' Hz', fl: f.hz, why: [['own', 'Tón ' + f.hz + ' Hz. ' + NOTE]] }));
   const fbox = $('freqs');
   FREQS.forEach(S => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
@@ -1282,11 +1282,11 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     if (T === 0) return { id: 'q_' + qa.mood + '_' + qa.when + '_inf', name: names[qa.mood], purpose: '∞', min: 0, fl: c, beat: [b0, b1], lv: lv,
       blurb: c + ' Hz · vlnenie ' + fmt(b0) + ' → ' + fmt(b1) + ' Hz · bez obmedzenia' + (B === FREE ? ' · len počúvanie' : ' · dýchanie ' + B.name),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
-      why: [['own', 'Zostavené podľa tvojich odpovedí: ' + M[2].toLowerCase() + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['tr', 'Tón ' + c + ' Hz. ' + NOTE]] };
+      why: [['own', 'Zostavené podľa tvojich odpovedí: ' + M[2].toLowerCase() + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tón ' + c + ' Hz. ' + NOTE]] };
     return { id: 'q_' + qa.mood + '_' + qa.when, name: names[qa.mood], purpose: T + ' min', min: T, fl: c, beat: [b0, segs[segs.length - 1].R - c], lv: lv, segs: segs,
       blurb: c + ' Hz · vlnenie ' + segs.map(s => fmt(s.R - s.L)).join(' → ') + ' Hz' + (B === FREE ? ' · len počúvanie' : ' · dýchanie ' + B.name),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
-      why: [['own', 'Zostavené podľa tvojich odpovedí: ' + M[2].toLowerCase() + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['tr', 'Tón ' + c + ' Hz. ' + NOTE]] };
+      why: [['own', 'Zostavené podľa tvojich odpovedí: ' + M[2].toLowerCase() + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tón ' + c + ' Hz. ' + NOTE]] };
   }
   function renderQuiz() {
     const done = qi >= Q.length;
