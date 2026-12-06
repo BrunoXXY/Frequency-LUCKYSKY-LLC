@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Shambala">
 <meta name="theme-color" content="#FBF8F4">
@@ -198,6 +199,17 @@ div.brand small { font-size:12px; margin-top:6px; }
 .bands div { display:grid; grid-template-columns:70px 72px 1fr; gap:8px; align-items:baseline; font-size:14px; }
 .bands b { font-family:var(--display); font-size:19px; font-weight:500; }
 .bands span { color:var(--muted); }
+.pm { display:inline-block; font-family:var(--body); font-size:10.5px; font-weight:500; letter-spacing:.04em; color:#7A5C9E; background:linear-gradient(90deg,#F1E6FB,#FBEFF6); border:1px solid #E2D2F0; border-radius:999px; padding:2px 8px; vertical-align:4px; margin-left:6px; white-space:nowrap; }
+.tile .pm { margin:0; vertical-align:0; }
+body.paid .pm { display:none; }
+.shead { display:flex; justify-content:space-between; align-items:center; }
+.fav { width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.75); font-size:20px; line-height:1; cursor:pointer; color:#B07AA6; }
+.fav[aria-pressed="true"] { background:#FBEAF2; border-color:#EBC3D9; }
+.inst { align-self:center; border:1px solid #E2D2F0; background:rgba(255,255,255,.8); color:var(--accent); border-radius:999px; padding:10px 16px; font:500 13.5px var(--body); cursor:pointer; }
+.isteps { display:flex; flex-direction:column; gap:12px; margin:0; padding:0; list-style:none; counter-reset:s; }
+.isteps li { display:flex; gap:12px; align-items:flex-start; font-size:15px; line-height:1.5; color:var(--text); }
+.isteps li::before { counter-increment:s; content:counter(s); flex:none; width:28px; height:28px; border-radius:50%; background:#EFE4F8; color:#7E62A0; display:grid; place-items:center; font-weight:600; font-size:13px; }
+.kbd { display:inline-block; border:1px solid #DCD2E2; background:#fff; border-radius:8px; padding:0 7px; font-size:13px; }
 [hidden] { display:none !important; }
 .start { min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); justify-content:center; gap:18px; }
 .start .ask { margin:6px 0 10px; }
@@ -217,9 +229,10 @@ div.brand small { font-size:12px; margin-top:6px; }
   <div class="brand">shambala<small>frequencies</small></div>
   <h1 class="ask">Ako sa dnes<br>cítiš?</h1>
   <div class="two">
-    <button class="tile" id="goQuiz" type="button"><span class="ic">✦</span><b>Vytvor si frekvenciu</b><span>Podľa toho, ako sa práve cítiš</span></button>
+    <button class="tile" id="goQuiz" type="button"><span class="ic">✦</span><b>Vytvor si frekvenciu</b><span class="pm">💎 Premium</span><span>Podľa toho, ako sa práve cítiš</span></button>
     <button class="tile b2" id="goExplore" type="button"><span class="ic">≋</span><b>Preskúmaj appku</b><span>Frekvencie, dýchanie a viac</span></button>
   </div>
+  <button class="inst" id="goInstall" type="button" hidden>📲 Pridaj si appku na plochu</button>
   <div style="flex:1"></div>
   <p class="fine">Užívaj si 7 dní Premium zdarma<br><a href="#" id="goTerms">Podmienky používania</a> · <a href="#" id="goPrivacy">Ochrana súkromia</a></p>
 </section>
@@ -232,13 +245,22 @@ div.brand small { font-size:12px; margin-top:6px; }
   <div class="week"><div class="t">Tvoj týždeň</div><div class="dots" id="dots"></div><div class="h" id="weekHint"></div></div>
   <div class="thought"><div class="t">Myšlienka dňa</div><q id="thought"></q></div>
   <div class="menu">
+    <button class="mi" type="button" data-go="s-favs" id="miFavs" hidden><span class="ic" style="background:#FBEAF2">❤️</span><span><b>Moje obľúbené</b><span class="d" id="favCount"></span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8">〰️</span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8">🌬️</span><span><b>Dýchanie</b><span class="d">7 vedených dýchaní so zvukom. Appka ťa povedie nádychom aj výdychom.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE">✦</span><span><b>Vlastná frekvencia</b><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC">🎛️</span><span><b>Vytvoriť vlastný program</b><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8">🌬️</span><span><b>Dýchanie</b><span class="pm">💎 Premium</span><span class="d">7 vedených dýchaní so zvukom. Appka ťa povedie nádychom aj výdychom.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE">✦</span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC">🎛️</span><span><b>Vytvoriť vlastný program</b><span class="pm">💎 Premium</span><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2">📖</span><span><b>Vysvetlenie frekvencií</b><span class="d">Čo sú Hz, vlnenie a pásma a ako si zostaviť vlastný program.</span></span><span class="ch">›</span></button>
   </div>
   <footer class="foot">Lucky Sky LLC</footer>
+</section>
+
+<!-- ============ OBĽÚBENÉ ============ -->
+<section class="screen" id="s-favs">
+  <button class="back" data-back="explore" type="button">← Späť</button>
+  <h2>Moje obľúbené</h2>
+  <p class="lead">Všetko, čo si si označil srdiečkom. Spustíš jedným ťuknutím.</p>
+  <div id="favs" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
 
 <!-- ============ FREKVENCIE ============ -->
@@ -290,6 +312,24 @@ div.brand small { font-size:12px; margin-top:6px; }
   <section class="card learn"><h4>Pri počúvaní</h4><p>Hlasitosť nechaj nízku a príjemnú. Nepočúvaj počas šoférovania ani pri práci, ktorá vyžaduje plnú pozornosť.</p></section>
 </section>
 
+<!-- ============ NÁVOD: PRIDAŤ NA PLOCHU ============ -->
+<section class="screen" id="install">
+  <button class="back" data-back="home" type="button">← Späť</button>
+  <h2>Pridaj si Shambalu na plochu</h2>
+  <p class="lead">Budeš ju mať ako appku: jedným ťuknutím, na celú obrazovku a s tvojimi uloženými programami.</p>
+  <section class="card"><h4>iPhone</h4><ol class="isteps">
+    <li><span>Otvor túto stránku v <b>Safari</b>.</span></li>
+    <li><span>Ťukni na <span class="kbd">Zdieľať</span> (štvorček so šípkou hore). Na novších iPhonoch je pod <span class="kbd">•••</span> vpravo dole.</span></li>
+    <li><span>Posuň sa nižšie a ťukni na <span class="kbd">Pridať na plochu</span>.</span></li>
+    <li><span>Ťukni na <span class="kbd">Pridať</span>. Ikona Shambala je na ploche.</span></li></ol></section>
+  <section class="card"><h4>Android</h4><ol class="isteps">
+    <li><span>Otvor túto stránku v <b>Chrome</b>.</span></li>
+    <li><span>Ťukni na <span class="kbd">⋮</span> vpravo hore.</span></li>
+    <li><span>Vyber <span class="kbd">Pridať na plochu</span> alebo <span class="kbd">Inštalovať aplikáciu</span>.</span></li>
+    <li><span>Potvrď. Ikona Shambala je na ploche.</span></li></ol></section>
+  <p class="fine">Odteraz otváraj Shambalu cez ikonu na ploche.</p>
+</section>
+
 <!-- ============ PODMIENKY ============ -->
 <section class="screen" id="terms">
   <button class="back" data-back="home" type="button">← Späť</button>
@@ -310,7 +350,7 @@ div.brand small { font-size:12px; margin-top:6px; }
 
 <!-- ============ RELÁCIA ============ -->
 <section class="screen" id="sess">
-  <button class="back" id="back" type="button">← Späť</button>
+  <div class="shead"><button class="back" id="back" type="button">← Späť</button><button class="fav" id="fav" type="button" aria-pressed="false" aria-label="Pridať do obľúbených">♡</button></div>
   <div>
     <h2 id="sName"></h2>
     <p class="lead" id="sBlurb"></p>
@@ -353,6 +393,8 @@ div.brand small { font-size:12px; margin-top:6px; }
     <h4 id="h-edit">Upraviť</h4>
     <div class="row" id="lensLbl"><div class="l"><label>Dĺžka relácie</label><span>vyber pred spustením</span></div></div>
     <div class="chips" id="lens" role="group" aria-label="Dĺžka relácie"></div>
+    <div class="row" id="sleepLbl"><div class="l"><label>Vypnúť po</label><span>na konci sa zvuk pomaly stíši</span></div></div>
+    <div class="chips" id="sleep" role="group" aria-label="Časovač vypnutia"></div>
     <div class="row"><div class="l"><label>Vedenie dychu</label><span>čo ti hovorí nádych a výdych</span></div></div>
     <div class="chips" id="guides" role="group" aria-label="Vedenie dychu"></div>
     <div id="sliders" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -777,6 +819,11 @@ class Engine {
       G.setValueAtTime(0, a); G.linearRampToValueAtTime(PK, a + 0.03); G.linearRampToValueAtTime(0, a + d);
     }
   }
+  setSleep(tAbs) {   // časovač pri ∞: posledných 90 s plynulé stíšenie
+    const g = this.master.gain, now = this.ctx.currentTime, from = Math.max(now, this.t0);
+    g.cancelScheduledValues(from); g.setValueAtTime(0.8, from);
+    if (tAbs) { const a = Math.max(from + 0.1, tAbs - 90); g.setValueAtTime(0.8, a); g.linearRampToValueAtTime(0, tAbs); }
+  }
   setMarks(v) { this.o.markLv = v; this.markLvl.gain.setTargetAtTime(v / 100, this.ctx.currentTime, 0.05); }
   extend() { extendTimeline(this.tl, this.S, EXT_CHUNK); this.scheduleGuide(this.ctx.currentTime); this.scheduleMarks(this.ctx.currentTime); }
   stop() {
@@ -805,7 +852,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const $ = id => document.getElementById(id);
   const audio = $('audio');
   const KEY = 'stastie2';
-  let st = { lvv: 2, toneLv: 70, breathLv: 7, markLv: 6, guide: 'wave', spk: false, mix: false, min: {}, lv: {}, progs: [], days: {} };
+  let st = { lvv: 2, toneLv: 70, breathLv: 7, markLv: 6, guide: 'wave', spk: false, mix: false, sleep: 0, favs: [], min: {}, lv: {}, progs: [], days: {} };
   try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') st = Object.assign(st, sv, { min: Object.assign({}, sv.min || {}), lv: Object.assign({}, sv.lv || {}) }); if (sv.lvv !== 2) { st.lvv = 2; st.breathLv = 7; st.markLv = 6; } if (!Array.isArray(st.progs)) st.progs = []; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const fmt = v => String(Math.round(v * 10) / 10).replace('.', ',');
@@ -840,7 +887,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     cur = S || SESSIONS[id]; finishedFlag = false; backTo = from || 'home';
     $('sName').textContent = cur.name + ' · ' + cur.purpose;
     $('sBlurb').textContent = cur.blurb;
-    renderPlan(); renderWhy(); renderEdit(); renderModes(); renderHear(); drawIdle(); setBtn(); idleStatus();
+    renderPlan(); renderWhy(); renderEdit(); renderModes(); renderHear(); drawIdle(); setBtn(); idleStatus(); renderFav();
     show('sess');
   }
   function playMsg() { return st.mix ? 'Hrá spolu s tvojou hudbou. Nechaj appku otvorenú, obrazovka ostane svietiť.' : 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; }
@@ -854,13 +901,20 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     m.appendChild(x);
   }
   function segLine(s) { const b = Math.abs(s.R - s.L); return fmt(s.L) + ' / ' + fmt(s.R) + ' Hz, vlnenie ' + fmt(b) + ' Hz (' + bandOf(b) + ')'; }
+  let sleepAt = 0;
+  function armSleep(fromNow) {
+    if (!engine || !actx) { sleepAt = 0; return; }
+    if (engine.finite || !st.sleep) { sleepAt = 0; if (!engine.finite) engine.setSleep(0); return; }
+    sleepAt = (fromNow ? Math.max(actx.currentTime, engine.t0) : engine.t0) + st.sleep * 60; engine.setSleep(sleepAt);
+  }
+  function isFree(S) { return !!(S.core && S.core.length === 1 && S.core[0].length === 1 && S.core[0][0][4] && S.core[0][0][1] === 10); }
   function renderPlan() {
     if (cur.segs) {
       const ol = $('plan'); ol.innerHTML = '';
       cur.segs.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = fmt(s.min) + ' min:'; li.querySelector('span').textContent = (i > 0 && s.glide > 0 ? 'plynulý prechod ' + fmt(s.glide) + ' s, potom ' : '') + segLine(s) + '.'; ol.appendChild(li); });
       $('how').textContent = 'Ako dýchať: ' + cur.how; return;
     }
-    if (cur.core === FREE.core) {
+    if (isFree(cur)) {
       const ol = $('plan'); ol.innerHTML = ''; const li = document.createElement('li');
       li.textContent = 'Celý čas: tón ' + cur.fl + ' Hz, vlnenie sa plynulo mení z ' + fmt(cur.beat[0]) + ' na ' + fmt(cur.beat[1]) + ' Hz (' + bandOf(cur.beat[1]) + '). Na konci sa zvuk pomaly stíši.';
       ol.appendChild(li); $('how').textContent = 'Ako dýchať: ' + cur.how; return;
@@ -901,6 +955,9 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function renderEdit() {
     const S = cur, lens = $('lens'); lens.innerHTML = '';
     lens.hidden = $('lensLbl').hidden = !!S.segs;
+    const sb = $('sleep'); sb.innerHTML = ''; sb.hidden = $('sleepLbl').hidden = minOf(S) !== 0;
+    [[0, 'Nikdy'], [15, '15 min'], [30, '30 min'], [60, '1 h'], [120, '2 h'], [480, '8 h']].forEach(([m, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String((st.sleep || 0) === m));
+      c.addEventListener('click', () => { st.sleep = m; save(); armSleep(true); renderEdit(); }); sb.appendChild(c); });
     LENGTHS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m); c.setAttribute('aria-pressed', String(minOf(S) === m));
       c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); }); lens.appendChild(c); });
     const gb = $('guides'); gb.innerHTML = '';
@@ -983,6 +1040,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const S = cur, lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
     engine = new Engine(actx, dest, S, { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs }).start();
     LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
+    armSleep(false);
     playing = true; paused = false; finishedFlag = false; setBtn(); meta();
     $('status').textContent = playMsg();
     renderPlan(); renderHear(); kick();
@@ -990,12 +1048,14 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function pause() { if (!actx) return; actx.suspend(); audio.pause(); wake(false); paused = true; setBtn(); $('status').textContent = 'Pozastavené.'; }
   function resume() { if (!actx) return; actx.resume(); applySession(); playKeep(); wake(true); paused = false; setBtn(); $('status').textContent = 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; kick(); }
   function endSession() {
+    sleepAt = 0;
     if (engine) { engine.stop(); engine = null; }
     if (actx && actx.state === 'suspended') actx.resume();
     audio.pause(); wake(false);
     playing = false; paused = false; setBtn(); drawIdle(); $('status').textContent = 'Ukončené.';
   }
   function finished() {
+    sleepAt = 0;
     if (engine) { engine.stop(); engine = null; }
     audio.pause(); wake(false);
     playing = false; paused = false; finishedFlag = true; setBtn(); drawIdle(); $('status').textContent = 'Relácia skončila. Pomaly otvor oči a daj si chvíľu, kým vstaneš.';
@@ -1008,6 +1068,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const rel = actx.currentTime - engine.t0;
     if (rel > 180) markToday();
     if (engine.finite && actx.currentTime > engine.tEnd) { finished(); return; }
+    if (sleepAt && actx.currentTime >= sleepAt) { finished(); return; }
     if (!engine.finite && rel > engine.tl.total - EXT_AHEAD) engine.extend();
     if (actx.state === 'interrupted' || (actx.state === 'suspended' && !paused)) { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
   }
@@ -1023,9 +1084,9 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const kind = ph.free ? 'free' : ph.e1 > ph.e0 + 1e-6 ? 'in' : ph.e1 < ph.e0 - 1e-6 ? 'out' : ph.e0 > 0.5 ? 'hold' : 'rest', C = RING[kind];
     bcircle.style.setProperty('--ring', C[0]); bcircle.style.setProperty('--glow', C[1]);
     blabel.textContent = (ph.label === 'Napni telo' || ph.label === 'Voľne dýchaj') ? ph.label : '';
-    bcount.textContent = ph.dur >= 3 && !(ph.free && cur.core === FREE.core) ? String(Math.max(1, Math.ceil(ph.dur - (rel - ph.start)))) : '';
+    bcount.textContent = ph.dur >= 3 && !(ph.free && isFree(cur)) ? String(Math.max(1, Math.ceil(ph.dur - (rel - ph.start)))) : '';
     stagesBox.childNodes.forEach(s => s.dataset.on = s.dataset.k === ph.stage ? '1' : '0');
-    $('remain').textContent = engine.finite ? 'Zostáva ' + mmss(engine.dur - rel) : 'Uplynulo ' + mmss(rel);
+    $('remain').textContent = engine.finite ? 'Zostáva ' + mmss(engine.dur - rel) : sleepAt ? 'Vypne sa o ' + mmss(sleepAt - actx.currentTime) : 'Uplynulo ' + mmss(rel);
     $('attn').textContent = (cur.attn && ph.stage === 'core') ? cur.attn[Math.floor(Math.max(0, rel) / 300) % cur.attn.length] : '';
     raf = requestAnimationFrame(draw);
   }
@@ -1249,6 +1310,36 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   $('goQuiz').addEventListener('click', () => { qi = 0; qa = {}; quizFrom = 'home'; renderQuiz(); show('quiz'); });
   $('qBack').addEventListener('click', () => { if (qi > 0) { qi--; renderQuiz(); } else show(quizFrom); });
   $('qNext').addEventListener('click', () => { if (qi < Q.length) { qi++; renderQuiz(); window.scrollTo(0, 0); } else { st.spk = qa.out === 'spk'; save(); openSession(null, profile(), quizFrom); } });
+
+  // ---------- obľúbené
+  if (!Array.isArray(st.favs)) st.favs = [];
+  const isFav = S => st.favs.some(f => f.id === S.id);
+  function renderFav() { const on = !!cur && isFav(cur); $('fav').textContent = on ? '♥' : '♡'; $('fav').setAttribute('aria-pressed', String(on)); $('fav').setAttribute('aria-label', on ? 'Odobrať z obľúbených' : 'Pridať do obľúbených'); }
+  $('fav').addEventListener('click', () => {
+    if (!cur) return;
+    if (isFav(cur)) st.favs = st.favs.filter(f => f.id !== cur.id);
+    else st.favs.unshift(JSON.parse(JSON.stringify(cur)));
+    save(); renderFav(); renderFavs();
+  });
+  function renderFavs() {
+    const box = $('favs'); box.innerHTML = '';
+    $('miFavs').hidden = !st.favs.length;
+    $('favCount').textContent = st.favs.length === 1 ? '1 obľúbená vec, spustíš jedným ťuknutím.' : st.favs.length + (st.favs.length < 5 ? ' obľúbené' : ' obľúbených') + ', spustíš jedným ťuknutím.';
+    st.favs.forEach(S => {
+      const r = document.createElement('div'); r.className = 'srow';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
+      b.innerHTML = '<span class="n">♥ Obľúbené</span><span class="p"></span><span class="b"></span><span class="m"></span>';
+      b.querySelector('.p').textContent = S.name; b.querySelector('.b').textContent = S.blurb || S.purpose || ''; b.querySelector('.m').textContent = lenLabel(minOf(S));
+      b.addEventListener('click', () => openSession(null, S, 's-favs'));
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = 'Odobrať'; d.style.fontSize = '11px';
+      d.addEventListener('click', () => { st.favs = st.favs.filter(f => f.id !== S.id); save(); renderFavs(); });
+      r.appendChild(b); r.appendChild(d); box.appendChild(r);
+    });
+  }
+  renderFavs();
+  { let sa = false; try { sa = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+    $('goInstall').hidden = sa; $('goInstall').addEventListener('click', () => show('install')); }
+  if (st.paid) document.body.classList.add('paid');
 
   show('home');
 })();
