@@ -688,7 +688,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const $ = id => document.getElementById(id);
   const audio = $('audio');
   const KEY = 'stastie2';
-  let st = { lvv: 2, toneLv: 70, breathLv: 7, markLv: 6, guide: 'wave', spk: false, min: {}, lv: {}, progs: [], days: {} };
+  let st = { lvv: 2, toneLv: 70, breathLv: 7, markLv: 6, guide: 'wave', spk: false, mix: false, min: {}, lv: {}, progs: [], days: {} };
   try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') st = Object.assign(st, sv, { min: Object.assign({}, sv.min || {}), lv: Object.assign({}, sv.lv || {}) }); if (sv.lvv !== 2) { st.lvv = 2; st.breathLv = 7; st.markLv = 6; } if (!Array.isArray(st.progs)) st.progs = []; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const fmt = v => String(Math.round(v * 10) / 10).replace('.', ',');
@@ -726,11 +726,15 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     renderPlan(); renderWhy(); renderEdit(); renderModes(); renderHear(); drawIdle(); setBtn(); idleStatus();
     show('sess');
   }
-  function idleStatus() { $('status').textContent = st.spk ? 'Hrá z reproduktora aj do slúchadiel. Stlač Spustiť.' : 'Nasaď si slúchadlá. Bez nich sa dva tóny nespoja.'; }
+  function playMsg() { return st.mix ? 'Hrá spolu s tvojou hudbou. Nechaj appku otvorenú, obrazovka ostane svietiť.' : 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; }
+  function idleStatus() { $('status').textContent = st.mix ? 'Najprv pusti hudbu v Spotify, potom sa vráť sem a stlač Spustiť.' : st.spk ? 'Hrá z reproduktora aj do slúchadiel. Stlač Spustiť.' : 'Nasaď si slúchadlá. Bez nich sa dva tóny nespoja.'; }
   function renderModes() {
     const m = $('modes'); m.innerHTML = '';
     [[false, '🎧 So slúchadlami'], [true, '🔈 Bez slúchadiel']].forEach(([v, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(st.spk === v));
       c.addEventListener('click', () => { st.spk = v; save(); if (engine) engine.setSpeaker(v); renderModes(); renderHear(); if (!playing) idleStatus(); }); m.appendChild(c); });
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'chip'; x.textContent = '🎵 Spolu so Spotify'; x.setAttribute('aria-pressed', String(st.mix));
+    x.addEventListener('click', () => { st.mix = !st.mix; save(); applySession(); if (playing && !paused) { playKeep(); wake(st.mix); $('status').textContent = playMsg(); } else if (!playing) idleStatus(); renderModes(); });
+    m.appendChild(x);
   }
   function segLine(s) { const b = Math.abs(s.R - s.L); return fmt(s.L) + ' / ' + fmt(s.R) + ' Hz, vlnenie ' + fmt(b) + ' Hz (' + bandOf(b) + ')'; }
   function renderPlan() {
@@ -815,10 +819,23 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     bcircle.style.transform = 'scale(.55)'; bcircle.style.removeProperty('--ring'); bcircle.style.removeProperty('--glow'); blabel.textContent = finishedFlag ? 'Hotovo' : 'Pripravené'; bcount.textContent = ''; $('remain').textContent = ''; $('attn').textContent = '';
     stagesBox.childNodes.forEach(s => s.dataset.on = '0');
   }
+  // hrať spolu s hudbou (Spotify): iPhone zvuky zmieša, appka musí ostať otvorená, preto držíme obrazovku zapnutú
+  function applySession() { try { if (navigator.audioSession) navigator.audioSession.type = st.mix ? 'ambient' : 'playback'; } catch (e) {} }
+  let wl = null;
+  async function wake(on) {
+    try {
+      if (on && st.mix && 'wakeLock' in navigator && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); }
+      else if (!on && wl) { const w = wl; wl = null; await w.release(); }
+    } catch (e) {}
+  }
+  function playKeep() { if (st.mix) { audio.pause(); return; } const pl = audio.play(); if (pl && pl.catch) pl.catch(() => {}); }
   function ensureCtx() {
+    applySession();
     if (!actx) {
       const C = window.AudioContext || window.webkitAudioContext;
-      actx = new C(); dest = actx.createMediaStreamDestination(); audio.srcObject = dest.stream;
+      // zvuk ide priamo do reproduktora s väčšou rezervou (menej praskania); tichá slučka v <audio> drží prehrávanie pri zamknutí
+      try { actx = new C({ latencyHint: 'playback' }); } catch (e) { actx = new C(); }
+      dest = actx.destination; audio.src = 'audio/silence.wav'; audio.loop = true;
     }
     if (actx.state !== 'running') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
   }
@@ -845,25 +862,25 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   }
   async function startSession() {
     ensureCtx();
-    const pl = audio.play(); if (pl && pl.catch) pl.catch(() => {});
+    playKeep(); wake(true);
     const S = cur, lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
     engine = new Engine(actx, dest, S, { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs }).start();
     LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
     playing = true; paused = false; finishedFlag = false; setBtn(); meta();
-    $('status').textContent = 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.';
+    $('status').textContent = playMsg();
     renderPlan(); renderHear(); kick();
   }
-  function pause() { if (!actx) return; actx.suspend(); audio.pause(); paused = true; setBtn(); $('status').textContent = 'Pozastavené.'; }
-  function resume() { if (!actx) return; actx.resume(); const pl = audio.play(); if (pl && pl.catch) pl.catch(() => {}); paused = false; setBtn(); $('status').textContent = 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; kick(); }
+  function pause() { if (!actx) return; actx.suspend(); audio.pause(); wake(false); paused = true; setBtn(); $('status').textContent = 'Pozastavené.'; }
+  function resume() { if (!actx) return; actx.resume(); applySession(); playKeep(); wake(true); paused = false; setBtn(); $('status').textContent = 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; kick(); }
   function endSession() {
     if (engine) { engine.stop(); engine = null; }
     if (actx && actx.state === 'suspended') actx.resume();
-    audio.pause();
+    audio.pause(); wake(false);
     playing = false; paused = false; setBtn(); drawIdle(); $('status').textContent = 'Ukončené.';
   }
   function finished() {
     if (engine) { engine.stop(); engine = null; }
-    audio.pause();
+    audio.pause(); wake(false);
     playing = false; paused = false; finishedFlag = true; setBtn(); drawIdle(); $('status').textContent = 'Relácia skončila. Pomaly otvor oči a daj si chvíľu, kým vstaneš.';
   }
   playBtn.addEventListener('click', () => { if (!cur) return; if (!playing) startSession(); else if (paused) resume(); else pause(); });
@@ -896,7 +913,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     raf = requestAnimationFrame(draw);
   }
   function kick() { if (!raf) raf = requestAnimationFrame(draw); }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickPlay(); kick(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickPlay(); kick(); if (playing && !paused) wake(true); } });
 
   // ---------- vlastný program
   const DEF = () => ({ name: '', breath: 'free', segs: [{ L: 200, R: 203, min: 2, glide: 0 }, { L: 406, R: 400, min: 8, glide: 60 }, { L: 800, R: 813, min: 5, glide: 60 }] });
