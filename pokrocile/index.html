@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Šťastie">
 <meta name="theme-color" content="#0a1124">
-<title>Shambala Frequencies · pokročilé</title>
+<title>Generátor Šťastia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -132,14 +132,13 @@ details ul { margin: 6px 0 0; padding-left: 18px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})});</script>
 </head>
 <body>
 <main>
-  <h1>Shambala Frequencies</h1>
-  <a href="../" style="display:block;margin:0 2px 2px;padding:12px 14px;border:1px solid var(--accent);border-radius:14px;color:var(--accent);font-size:14px;text-decoration:none">← Späť na jednoduchú verziu</a>
+  <h1>Generátor Šťastia</h1>
   <section class="card info" aria-labelledby="h-how">
     <h2 id="h-how">Svet, ktorý kmitá</h2>
     <p>Zastav sa na chvíľu a započúvaj sa. Zvuk, ktorý počuješ, je kmitanie vzduchu, ktoré tvoje ucho premení na tón. Počet kmitov za sekundu sa volá frekvencia a meria sa v hertzoch (Hz). Ucho dospelého človeka počuje zhruba od 20 do 20 000 Hz.</p>
@@ -695,7 +694,7 @@ function measureTone(p) {
   function meta() {
     if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: 'Shambala Frequencies', artist: 'L ' + fmt(st.fl) + ' Hz · P ' + fmt(effR()) + ' Hz' });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: 'Generátor Šťastia', artist: 'L ' + fmt(st.fl) + ' Hz · P ' + fmt(effR()) + ' Hz' });
       navigator.mediaSession.setActionHandler('play', () => audio.play().catch(() => {}));
       navigator.mediaSession.setActionHandler('pause', () => audio.pause());
       navigator.mediaSession.setActionHandler('stop', () => audio.pause());
