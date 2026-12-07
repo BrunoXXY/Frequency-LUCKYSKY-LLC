@@ -253,6 +253,14 @@ body.paid .pm { display:none; }
 .card h4 { margin-bottom:2px; }
 .sess .n { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
 .sess .n .pm { margin:0; }
+#splash { position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:radial-gradient(120% 60% at 50% -10%, rgba(232,214,246,.7), rgba(251,248,244,0) 60%), radial-gradient(80% 40% at 100% 100%, rgba(250,226,206,.45), rgba(251,248,244,0) 70%), #FBF8F4; transition:opacity .9s ease, visibility .9s; cursor:pointer; }
+#splash.out { opacity:0; visibility:hidden; }
+#splash .halo { width:250px; height:236px; margin:0 auto 6px; animation:spIn 1.2s ease both; }
+#splash .halo img { width:150px; }
+#splash .brand { animation:spIn 1.2s .25s ease both; }
+#splash .sq { font-family:var(--display); font-size:34px; line-height:1.15; color:var(--text); margin-top:34px; animation:spIn 1.2s .6s ease both; }
+#splash .sq em { font-style:italic; font-weight:400; }
+@keyframes spIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 [hidden] { display:none !important; }
 .start { min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); justify-content:center; gap:18px; }
 .start .ask { margin:6px 0 10px; }
@@ -263,6 +271,11 @@ body.paid .pm { display:none; }
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </head>
 <body>
+<div id="splash" role="presentation" aria-hidden="true">
+  <div class="halo"><i class="aura"></i><img src="img/figure.png" alt=""></div>
+  <div class="brand">shambala<small>frequencies</small></div>
+  <div class="sq">Remember,<br><em>you are energy</em></div>
+</div>
 <main>
 
 <!-- ============ DOMOV ============ -->
@@ -1506,6 +1519,11 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   { let sa = false; try { sa = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) {}
     $('goInstall').hidden = sa; $('goInstall').addEventListener('click', () => show('install')); }
   if (st.paid) document.body.classList.add('paid');
+
+  // krátke privítanie: samo zmizne, ťuknutím sa preskočí
+  { const sp = $('splash'); let gone = false;
+    const hide = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 1000); };
+    sp.addEventListener('click', hide); setTimeout(hide, 2800); }
 
   show('home');
 })();
