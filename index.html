@@ -633,7 +633,7 @@ function genNature(ctx, kind, secs) {
   }
   return buf;
 }
-const LENGTHS = [5, 10, 15, 20, 30, 45, 0];
+const LENGTHS = [5, 10, 15, 20, 30, 45, 60, 0];
 
 // ---- časová os: rozbeh, jadro (opakuje sa), doznenie
 function newTimeline(S) {
@@ -728,7 +728,7 @@ class Engine {
     this.srcs = [];
     // tóny
     const fl = S.fl, kf = this.kf = keyframes(S, this.ramp), last = kf[kf.length - 1], eg = earGains(last.L, last.R);
-    if (S.segs) { this.dur = segTotal(S); this.finite = true; }
+    if (S.segs && o.total) { this.dur = segTotal(S); this.finite = true; }
     else this.dur = tl.total;
     const oL = c.createOscillator(), oR = c.createOscillator();
     schedKf(oL.frequency, kf, k => k.L, tS, t0); schedKf(oR.frequency, kf, k => k.R, tS, t0);
@@ -946,7 +946,8 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function renderPlan() {
     if (cur.segs) {
       const ol = $('plan'); ol.innerHTML = '';
-      cur.segs.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = fmt(s.min) + ' min:'; li.querySelector('span').textContent = (i > 0 && s.glide > 0 ? 'plynulý prechod ' + fmt(s.glide) + ' s, potom ' : '') + segLine(s) + '.'; ol.appendChild(li); });
+      const segsV = fitSegs(cur).segs, inf = minOf(cur) === 0;
+      segsV.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = inf && i === segsV.length - 1 ? (segsV.length > 1 ? 'Potom bez obmedzenia:' : 'Bez obmedzenia:') : fmt(Math.round(s.min * 10) / 10) + ' min:'; li.querySelector('span').textContent = (i > 0 && s.glide > 0 ? 'plynulý prechod ' + fmt(s.glide) + ' s, potom ' : '') + segLine(s) + '.'; ol.appendChild(li); });
       $('how').textContent = 'Ako dýchať: ' + cur.how; return;
     }
     if (isFree(cur)) {
@@ -989,11 +990,12 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   // ---------- upraviť
   function renderEdit() {
     const S = cur, lens = $('lens'); lens.innerHTML = '';
-    lens.hidden = $('lensLbl').hidden = !!S.segs;
+    lens.hidden = $('lensLbl').hidden = false;
     const sb = $('sleep'); sb.innerHTML = ''; sb.hidden = $('sleepLbl').hidden = minOf(S) !== 0;
     [[0, 'Nikdy'], [15, '15 min'], [30, '30 min'], [60, '1 h'], [120, '2 h'], [480, '8 h']].forEach(([m, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String((st.sleep || 0) === m));
       c.addEventListener('click', () => { st.sleep = m; save(); armSleep(true); renderEdit(); }); sb.appendChild(c); });
-    LENGTHS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m) + (m === 0 || m > 30 ? ' 💎' : ''); c.setAttribute('aria-pressed', String(minOf(S) === m));
+    const LS = S.segs && S.min && !LENGTHS.includes(S.min) ? LENGTHS.filter(x => x && x < S.min).concat([S.min], LENGTHS.filter(x => !x || x > S.min)) : LENGTHS;
+    LS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m) + (m === 0 || m > 30 ? ' 💎' : ''); c.setAttribute('aria-pressed', String(minOf(S) === m));
       c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); }); lens.appendChild(c); });
     const gb = $('guides'); gb.innerHTML = '';
     [['wave', 'Šum vlnenia'], ['tone', 'Jemný tón'], ['off', 'Bez zvuku']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(st.guide === k));
@@ -1069,11 +1071,18 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       navigator.mediaSession.setActionHandler('stop', () => endSession());
     } catch (e) {}
   }
+  function fitSegs(S) {
+    if (!S.segs) return S;
+    const m = minOf(S), tot = S.segs.reduce((a, s) => a + s.min, 0);
+    if (!m || Math.abs(m - tot) < 0.01) return S;
+    const k = m / tot;
+    return Object.assign({}, S, { segs: S.segs.map(s => { const mm = s.min * k; return { L: s.L, R: s.R, min: mm, glide: Math.min(s.glide || 0, mm * 60 * 0.6) }; }) });
+  }
   async function startSession() {
     ensureCtx();
     playKeep(); wake(true);
     const S = cur, lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
-    engine = new Engine(actx, dest, S, { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs }).start();
+    engine = new Engine(actx, dest, fitSegs(S), { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs }).start();
     LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
     armSleep(false);
     playing = true; paused = false; finishedFlag = false; setBtn(); meta();
