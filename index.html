@@ -225,6 +225,34 @@ body.paid .pm { display:none; }
 .stats b { display:block; font-family:var(--display); font-size:30px; font-weight:500; color:var(--accent); line-height:1.1; }
 .stats span { font-size:11.5px; color:var(--muted); }
 .qfav { align-self:center; }
+/* ---- detaily */
+.tile { position:relative; justify-content:flex-start; }
+.tile .ic, .mi .ic { color:#7E62A0; }
+.tile.b2 .ic { color:#5F86A6; }
+.tile:has(.pm) { padding-top:30px; }
+.mi:has(.pm) b { padding-right:74px; }
+.tile .pm, .mi .pm { position:absolute; top:10px; right:10px; margin:0; font-size:10px; padding:2px 7px; vertical-align:0; }
+.mi { position:relative; transition:transform .15s, box-shadow .2s; }
+.mi:active, .tile:active, .opt:active { transform:scale(.985); }
+.mi .ch { align-self:center; }
+.tile b { min-height:40px; display:flex; align-items:center; }
+.opt .e { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#F3ECF9; color:#7E62A0; font-size:0; flex:none; }
+.opt[aria-pressed="true"] .e { background:#fff; }
+.chip .ci { display:inline-flex; vertical-align:-4px; margin-right:6px; }
+.chip .ci svg { width:17px; height:17px; }
+.inst { display:inline-flex; align-items:center; gap:8px; }
+.dots i { border:0 !important; background:#F1EBF4; box-shadow:inset 0 0 0 1px #E8DFEE; }
+.dots i.on { box-shadow:none; }
+.bstage { margin:4px 0 34px; }
+.btxt { bottom:-38px; }
+.btxt b { font-size:18px; }
+.bands.tones div { grid-template-columns:76px 1fr; row-gap:0; }
+.bands.tones span:nth-of-type(2) { grid-column:2; font-size:13px; }
+.bands.tones div { padding:4px 0 8px; border-bottom:1px solid #F1EBF4; }
+.bands.tones div:last-child { border-bottom:0; }
+.card h4 { margin-bottom:2px; }
+.sess .n { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.sess .n .pm { margin:0; }
 [hidden] { display:none !important; }
 .start { min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); justify-content:center; gap:18px; }
 .start .ask { margin:6px 0 10px; }
@@ -245,10 +273,10 @@ body.paid .pm { display:none; }
   <div class="brand">shambala<small>frequencies</small></div>
   <h1 class="ask">Ako sa dnes<br>cítiš?</h1>
   <div class="two">
-    <button class="tile" id="goQuiz" type="button"><span class="ic">✦</span><b>Vytvor si frekvenciu</b><span class="pm">💎 Premium</span><span>Podľa toho, ako sa práve cítiš</span></button>
-    <button class="tile b2" id="goExplore" type="button"><span class="ic">≋</span><b>Preskúmaj appku</b><span>Frekvencie, dýchanie a viac</span></button>
+    <button class="tile" id="goQuiz" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><b>Vytvor si frekvenciu</b><span class="pm">💎 Premium</span><span>Podľa toho, ako sa práve cítiš</span></button>
+    <button class="tile b2" id="goExplore" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><b>Preskúmaj appku</b><span>Frekvencie, dýchanie a viac</span></button>
   </div>
-  <button class="inst" id="goInstall" type="button" hidden>📲 Pridaj si appku na plochu</button>
+  <button class="inst" id="goInstall" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5z M11 18.5h2 M12 7v6 M9 10h6"/></svg>Pridaj si appku na plochu</button>
   <div style="flex:1"></div>
   <p class="fine">Užívaj si 7 dní Premium zdarma<br><a href="#" id="goTerms">Podmienky používania</a> · <a href="#" id="goPrivacy">Ochrana súkromia</a></p>
 </section>
@@ -263,11 +291,11 @@ body.paid .pm { display:none; }
   <div class="thought"><div class="t">Myšlienka dňa</div><q id="thought"></q></div>
   <div class="menu">
     
-    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8">〰️</span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie. Zadarmo do 30 minút.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8">🌬️</span><span><b>Dýchanie</b><span class="d">7 vedených dýchaní so zvukom. Hojdačka je zadarmo, ostatné sú Premium.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE">✦</span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC">🎛️</span><span><b>Vytvoriť vlastný program</b><span class="pm">💎 Premium</span><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2">📖</span><span><b>Vysvetlenie frekvencií</b><span class="d">Čo sú Hz, vlnenie a pásma a ako si zostaviť vlastný program.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie. Zadarmo do 30 minút.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7"/></svg></span><span><b>Dýchanie</b><span class="d">7 vedených dýchaní so zvukom. Hojdačka je zadarmo, ostatné sú Premium.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4"/></svg></span><span><b>Vytvoriť vlastný program</b><span class="pm">💎 Premium</span><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20 M8 7h8"/></svg></span><span><b>Vysvetlenie frekvencií</b><span class="d">Čo sú Hz, vlnenie a pásma a ako si zostaviť vlastný program.</span></span><span class="ch">›</span></button>
   </div>
   <footer class="foot">Lucky Sky LLC</footer>
 </section>
@@ -665,6 +693,7 @@ function genNature(ctx, kind, secs) {
   return buf;
 }
 const LENGTHS = [5, 10, 15, 20, 30, 45, 60, 0];
+const ICO = {"sparkle": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3\"/></svg>", "waves": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0\"/></svg>", "wind": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7\"/></svg>", "sliders": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4\"/></svg>", "book": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20 M8 7h8\"/></svg>", "lotus": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19c-4 0-8-2-9-6 3 0 6 1 9 6zm0 0c4 0 8-2 9-6-3 0-6 1-9 6zm0 0c-2-3-3-6 0-11 3 5 2 8 0 11z\"/></svg>", "cloud": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 10.5 3.8 3.8 0 0 0 7 18z\"/></svg>", "moon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/></svg>", "drop": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z\"/></svg>", "spiral": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a3.6 3.6 0 1 0-7.2 0a5.6 5.6 0 1 0 11.2 0a7.6 7.6 0 1 0-15.2 0\"/></svg>", "sun": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z M12 2.5v2 M12 19.5v2 M2.5 12h2 M19.5 12h2 M5.3 5.3l1.4 1.4 M17.3 17.3l1.4 1.4 M5.3 18.7l1.4-1.4 M17.3 6.7l1.4-1.4\"/></svg>", "target": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z M12 11.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z\"/></svg>", "med": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z M12 10v4.5 M6 12.5l3 1.5 3 .5 3-.5 3-1.5 M4.5 19c2.5-2.5 5-3 7.5-3s5 .5 7.5 3\"/></svg>", "bolt": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2L5 13.5h6L10 22l8-11.5h-6z\"/></svg>", "sunrise": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 18h18 M6.5 18a5.5 5.5 0 0 1 11 0 M12 4v4 M4.5 10.5l2 1.5 M19.5 10.5l-2 1.5\"/></svg>", "day": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z M12 2v2 M12 20v2 M2 12h2 M20 12h2\"/></svg>", "dusk": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 18h18 M7 18a5 5 0 0 1 10 0 M5 14h1 M18 14h1\"/></svg>", "bed": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 18V7 M3 14h18v4 M21 14v-2a3 3 0 0 0-3-3h-7v5 M6.5 11.5a1.5 1.5 0 1 0 0-.01\"/></svg>", "clock": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2\"/></svg>", "inf": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 9a3 3 0 1 0 0 6c3 0 7-6 10-6a3 3 0 1 1 0 6c-3 0-7-6-10-6z\"/></svg>", "hp": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 15v-3a8 8 0 0 1 16 0v3 M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2z M20 15a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z\"/></svg>", "spk": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5h3.5L12 5.5v13L7.5 14.5H4z M15.5 9a4 4 0 0 1 0 6 M18 6.5a7.5 7.5 0 0 1 0 11\"/></svg>", "music": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l11-2v12 M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M20 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z\"/></svg>", "plus": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14 M5 12h14\"/></svg>", "phone": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5z M11 18.5h2 M12 7v6 M9 10h6\"/></svg>"};
 
 // ---- časová os: rozbeh, jadro (opakuje sa), doznenie
 function newTimeline(S) {
@@ -960,9 +989,9 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function idleStatus() { $('status').textContent = st.mix ? 'Najprv pusti hudbu v Spotify, potom sa vráť sem a stlač Spustiť.' : st.spk ? 'Hrá z reproduktora aj do slúchadiel. Stlač Spustiť.' : 'Nasaď si slúchadlá. Bez nich sa dva tóny nespoja.'; }
   function renderModes() {
     const m = $('modes'); m.innerHTML = '';
-    [[false, '🎧 So slúchadlami'], [true, '🔈 Bez slúchadiel']].forEach(([v, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(st.spk === v));
+    [[false, 'So slúchadlami', 'hp'], [true, 'Bez slúchadiel', 'spk']].forEach(([v, t, ic]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[ic] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String(st.spk === v));
       c.addEventListener('click', () => { st.spk = v; save(); if (engine) engine.setSpeaker(v); renderModes(); renderHear(); if (!playing) idleStatus(); }); m.appendChild(c); });
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'chip'; x.textContent = '🎵 Spolu so Spotify'; x.setAttribute('aria-pressed', String(st.mix));
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'chip'; x.innerHTML = '<span class="ci">' + ICO.music + '</span>Spolu so Spotify'; x.setAttribute('aria-pressed', String(st.mix));
     x.addEventListener('click', () => { st.mix = !st.mix; save(); applySession(); if (playing && !paused) { playKeep(); wake(st.mix); $('status').textContent = playMsg(); } else if (!playing) idleStatus(); renderModes(); });
     m.appendChild(x);
   }
@@ -1196,7 +1225,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   }
   function renderOut() {
     const m = $('bout'); m.innerHTML = '';
-    [['hp', '🎧 Dva tóny · so slúchadlami'], ['spk', '🔈 Jeden tón · bez slúchadiel']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String((draft.out || 'hp') === k));
+    [['hp', 'Dva tóny · so slúchadlami'], ['spk', 'Jeden tón · bez slúchadiel']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[k] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String((draft.out || 'hp') === k));
       c.addEventListener('click', () => { draft.out = k; renderOut(); renderSegs(); }); m.appendChild(c); });
     const n = document.createElement('p'); n.className = 'fine'; n.style.textAlign = 'left'; n.style.width = '100%';
     n.textContent = draft.out === 'spk' ? 'Jeden tón do oboch uší. Pulzovanie 0 = čistý tón, napríklad 4 = jemné pulzovanie 4-krát za sekundu.' : 'Každé ucho dostane iný tón a z rozdielu vznikne vlnenie. Potrebuješ slúchadlá.';
@@ -1405,7 +1434,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const q = Q[qi]; $('qNum').textContent = 'Krok ' + (qi + 1) + ' z ' + Q.length; $('qTitle').textContent = q.t; $('qLead').textContent = q.l;
       const box = $('qOpts'); box.innerHTML = '';
       q.o.forEach(o => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', String(String(qa[q.k]) === String(o[0])));
-        b.innerHTML = '<span class="e"></span><span></span><span class="c"></span>'; b.children[0].textContent = o[1]; b.children[1].textContent = o[2];
+        b.innerHTML = '<span class="e"></span><span></span><span class="c"></span>'; b.children[0].innerHTML = ICO[{"stress": "lotus", "anx": "cloud", "sleep": "moon", "sad": "drop", "think": "spiral", "tired": "bolt", "focus": "target", "med": "med", "now": "clock", "morning": "sunrise", "day": "day", "evening": "dusk", "bed": "bed", "yes": "wind", "no": "hp", "hp": "hp", "spk": "spk"}[o[0]] || (o[0] === 0 ? 'inf' : 'clock')]; b.children[1].textContent = o[2];
         b.addEventListener('click', () => { qa[q.k] = o[0]; renderQuiz(); }); box.appendChild(b); });
       $('qNext').textContent = qi === Q.length - 1 ? 'Ukáž moju frekvenciu' : 'Pokračovať'; $('qNext').disabled = qa[q.k] == null;
     } else {
