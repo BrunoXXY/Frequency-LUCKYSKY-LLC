@@ -288,6 +288,12 @@ body.paid .pm { display:none; }
   <h2>Vlastné programy</h2>
   <p class="lead">Poskladaj si program z úsekov s vlastnými Hz, dĺžkou a plynulými prechodmi.</p>
   <button class="mk" id="goBuild" type="button"><span class="ico">+</span><span><b>Vytvor nový program</b><span>Úseky s vlastnými Hz a plynulými prechodmi</span></span></button>
+  <section class="card" aria-labelledby="h-code">
+    <h4 id="h-code">Mám kód</h4>
+    <p>Kód dostaneš v správe pod naším videom. Zadaj ho a program sa ti sám nastaví.</p>
+    <div style="display:flex;gap:8px"><input class="tin" id="codeIn" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Kód z videa" aria-label="Kód programu"><button class="chip" id="codeGo" type="button" style="flex:none">Použiť</button></div>
+    <div class="err" id="codeMsg" role="status" aria-live="polite" style="text-align:left"></div>
+  </section>
   <p class="fine">* Odporúčame si najprv pozrieť <a href="#" id="toLearn">Vysvetlenie frekvencií</a>.</p>
   <div class="saved" id="saved"></div>
 </section>
@@ -1129,7 +1135,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function progToS(P, key) {
     const B = P.breath !== 'free' && SESSIONS[P.breath] ? SESSIONS[P.breath] : FREE, segs = P.segs.map(s => ({ L: +s.L, R: +s.R, min: +s.min, glide: +s.glide || 0 })), tot = segs.reduce((a, s) => a + s.min, 0);
     return { id: 'p_' + key, name: P.name || 'Vlastný program', purpose: fmt(tot) + ' min', blurb: segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz' + (B === FREE ? ' · voľné dýchanie' : ' · dýchanie ' + B.name),
-      out: P.out || 'hp', min: tot, fl: segs[0].L, beat: [Math.abs(segs[0].R - segs[0].L), Math.abs(segs[segs.length - 1].R - segs[segs.length - 1].L)], lv: { birds: 0, chimes: 0 }, segs: segs,
+      out: P.out || 'hp', min: tot, fl: segs[0].L, beat: [Math.abs(segs[0].R - segs[0].L), Math.abs(segs[segs.length - 1].R - segs[segs.length - 1].L)], lv: Object.assign({ birds: 0, chimes: 0 }, P.lv || {}), segs: segs,
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
       why: [['own', 'Tento program si nastavil sám. Frekvencie sa medzi úsekmi menia plynulo počas zvoleného prechodu, bez skokov.']] };
   }
@@ -1238,6 +1244,30 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     openSession(null, progToS(draft, editId || 'draft'), 'build');
   });
   renderSaved();
+
+  // ---------- kódy z videí (recepty len pre tých, čo videli video)
+  const S2 = (L, R, min, glide) => ({ L, R, min, glide: glide || 0 });
+  const CODES = {
+    MANIFEST: { name: 'Manifestácia', lv: { chimes: 15 }, segs: [S2(528, 538, 3), S2(528, 534, 10, 60), S2(963, 969, 2, 60)] },
+    LOVE: { name: 'Láska', lv: { chimes: 12 }, segs: [S2(639, 649, 3), S2(639, 645, 12, 60)] },
+    ABUNDANCE: { name: 'Hojnosť', lv: { chimes: 12 }, segs: [S2(528, 538, 3), S2(888, 894, 12, 60)] },
+    CALM: { name: 'Pokoj v hlave', lv: { rain: 22 }, segs: [S2(396, 406, 3), S2(396, 404, 12, 60)] },
+    SLEEP: { name: 'Hlboký spánok', lv: { rain: 18 }, segs: [S2(285, 291, 5), S2(285, 289, 10, 90), S2(285, 287.5, 15, 90)] },
+    ENERGY: { name: 'Ranná energia', lv: { birds: 22 }, segs: [S2(528, 538, 3), S2(528, 542, 7, 45)] },
+    FOCUS: { name: 'Sústredenie', lv: {}, segs: [S2(440, 452, 5), S2(440, 454, 25, 60)] }
+  };
+  function redeem() {
+    const raw = $('codeIn').value, k = raw.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(), msg = $('codeMsg');
+    if (!k) { msg.textContent = 'Napíš kód z videa.'; return; }
+    const C = CODES[k];
+    if (!C) { msg.style.color = '#B4584A'; msg.textContent = 'Tento kód nepoznáme. Skontroluj, či je napísaný presne ako vo videu.'; return; }
+    const id = 'c_' + k; let P = st.progs.find(p => p.id === id);
+    if (!P) { P = { id, name: C.name, breath: 'free', out: 'hp', lv: C.lv, segs: C.segs.map(s => Object.assign({}, s)) }; st.progs.unshift(P); save(); renderSaved(); }
+    msg.style.color = '#3F8F7C'; msg.textContent = 'Hotovo ✓ ' + C.name + ' je uložené vo Vlastných programoch.'; $('codeIn').value = '';
+    setTimeout(() => openSession(null, progToS(P, P.id), 's-progs'), 700);
+  }
+  $('codeGo').addEventListener('click', redeem);
+  $('codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') redeem(); });
 
   // ---------- frekvencie (tón + vlnenie, voľné dýchanie)
   const NOTE = 'Jemné vlnenie a pokojný tón. Dopraj si tento čas len pre seba.';
