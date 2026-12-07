@@ -28,7 +28,7 @@ html { background:var(--bg); }
 html,body { margin:0; color:var(--text); font-family:var(--body); font-variant-numeric:lining-nums; }
 body { min-height:100vh; background:radial-gradient(120% 55% at 50% -8%, rgba(232,214,246,.6) 0%, rgba(214,228,248,.35) 32%, rgba(251,248,244,0) 64%) no-repeat, radial-gradient(80% 40% at 100% 100%, rgba(250,226,206,.35), rgba(251,248,244,0) 70%) no-repeat, var(--bg); background-attachment:fixed;
   padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(34px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
-main { max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+main { max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:14px; position:relative; }
 h1 { font-family:var(--display); font-weight:500; font-size:40px; line-height:1.05; margin:0 2px; text-align:center; letter-spacing:.005em; }
 h2 { font-family:var(--display); font-weight:500; font-size:34px; line-height:1.05; margin:4px 2px 4px; text-align:center; }
 h3 { margin:16px 0 6px; font-size:15px; }
@@ -213,6 +213,18 @@ body.paid .pm { display:none; }
 .isteps li { display:flex; gap:12px; align-items:flex-start; font-size:15px; line-height:1.5; color:var(--text); }
 .isteps li::before { counter-increment:s; content:counter(s); flex:none; width:28px; height:28px; border-radius:50%; background:#EFE4F8; color:#7E62A0; display:grid; place-items:center; font-weight:600; font-size:13px; }
 .kbd { display:inline-block; border:1px solid #DCD2E2; background:#fff; border-radius:8px; padding:0 7px; font-size:13px; }
+.frow { position:relative; }
+.srow .frow { flex:1; display:flex; } .srow .frow .sess { flex:1; }
+.frow .sess { padding-right:18px; } .frow .sess .m { align-self:start; }
+.hb { position:absolute; right:12px; bottom:10px; width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.9); color:#B07AA6; font-size:16px; line-height:1; cursor:pointer; display:grid; place-items:center; }
+.hb[aria-pressed="true"] { background:#FBEAF2; border-color:#EBC3D9; }
+.pbtn { position:absolute; top:0; right:0; z-index:3; height:40px; padding:0 14px 0 10px; gap:6px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.85); display:flex; align-items:center; cursor:pointer; color:var(--accent); font:500 13px var(--body); }
+.pbtn svg { width:20px; height:20px; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.stats div { text-align:center; padding:14px 6px; border-radius:20px; background:var(--surface); border:1px solid var(--line); }
+.stats b { display:block; font-family:var(--display); font-size:30px; font-weight:500; color:var(--accent); line-height:1.1; }
+.stats span { font-size:11.5px; color:var(--muted); }
+.qfav { align-self:center; }
 [hidden] { display:none !important; }
 .start { min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); justify-content:center; gap:18px; }
 .start .ask { margin:6px 0 10px; }
@@ -227,6 +239,7 @@ body.paid .pm { display:none; }
 
 <!-- ============ DOMOV ============ -->
 <section class="screen start" id="home">
+  <button class="pbtn" type="button" data-prof="home" aria-label="Môj profil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.7 4.2-5.5 7.5-5.5s6.2 1.8 7.5 5.5"/></svg>Môj profil</button>
   <div style="flex:1"></div>
   <div class="halo" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
   <div class="brand">shambala<small>frequencies</small></div>
@@ -242,13 +255,14 @@ body.paid .pm { display:none; }
 
 <!-- ============ PRESKÚMAJ ============ -->
 <section class="screen" id="explore">
+  <button class="pbtn" type="button" data-prof="explore" aria-label="Môj profil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.7 4.2-5.5 7.5-5.5s6.2 1.8 7.5 5.5"/></svg>Môj profil</button>
   <button class="back" id="backExplore" type="button">← Späť</button>
   <div class="halo sm" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
   <div class="brand">shambala<small>frequencies</small></div>
   <div class="week"><div class="t">Tvoj týždeň</div><div class="dots" id="dots"></div><div class="h" id="weekHint"></div></div>
   <div class="thought"><div class="t">Myšlienka dňa</div><q id="thought"></q></div>
   <div class="menu">
-    <button class="mi" type="button" data-go="s-favs" id="miFavs" hidden><span class="ic" style="background:#FBEAF2">❤️</span><span><b>Moje obľúbené</b><span class="d" id="favCount"></span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-prof="explore"><span class="ic" style="background:#FBEAF2">👤</span><span><b>Môj profil</b><span class="d" id="profCount">Tvoje frekvencie a obľúbené na jednom mieste.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8">〰️</span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie. Zadarmo do 30 minút.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8">🌬️</span><span><b>Dýchanie</b><span class="d">7 vedených dýchaní so zvukom. Hojdačka je zadarmo, ostatné sú Premium.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE">✦</span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
@@ -256,6 +270,23 @@ body.paid .pm { display:none; }
     <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2">📖</span><span><b>Vysvetlenie frekvencií</b><span class="d">Čo sú Hz, vlnenie a pásma a ako si zostaviť vlastný program.</span></span><span class="ch">›</span></button>
   </div>
   <footer class="foot">Lucky Sky LLC</footer>
+</section>
+
+<!-- ============ PROFIL ============ -->
+<section class="screen" id="profile">
+  <button class="back" id="backProfile" type="button">← Späť</button>
+  <div class="halo sm" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
+  <h2 id="pHello">Môj profil</h2>
+  <section class="card"><h4>Ako ťa volať?</h4><input class="tin" id="pName" type="text" maxlength="30" autocomplete="given-name" placeholder="Tvoje meno" aria-label="Tvoje meno"></section>
+  <div class="stats"><div><b id="stWeek">0</b><span>dní tento týždeň</span></div><div><b id="stAll">0</b><span>dní pre seba spolu</span></div><div><b id="stProgs">0</b><span>vlastných programov</span></div></div>
+  <h3 class="sec-title">Moje frekvencie</h3>
+  <div class="saved" id="pSaved"></div>
+  <p class="fine" id="pSavedEmpty">Zatiaľ žiadne. Vytvor si vlastný program alebo zadaj kód z videa.</p>
+  <button class="mk" id="pBuild" type="button"><span class="ico">+</span><span><b>Vytvor nový program</b><span>alebo zadaj kód z videa</span></span></button>
+  <h3 class="sec-title">Moje obľúbené</h3>
+  <div id="pFavs" style="display:flex;flex-direction:column;gap:10px"></div>
+  <p class="fine" id="pFavEmpty">Zatiaľ nič. Ťukni na ♡ pri čomkoľvek, čo sa ti páči.</p>
+  <p class="fine"><a href="#" data-go2="install">Pridať appku na plochu</a> · <a href="#" data-go2="terms">Podmienky a súkromie</a></p>
 </section>
 
 <!-- ============ OBĽÚBENÉ ============ -->
@@ -907,7 +938,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     b.type = 'button'; b.className = 'sess';
     b.innerHTML = '<span class="n"></span><span class="p"></span><span class="b"></span><span class="m"></span>';
     b.querySelector('.n').textContent = S.name; b.querySelector('.p').textContent = S.purpose; if (id !== 'hojdacka') b.querySelector('.n').insertAdjacentHTML('beforeend', '<span class="pm">💎 Premium</span>'); else b.querySelector('.n').textContent = S.name + ' · zadarmo'; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = lenLabel(S.min);
-    b.addEventListener('click', () => openSession(id, null, 's-breath')); list.appendChild(b);
+    b.addEventListener('click', () => openSession(id, null, 's-breath')); list.appendChild(wrapFav(b, S));
   });
   let backTo = 'home';
   $('back').addEventListener('click', () => { if (playing || paused) endSession(); cur = null; show(backTo); });
@@ -1224,17 +1255,18 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     d.addEventListener('click', () => { st.progs = st.progs.filter(p => p.id !== editId); save(); renderSaved(); d.remove(); show('s-progs'); });
     $('bsave').after(d);
   }
-  function renderSaved() {
-    const box = $('saved'); box.innerHTML = '';
+  function renderSaved() { ['saved', 'pSaved'].forEach(bid => renderSavedIn($(bid), bid === 'pSaved' ? 'profile' : 's-progs')); renderProfile(); }
+  function renderSavedIn(box, from) {
+    box.innerHTML = '';
     st.progs.forEach(P => {
       const S = progToS(P, P.id), r = document.createElement('div'); r.className = 'srow';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
       b.innerHTML = '<span class="n">Vlastný</span><span class="p"></span><span class="b"></span><span class="m"></span>';
       b.querySelector('.p').textContent = S.name; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = S.purpose;
-      b.addEventListener('click', () => openSession(null, S, 's-progs'));
+      b.addEventListener('click', () => openSession(null, S, from));
       const e = document.createElement('button'); e.type = 'button'; e.className = 'del'; e.textContent = 'Upraviť'; e.style.fontSize = '11px';
       e.addEventListener('click', () => openBuild(P, P.id));
-      r.appendChild(b); r.appendChild(e); box.appendChild(r);
+      r.appendChild(wrapFav(b, S)); r.appendChild(e); box.appendChild(r);
     });
   }
   $('goBuild').addEventListener('click', () => openBuild());
@@ -1292,7 +1324,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
     b.innerHTML = '<span class="n"></span><span class="p"></span><span class="b"></span><span class="m"></span>';
     b.querySelector('.n').textContent = S.hz + ' Hz · ' + S.sub; b.querySelector('.p').textContent = S.name; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = lenLabel(S.min);
-    b.addEventListener('click', () => openSession(null, S, 's-freqs')); fbox.appendChild(b);
+    b.addEventListener('click', () => openSession(null, S, 's-freqs')); fbox.appendChild(wrapFav(b, S));
   });
 
   // ---------- týždeň a myšlienka dňa
@@ -1310,7 +1342,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     });
     $('weekHint').textContent = n === 0 ? 'Každá chvíľa pre seba sa tu rozsvieti.' : n === 7 ? 'Celý týždeň pre seba. Krásne.' : 'Tento týždeň už ' + n + (n === 1 ? ' deň' : n < 5 ? ' dni' : ' dní') + ' pre seba.';
   }
-  function markToday() { const k = dkey(new Date()); if (!st.days[k]) { st.days[k] = 1; const ks = Object.keys(st.days); if (ks.length > 60) ks.slice(0, ks.length - 60).forEach(x => delete st.days[x]); save(); renderWeek(); } }
+  function markToday() { const k = dkey(new Date()); if (!st.days[k]) { st.days[k] = 1; const ks = Object.keys(st.days); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(x => delete st.days[x]); save(); renderWeek(); } }
   const THOUGHTS = ["Nie všetko musí byť vyriešené ešte dnes.", "Dych je kotva, ktorú máš vždy pri sebe.", "Spomaľ. Nič ti neujde.", "Si presne tam, kde máš teraz byť.", "Ticho nie je prázdne. Je plné odpovedí.", "Aj malá chvíľa pokoja sa počíta.", "Nemusíš nič. Stačí byť.", "Pusti, čo už nepotrebuješ niesť.", "Tvoje telo vie, ako sa upokojiť. Daj mu čas.", "Jeden pomalý výdych mení viac, než si myslíš.", "Buď k sebe taký láskavý ako k niekomu, koho máš rád.", "Myšlienky sú oblaky. Ty si obloha.", "Dnes stačí urobiť len ďalší krok.", "Energia ide tam, kam ide tvoja pozornosť.", "Pokoj nie je cieľ. Je to spôsob, ako ísť.", "Každý nádych je nový začiatok.", "Nemusíš byť dokonalý, aby si bol dosť.", "Keď nevieš, čo ďalej, nadýchni sa.", "Tvoja hodnota nezávisí od toho, koľko dnes stihneš.", "Rieka sa netlačí. Aj tak dorazí k moru.", "Dovoľ si oddych bez pocitu viny.", "Svetlo v tebe nezhasína, aj keď je okolo tma.", "Zastav sa a všimni si, čo je dnes dobré.", "Si silnejší, než sa ti teraz zdá.", "Niekedy je najväčší pokrok ostať v pokoji.", "Usmej sa na seba. Robíš to dobre.", "Všetko prichádza vo svojom čase.", "Tvoje srdce bije pre teba už celý život. Poďakuj mu.", "Neponáhľaj sa. Život sa deje teraz.", "Čo dnes zaseješ v pokoji, zajtra rozkvitne.", "Nadýchni sa dôvery, vydýchni strach.", "Nemusíš poznať celú cestu. Stačí ďalší krok.", "Ticho v tebe je domov, kam sa môžeš vždy vrátiť.", "Ľahkosť začína tam, kde prestaneš všetko kontrolovať.", "Si viac než tvoje myšlienky.", "Dobrý deň začína láskavou myšlienkou o sebe.", "Prijmi dnešok taký, aký je.", "Aj búrka raz prejde.", "Tvoja energia je vzácna. Dávaj ju tomu, na čom záleží.", "Všímaj si dych. Je tu vždy, keď ho potrebuješ.", "Nechaj myseľ chvíľu len plávať.", "Vďačnosť robí z obyčajného dňa výnimočný.", "Môžeš začať odznova v ktorejkoľvek chvíli.", "Pokoj je tvoj prirodzený stav.", "Si tu. Si v bezpečí. Je to dobré.", "Nemusíš niesť celý svet na svojich pleciach.", "Každá emócia je len návšteva. Prichádza a odchádza.", "Daj si dovolenie spomaliť.", "Láskavosť k sebe je sila, nie slabosť.", "Najkrajšie veci rastú potichu.", "Dnes je dobrý deň na malú radosť.", "Uvoľni plecia. Uvoľni čeľusť. Nadýchni sa.", "Zaslúžiš si pokoj rovnako ako ktokoľvek iný.", "Tvoja intuícia vie viac, ako si myslíš.", "Pomaly je tiež tempo.", "Všetko, čo potrebuješ, je teraz v tomto nádychu.", "Svet počká, kým sa nadýchneš.", "Nie si sám. Si súčasťou niečoho väčšieho.", "Každý deň je nová strana. Píš ju jemne.", "Keď sa zastavíš, uvidíš viac.", "Tvoje telo je tvoj chrám. Dopraj mu pokoj.", "Stačí, že sa dnes snažíš.", "Svetlo prichádza aj cez malé trhliny.", "Skús dnes niečo pustiť. Uvidíš, ako sa ti uľaví.", "Pokoj sa nedá kúpiť. Dá sa nájsť vo vnútri.", "Byť tu a teraz je ten najväčší dar.", "Vlny prichádzajú a odchádzajú. Aj tvoje starosti.", "Si hoden lásky práve takýto.", "Vnútorný pokoj je tichá sila.", "Nadýchni sa farieb dňa.", "Malé kroky vedú k veľkým zmenám.", "Niekedy je odpoveď len ticho.", "Tvoja duša sa smeje, keď si k sebe láskavý.", "Dôveruj procesu. Kvety tiež nerastú za jednu noc.", "Pusti napätie z tela s každým výdychom.", "Si energia, ktorá sa nikdy nestratí.", "Vesmír ti nedáva viac, než unesieš.", "Dnes si dovoľ byť jemný k sebe.", "Šťastie nie je cieľ. Je to cesta.", "V tichu nájdeš seba.", "Netreba bojovať s myšlienkami. Stačí ich pozorovať.", "Si krajší, keď si sám sebou.", "Každý výdych je malé odpustenie.", "Daj svojej mysli prestávku.", "Svetlo, ktoré hľadáš, je v tebe.", "Pokoj je rozhodnutie, ktoré môžeš urobiť znova a znova.", "Nádych pre teba. Výdych pre svet.", "Tvoj príbeh sa ešte len píše.", "Dnes je dobrý deň byť vďačný.", "Keď sa zastavíš, život ťa dobehne v tej najkrajšej podobe.", "Všetko je dočasné. Aj to ťažké.", "Nájdi radosť v jednoduchých veciach.", "Si v strede svojho vlastného pokoja.", "Neboj sa pomalých dní. Aj tie majú zmysel.", "Láska začína pri tebe.", "Dovoľ si snívať.", "Tvoje dnešné ja je dosť.", "Pokoj šíriš tým, že ho máš.", "Ráno je pozvanie začať s ľahkosťou.", "Večer je pozvanie všetko pustiť.", "Počúvaj, čo ti hovorí telo.", "Tichá myseľ počuje viac.", "Si tu, aby si žil, nie aby si sa ponáhľal.", "Zhlboka sa nadýchni. Si v poriadku.", "Každý deň je dar, preto sa volá prítomnosť.", "Dovoľ, aby ťa dnes niečo prekvapilo.", "Svet je krajší, keď ho vnímaš pomaly.", "Jemnosť je tiež sila.", "Tvoje srdce pozná cestu.", "Odpočinok je súčasť pokroku.", "Pokoj nachádzaš v maličkostiach.", "Nemusíš mať všetky odpovede.", "Pozri sa na oblohu. Je nekonečná ako tvoje možnosti.", "Dnes buď sám sebe priateľom.", "Si energia, ktorá tvorí.", "Každý nádych ťa vracia domov.", "Daj priestor tomu, čo cítiš.", "Ľahko. Pomaly. S láskou.", "Niekedy stačí len byť.", "Tvoja prítomnosť je dar pre ľudí okolo.", "Uvoľnenie je cesta, nie výsledok.", "Dôveruj, že všetko sa deje pre teba.", "Si svetlo, aj keď o tom nevieš.", "Dnes si vyber pokoj.", "Nečakaj na dokonalý moment. Je teraz.", "Každý deň máš šancu začať znova.", "Pokoj je tichý spoločník, ktorý ťa nikdy neopustí.", "Spomaľ a vnímaj, ako dýchaš.", "Najlepšie veci sa dejú, keď prestaneš tlačiť.", "Tvoje vnútro je pokojné jazero.", "Dovoľ si byť šťastný už dnes.", "Láskavé slovo k sebe zmení celý deň.", "Si súčasťou harmónie sveta.", "Cesta je dôležitejšia než cieľ.", "Daj svojej duši priestor dýchať.", "Každý výdych ťa robí ľahším.", "Si tu a to stačí.", "Pokoj je hudba duše.", "Dnes buď vďačný za svoj dych.", "V tichu rastie sila.", "Zhoď na chvíľu všetky roly. Buď len ty.", "Nič nie je dôležitejšie než tvoj vnútorný pokoj.", "Prijmi sa so všetkým, čo k tebe patrí.", "Si energia, ktorá sa mení na svetlo.", "Dôveruj svojmu rytmu.", "Láska k sebe je začiatok všetkého.", "Svet sa zmení, keď sa zmeníš ty.", "Dýchaj ako more. Pomaly a hlboko.", "Si vzácny presne taký, aký si.", "Dnes sa nechaj viesť srdcom.", "Pokoj je vždy na dosah jedného nádychu.", "Netreba všetko stihnúť. Stačí byť prítomný.", "Tvoja myseľ si zaslúži dovolenku.", "Šťastie sa skrýva v obyčajných chvíľach.", "Každý deň je nová príležitosť na pokoj.", "Nadýchni sa a nechaj odísť, čo ťa ťaží.", "Si tvorca svojho dňa.", "V pokoji je jasnosť.", "Jemne. Pomaly. Láskavo.", "Tvoja energia sa obnovuje v tichu.", "Dovoľ si veriť, že bude dobre.", "Si krásna duša na ľudskej ceste.", "Pokoj nie je absencia búrky. Je to stred v nej.", "Nájdi si dnes chvíľu len pre seba.", "Každý okamih je nový.", "Tvoje telo ti ďakuje za každý hlboký nádych.", "Láskavosť je jazyk, ktorému rozumie každý.", "Dnes je dobrý deň na nový začiatok.", "Zastav sa. Pozri sa okolo. Je tu toľko krásy.", "Netreba sa porovnávať. Si jedinečný.", "Pokoj sa šíri ako vlna.", "Tvoje sny sú semienka budúcnosti.", "Dýchaj vďačnosť.", "Si viac než dosť.", "Každý deň sa niečo nové učíš.", "Nechaj sa niesť prúdom.", "Vo vnútri máš všetko, čo potrebuješ.", "Ticho je priestor, kde sa rodí nové.", "Dnes daj sebe to, čo dávaš iným.", "Si energia lásky.", "Pokoj prichádza, keď prestaneš utekať.", "Každý nádych je malý zázrak.", "Tvoja cesta je len tvoja.", "Ľahkosť je tvoja prirodzenosť.", "Dovoľ si oddychovať bez vysvetľovania.", "Svetlo vo vnútri nikdy nezhasne.", "Dnes sa usmievaj bez dôvodu.", "Pokoj ti patrí.", "Nádych. Výdych. Teraz.", "Si v harmónii so sebou.", "Každý deň je cenný.", "Tvoj dych je tvoj učiteľ.", "Zahoď na chvíľu všetky musím.", "Vnútorný pokoj je najväčšie bohatstvo.", "Si tu, aby si zažil radosť.", "Nechaj myšlienky odplávať ako lístky po rieke.", "Každý deň je nová šanca byť k sebe láskavý.", "Si svetlo pre seba aj pre ostatných.", "Pokoj je v tebe. Stačí sa doň vrátiť.", "Láska je najvyššia frekvencia.", "Dýchaj pomaly a nechaj svet chvíľu bežať bez teba.", "Tvoja prítomnosť má zmysel.", "Dnes počúvaj srdce.", "Všetko, čo hľadáš, hľadá aj teba.", "Si krásny vo svojej nedokonalosti.", "Ticho je odpoveď, ktorú si potreboval.", "Dovoľ si byť len človekom.", "Pokoj je tvoja superschopnosť.", "Každý deň prináša nové svetlo.", "Si energia, ktorá si vie obnoviť svoj deň.", "Netreba hľadať pokoj ďaleko. Je v tvojom dychu.", "Dnes je dosť.", "Nechaj radosť prísť bez pozvánky.", "Tvoje telo je múdre. Dôveruj mu.", "Si v správnom čase na správnom mieste.", "Pomalý nádych je láskavé gesto voči sebe.", "Pokoj je stav mysle, nie miesta.", "Každý deň sa môžeš rozhodnúť pre ľahkosť.", "Si jedinečná melódia vo svete.", "Dýchaj s vďakou za tento okamih.", "Nádej je svetlo, ktoré svieti aj v hmle.", "Dnes buď jemný k svojmu srdcu.", "Ticho ťa vždy privíta späť.", "Si dosť silný, aby si bol jemný.", "Pokoj je tvoj domov.", "Každý výdych uvoľní kúsok napätia.", "Si tu. Teraz. Celý.", "Nechaj deň plynúť ako rieku.", "Tvoje vnútro je plné svetla.", "Láskavosť k sebe je každodenná prax.", "Dnes nemusíš byť nikým iným.", "Pokojná myseľ vidí jasne.", "Si súčasťou nekonečného kruhu života.", "Všetko má svoj rytmus. Aj ty.", "Zhlboka sa nadýchni a usmej sa.", "Ťažké dni ťa učia, ľahké ťa tešia.", "Si vzácna energia v tomto svete.", "Daj svetu svoj pokoj.", "Tvoje srdce je kompas.", "Každá chvíľa je pozvaním spomaliť.", "Si ako strom. Rastieš, aj keď to nevidíš.", "Ticho upokojí unavenú myseľ.", "Dnes dovoľ, aby ti bolo dobre.", "Pokoj je to najkrajšie, čo si môžeš darovať.", "Dýchaj. Si tu. Všetko je v poriadku.", "Nemusíš byť vždy silný. Stačí byť skutočný.", "Si v bezpečí vo svojom vlastnom dychu.", "Každý deň je malý zázrak.", "Prijmi pomoc. Prijmi lásku. Prijmi pokoj.", "Tvoja duša pozná cestu domov.", "Dnes si daj chvíľu ticha.", "Si krásny, keď sa usmievaš.", "Pokoj je ako slnko. Svieti aj za mrakmi.", "Nádych prináša život, výdych prináša slobodu.", "Nechaj svoje starosti chvíľu odpočívať.", "Si silný, aj keď si unavený.", "Každý okamih je príležitosť na lásku.", "Dýchaj s ľahkosťou.", "Ticho je priateľ, ktorý vždy počúva.", "Si tvorca svojej pohody.", "Dnes buď prítomný.", "Pokoj je cesta, ktorou môžeš ísť každý deň.", "Všetko sa dá zvládnuť po malých krokoch.", "Tvoje svetlo inšpiruje ostatných.", "Daj si čas. Si to hoden.", "Si energia, ktorá prúdi.", "Každý deň je nová melódia.", "Pokoj prichádza s prijatím.", "Nadýchni sa odvahy.", "Tvoje vnútro je pokojné more.", "Dnes nechaj odísť pochybnosti.", "Si láska v pohybe.", "Ticho má svoju vlastnú krásu.", "Pomaly sa ďaleko dostaneš.", "Si dar pre tento svet.", "Každý výdych je malé uvoľnenie.", "Pokoj nie je luxus. Je to potreba.", "Dýchaj a buď.", "Tvoje srdce si zaslúži odpočinok.", "Si viac než tvoj najhorší deň.", "Dnes daj priestor radosti.", "Ticho ti prinesie jasnosť.", "Si v rovnováhe, keď dýchaš pomaly.", "Každý deň je cesta k sebe.", "Pokoj je vo vnútri, nie vonku.", "Nadýchni sa svetla, vydýchni tmu.", "Si dosť. Vždy si bol.", "Dnes oslávuj malé víťazstvá.", "Tvoja energia je tvoja sila.", "Ticho je tvoje útočisko.", "Si súčasťou krásy tohto dňa.", "Každý nádych je nová nádej.", "Pokoj je umenie byť.", "Dýchaj pomaly a nechaj sa unášať.", "Tvoje vnútro vie, čo potrebuješ.", "Si svetlo v ľudskom tele.", "Dnes buď vďačný za maličkosti.", "Ticho otvára dvere k sebe.", "Si v bezpečí. Môžeš sa uvoľniť.", "Každý deň je nová šanca na pokoj.", "Pokoj je to, čo ostane, keď všetko ostatné utíchne.", "Nadýchni sa života.", "Tvoja duša tancuje v tichu.", "Si krásny presne teraz.", "Dnes nechaj starosti za dverami.", "Ticho je hudba, ktorú počuje srdce.", "Si láskavý, keď si pokojný.", "Každý výdych ťa privádza bližšie k sebe.", "Pokoj je tvoja voľba.", "Dýchaj s dôverou.", "Tvoje svetlo je potrebné.", "Si v harmónii s vesmírom.", "Dnes buď otvorený zázrakom.", "Ticho je priestor pre nové myšlienky.", "Si silný vo svojej jemnosti.", "Každý deň je dar, ktorý stojí za to rozbaliť.", "Pokoj prichádza, keď ho pustíš dnu.", "Nadýchni sa pokoja.", "Tvoje srdce je plné lásky.", "Si dosť dobrý presne taký, aký si.", "Dnes si dovoľ zastaviť.", "Ticho ťa naučí počúvať.", "Si energia, ktorá sa obnovuje.", "Každý okamih je nový začiatok.", "Pokoj je v jednoduchosti.", "Dýchaj a usmievaj sa.", "Tvoja cesta je krásna.", "Si v pokoji so sebou.", "Dnes buď svetlom pre seba.", "Ticho je tvoj priateľ.", "Si láska, ktorá dýcha.", "Každý deň prináša nové možnosti.", "Pokoj je stav srdca.", "Nadýchni sa a buď vďačný.", "Tvoje vnútro je zdrojom sily.", "Si tu, aby si svietil.", "Dnes nechaj veci plynúť.", "Ticho je začiatok všetkého krásneho.", "Si dokonalý vo svojej nedokonalosti.", "Každý výdych prináša ľahkosť.", "Pokoj je cesta domov.", "Dýchaj a dôveruj.", "Tvoja energia je jedinečná.", "Si súčasťou zázraku života.", "Dnes buď láskavý ku každému, aj k sebe.", "Ticho je náruč, ktorá ťa vždy prijme.", "Si pokoj, ktorý hľadáš.", "Každý tón v tebe môže znieť pokojne.", "Nechaj dnešný deň zaznieť jemne.", "Si frekvencia, ktorú svet potrebuje.", "Pokoj sa nedá vynútiť. Dá sa pozvať.", "Dnes si všimni tri veci, za ktoré si vďačný.", "Unavená myseľ potrebuje ticho, nie viac myšlienok.", "Ráno sa nadýchni zámeru. Večer vydýchni deň.", "Mäkké srdce je odvážne srdce.", "Ak je toho veľa, urob len jednu vec.", "Svet nezrýchli, ak sa ponáhľaš ty.", "Si ako mesiac. Aj keď ťa nevidno celého, si celý.", "Dnešok si zaslúži tvoju pozornosť, nie tvoje obavy.", "Jemne sa vráť k sebe zakaždým, keď sa stratíš.", "Vnútorný hlas hovorí potichu. Stíš sa, aby si ho počul.", "Hviezdy svietia najkrajšie v tme.", "Tvoje tempo je správne tempo.", "Daruj si päť minút ticha.", "Si pokojná vlna v oceáne života.", "Čo dnes nestihneš, počká na teba aj zajtra.", "Láskavá myšlienka je prvý krok k pokoju.", "Dýchaj, akoby si mal všetok čas sveta."];
   { const n = new Date(), doy = Math.floor((n - new Date(n.getFullYear(), 0, 0)) / 864e5); $('thought').textContent = THOUGHTS[doy % THOUGHTS.length]; }
   renderWeek();
@@ -1381,6 +1413,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       $('qRes').innerHTML = '<div class="halo" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div><h2></h2><div class="hz"></div><p class="lead"></p>';
       $('qRes').querySelector('h2').textContent = S.name; $('qRes').querySelector('.hz').textContent = S.fl + ' Hz · ' + lenLabel(S.min);
       $('qRes').querySelector('p').textContent = S.blurb.replace(S.fl + ' Hz · ', '').replace(/^./, x => x.toUpperCase()) + '.';
+      const qh = heart(S); qh.classList.add('qfav'); qh.style.position = 'static'; $('qRes').appendChild(qh);
       $('qNext').textContent = 'Spustiť'; $('qNext').disabled = false;
     }
   }
@@ -1394,25 +1427,50 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function renderFav() { const on = !!cur && isFav(cur); $('fav').textContent = on ? '♥' : '♡'; $('fav').setAttribute('aria-pressed', String(on)); $('fav').setAttribute('aria-label', on ? 'Odobrať z obľúbených' : 'Pridať do obľúbených'); }
   $('fav').addEventListener('click', () => {
     if (!cur) return;
-    if (isFav(cur)) st.favs = st.favs.filter(f => f.id !== cur.id);
-    else st.favs.unshift(JSON.parse(JSON.stringify(cur)));
-    save(); renderFav(); renderFavs();
+    toggleFav(cur);
   });
-  function renderFavs() {
-    const box = $('favs'); box.innerHTML = '';
-    $('miFavs').hidden = !st.favs.length;
-    $('favCount').textContent = st.favs.length === 1 ? '1 obľúbená vec, spustíš jedným ťuknutím.' : st.favs.length + (st.favs.length < 5 ? ' obľúbené' : ' obľúbených') + ', spustíš jedným ťuknutím.';
+  function renderFavs() { ['favs', 'pFavs'].forEach(bid => renderFavsIn($(bid), bid === 'pFavs' ? 'profile' : 's-favs')); renderProfile(); }
+  function renderFavsIn(box, from) {
+    box.innerHTML = '';
     st.favs.forEach(S => {
       const r = document.createElement('div'); r.className = 'srow';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
       b.innerHTML = '<span class="n">♥ Obľúbené</span><span class="p"></span><span class="b"></span><span class="m"></span>';
       b.querySelector('.p').textContent = S.name; b.querySelector('.b').textContent = S.blurb || S.purpose || ''; b.querySelector('.m').textContent = lenLabel(minOf(S));
-      b.addEventListener('click', () => openSession(null, S, 's-favs'));
+      b.addEventListener('click', () => openSession(null, S, from));
       const d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = 'Odobrať'; d.style.fontSize = '11px';
-      d.addEventListener('click', () => { st.favs = st.favs.filter(f => f.id !== S.id); save(); renderFavs(); });
+      d.addEventListener('click', () => { st.favs = st.favs.filter(f => f.id !== S.id); save(); renderFavs(); syncHearts(); });
       r.appendChild(b); r.appendChild(d); box.appendChild(r);
     });
   }
+  // srdiečka a profil
+  function favOn(S) { return (st.favs || []).some(f => f.id === S.id); }
+  function setHeart(b, on) { b.textContent = on ? '♥' : '♡'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Odobrať z obľúbených' : 'Pridať do obľúbených'); }
+  function syncHearts() { document.querySelectorAll('.hb').forEach(b => setHeart(b, (st.favs || []).some(f => f.id === b.dataset.fid))); }
+  function toggleFav(S) {
+    if (!Array.isArray(st.favs)) st.favs = [];
+    if (favOn(S)) st.favs = st.favs.filter(f => f.id !== S.id); else st.favs.unshift(JSON.parse(JSON.stringify(S)));
+    save(); syncHearts(); renderFavs(); if (cur) renderFav();
+  }
+  function heart(S) { const b = document.createElement('button'); b.type = 'button'; b.className = 'hb'; b.dataset.fid = S.id; setHeart(b, favOn(S)); b.addEventListener('click', e => { e.stopPropagation(); toggleFav(S); }); return b; }
+  function wrapFav(btn, S) { const w = document.createElement('div'); w.className = 'frow'; w.appendChild(btn); w.appendChild(heart(S)); return w; }
+  function renderProfile() {
+    if (!profReady || !$('pHello')) return;
+    const n = (st.name || '').trim(); $('pHello').textContent = n ? 'Ahoj, ' + n : 'Môj profil';
+    const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7)); let w = 0;
+    for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); if (st.days && st.days[dkey(d)]) w++; }
+    $('stWeek').textContent = w; $('stAll').textContent = Object.keys(st.days || {}).length; $('stProgs').textContent = st.progs.length;
+    $('pSavedEmpty').hidden = !!st.progs.length; $('pFavEmpty').hidden = !!(st.favs || []).length;
+    $('profCount').textContent = st.progs.length || (st.favs || []).length ? st.progs.length + ' vlastných programov · ' + (st.favs || []).length + ' obľúbených' : 'Tvoje frekvencie a obľúbené na jednom mieste.';
+  }
+  var profReady = true;
+  let profFrom = 'home';
+  document.querySelectorAll('[data-prof]').forEach(b => b.addEventListener('click', () => { profFrom = b.dataset.prof; $('pName').value = st.name || ''; renderProfile(); show('profile'); }));
+  $('backProfile').addEventListener('click', () => show(profFrom));
+  $('pName').addEventListener('input', () => { st.name = $('pName').value.trim(); save(); renderProfile(); });
+  $('pBuild').addEventListener('click', () => show('s-progs'));
+  document.querySelectorAll('[data-go2]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.go2); }));
+  renderSaved(); syncHearts();
   renderFavs();
   { let sa = false; try { sa = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) {}
     $('goInstall').hidden = sa; $('goInstall').addEventListener('click', () => show('install')); }
