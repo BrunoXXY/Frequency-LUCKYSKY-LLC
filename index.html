@@ -1349,7 +1349,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     if (!C) { msg.style.color = '#B4584A'; msg.textContent = 'Tento kód nepoznáme. Skontroluj, či je napísaný presne ako vo videu.'; return; }
     const id = 'c_' + k; let P = st.progs.find(p => p.id === id);
     if (!P) { P = { id, name: C.name, breath: 'free', out: 'hp', lv: C.lv, segs: C.segs.map(s => Object.assign({}, s)) }; st.progs.unshift(P); save(); renderSaved(); }
-    msg.style.color = '#3F8F7C'; msg.textContent = 'Hotovo ✓ ' + C.name + ' je uložené vo Vlastných programoch.'; $('codeIn').value = '';
+    msg.style.color = '#3F8F7C'; msg.textContent = 'Hotovo ✓ Program „' + C.name + '“ je uložený vo Vlastných programoch.'; $('codeIn').value = '';
     setTimeout(() => openSession(null, progToS(P, P.id), 's-progs'), 700);
   }
   $('codeGo').addEventListener('click', redeem);
