@@ -305,7 +305,7 @@ body.paid .pm { display:none; }
   <div class="thought"><div class="t">Myšlienka dňa</div><q id="thought"></q></div>
   <div class="menu">
     
-    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie. Zadarmo do 30 minút.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie. Zadarmo do 15 minút.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7"/></svg></span><span><b>Dýchanie</b><span class="d">7 vedených dýchaní so zvukom. Hojdačka je zadarmo, ostatné sú Premium.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4"/></svg></span><span><b>Vytvoriť vlastný program</b><span class="pm">💎 Premium</span><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
@@ -1069,7 +1069,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     [[0, 'Nikdy'], [15, '15 min'], [30, '30 min'], [60, '1 h'], [120, '2 h'], [480, '8 h']].forEach(([m, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String((st.sleep || 0) === m));
       c.addEventListener('click', () => { st.sleep = m; save(); armSleep(true); renderEdit(); }); sb.appendChild(c); });
     const LS = S.segs && S.min && !LENGTHS.includes(S.min) ? LENGTHS.filter(x => x && x < S.min).concat([S.min], LENGTHS.filter(x => !x || x > S.min)) : LENGTHS;
-    LS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m) + (m === 0 || m > 30 ? ' 💎' : ''); c.setAttribute('aria-pressed', String(minOf(S) === m));
+    LS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m) + (m === 0 || m > 15 ? ' 💎' : ''); c.setAttribute('aria-pressed', String(minOf(S) === m));
       c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); }); lens.appendChild(c); });
     const gb = $('guides'); gb.innerHTML = '';
     [['wave', 'Šum vlnenia'], ['tone', 'Jemný tón'], ['off', 'Bez zvuku']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(st.guide === k));
@@ -1358,11 +1358,11 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   // ---------- frekvencie (tón + vlnenie, voľné dýchanie)
   const NOTE = 'Jemné vlnenie a pokojný tón. Dopraj si tento čas len pre seba.';
   const FREQS = [
-    { id: 'f396', name: 'Pokoj', hz: 396, beat: [10, 8], min: 30, lv: { rain: 25 }, blurb: 'Na stres a napätie. Mäkký tón s dažďom, ktorý spomalí.', sub: 'Alfa' },
-    { id: 'f285', name: 'Hlboký odpočinok', hz: 285, beat: [6, 3], min: 30, lv: { birds: 0, chimes: 0 }, blurb: 'Na večer a spánok. Hlboký tón, ktorý klesá do ticha.', sub: 'Théta → Delta' },
-    { id: 'f528', name: 'Energia', hz: 528, beat: [12, 16], min: 30, lv: { birds: 22, chimes: 0 }, blurb: 'Na ráno a nový štart. Jasný tón s vtákmi.', sub: 'Alfa → Beta' },
-    { id: 'f440', name: 'Sústredenie', hz: 440, beat: [12, 14], min: 30, lv: { birds: 0, chimes: 0 }, blurb: 'Na prácu a učenie. Čistý tón bez rušenia.', sub: 'Beta' },
-    { id: 'f432', name: 'Rovnováha', hz: 432, beat: [10, 10], min: 30, lv: { ocean: 28 }, blurb: 'Na celý deň. Harmonický tón s vlnami oceánu.', sub: 'Alfa' }
+    { id: 'f396', name: 'Pokoj', hz: 396, beat: [10, 8], min: 15, lv: { rain: 25 }, blurb: 'Na stres a napätie. Mäkký tón s dažďom, ktorý spomalí.', sub: 'Alfa' },
+    { id: 'f285', name: 'Hlboký odpočinok', hz: 285, beat: [6, 3], min: 15, lv: { birds: 0, chimes: 0 }, blurb: 'Na večer a spánok. Hlboký tón, ktorý klesá do ticha.', sub: 'Théta → Delta' },
+    { id: 'f528', name: 'Energia', hz: 528, beat: [12, 16], min: 15, lv: { birds: 22, chimes: 0 }, blurb: 'Na ráno a nový štart. Jasný tón s vtákmi.', sub: 'Alfa → Beta' },
+    { id: 'f440', name: 'Sústredenie', hz: 440, beat: [12, 14], min: 15, lv: { birds: 0, chimes: 0 }, blurb: 'Na prácu a učenie. Čistý tón bez rušenia.', sub: 'Beta' },
+    { id: 'f432', name: 'Rovnováha', hz: 432, beat: [10, 10], min: 15, lv: { ocean: 28 }, blurb: 'Na celý deň. Harmonický tón s vlnami oceánu.', sub: 'Alfa' }
   ].map(f => Object.assign({}, FREE, f, { purpose: f.hz + ' Hz', fl: f.hz, why: [['own', 'Tón ' + f.hz + ' Hz. ' + NOTE]] }));
   const fbox = $('freqs');
   FREQS.forEach(S => {
