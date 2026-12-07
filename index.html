@@ -254,6 +254,7 @@ body.paid .pm { display:none; }
 .sess .n { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
 .sess .n .pm { margin:0; }
 #splash { position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:radial-gradient(120% 60% at 50% -10%, rgba(232,214,246,.7), rgba(251,248,244,0) 60%), radial-gradient(80% 40% at 100% 100%, rgba(250,226,206,.45), rgba(251,248,244,0) 70%), #FBF8F4; transition:opacity 1.6s cubic-bezier(.4,0,.2,1), transform 1.6s cubic-bezier(.4,0,.2,1), filter 1.6s ease, visibility 1.6s; cursor:pointer; will-change:opacity,transform; }
+#splash .skip { position:absolute; left:50%; bottom:max(34px, env(safe-area-inset-bottom)); transform:translateX(-50%); border:1px solid #E2D8E8; background:rgba(255,255,255,.7); color:var(--muted); border-radius:999px; padding:10px 22px; font:500 13.5px var(--body); letter-spacing:.04em; cursor:pointer; }
 #splash.out { opacity:0; transform:scale(1.04); filter:blur(6px); visibility:hidden; }
 #splash ~ main { animation:none; }
 #splash .halo { width:250px; height:236px; margin:0 auto 6px; }
@@ -270,10 +271,11 @@ body.paid .pm { display:none; }
 <script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </head>
 <body>
-<div id="splash" role="presentation" aria-hidden="true">
+<div id="splash">
   <div class="halo"><i class="aura"></i><img src="img/figure.png" alt=""></div>
   <div class="brand">shambala<small>frequencies</small></div>
   <div class="sq">Remember,<br><em>you are energy</em></div>
+  <button class="skip" id="skip" type="button">Preskočiť</button>
 </div>
 <main>
 
