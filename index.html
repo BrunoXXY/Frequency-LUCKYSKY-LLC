@@ -420,10 +420,11 @@ body.paid .pm { display:none; }
   <button class="back" id="backBuild" type="button">← Späť</button>
   <div>
     <h2>Vlastný program</h2>
-    <p class="lead">Nastav úseky za sebou: frekvenciu pre ľavé a pravé ucho a dĺžku. Medzi úsekmi sa zvuk zmení plynulo počas prechodu.</p>
+    <p class="lead">Vyber, či chceš dva tóny so slúchadlami alebo jeden tón bez nich, a nastav úseky za sebou. Medzi úsekmi sa zvuk zmení plynulo počas prechodu.</p>
   </div>
   <section class="card" aria-labelledby="h-segs">
     <h4 id="h-segs">Úseky</h4>
+    <div class="chips" id="bout" role="group" aria-label="Počúvanie"></div>
     <div id="segs" style="display:flex;flex-direction:column;gap:10px"></div>
     <button class="linkbtn" id="addSeg" type="button">+ Pridať úsek</button>
   </section>
@@ -704,8 +705,8 @@ class Engine {
     const toneGain = this.toneGain = c.createGain(); toneGain.gain.value = o.toneLv / 100;
     // bez slúchadiel: jeden tón do oboch uší, ktorého hlasitosť pulzuje rýchlosťou vlnenia
     const oS = c.createOscillator(), oM = c.createOscillator();
-    schedKf(oS.frequency, kf, k => (k.L + k.R) / 2, tS, t0); schedKf(oM.frequency, kf, k => Math.max(0.1, Math.abs(k.R - k.L)), tS, t0);
-    const am = c.createGain(); am.gain.value = 0.5; const depth = c.createGain(); depth.gain.value = 0.5;
+    schedKf(oS.frequency, kf, k => k.L, tS, t0); schedKf(oM.frequency, kf, k => Math.max(0.1, Math.abs(k.R - k.L)), tS, t0);
+    const am = c.createGain(); am.gain.value = 0.5; const depth = c.createGain(); schedKf(depth.gain, kf, k => Math.abs(k.R - k.L) < 0.2 ? 0 : 0.5, tS, t0);
     oM.connect(depth); depth.connect(am.gain); oS.connect(am);
     const binG = this.binG = c.createGain(), spkG = this.spkG = c.createGain();
     binG.gain.value = o.spk ? 0 : 1; spkG.gain.value = o.spk ? 0.42 : 0;
@@ -885,6 +886,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function openSession(id, S, from) {
     if (engine) endSession();
     cur = S || SESSIONS[id]; finishedFlag = false; backTo = from || 'home';
+    if (cur.out) { st.spk = cur.out === 'spk'; save(); }
     $('sName').textContent = cur.name + ' · ' + cur.purpose;
     $('sBlurb').textContent = cur.blurb;
     renderPlan(); renderWhy(); renderEdit(); renderModes(); renderHear(); drawIdle(); setBtn(); idleStatus(); renderFav();
@@ -942,7 +944,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     h.innerHTML = '';
     const add = (t, body) => { const d = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = t; const p = document.createElement('span'); p.innerHTML = body; d.appendChild(bb); d.appendChild(p); h.appendChild(d); };
     const flow = S.segs ? ' Program: ' + S.segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz, prechody sú plynulé.' : ' V prvých ' + rampMin(S) + ' min relácie sa rozdiel plynule mení z ' + S.beat[0] + ' na ' + S.beat[1] + ' Hz a potom ostáva stály.';
-    if (st.spk) add('Jeden tón, ktorý jemne pulzuje', 'Tón <span class="v">' + fmt((p.L + p.R) / 2) + ' Hz</span> ide do oboch uší a jeho hlasitosť sa vlní <span class="v">' + fmt(b) + '-krát</span> za sekundu (pásmo ' + bandOf(b) + '). Funguje aj z reproduktora, slúchadlá netreba.' + flow);
+    if (st.spk) add('Jeden tón, ktorý jemne pulzuje', (b < 0.2 ? 'Čistý tón <span class="v">' + fmt(p.L) + ' Hz</span> do oboch uší, bez pulzovania. Funguje aj z reproduktora.' : 'Tón <span class="v">' + fmt(p.L) + ' Hz</span> ide do oboch uší a jeho hlasitosť sa vlní <span class="v">' + fmt(b) + '-krát</span> za sekundu (pásmo ' + bandOf(b) + '). Funguje aj z reproduktora, slúchadlá netreba.') + flow);
     else add('Dva tóny, každý do iného ucha', 'Ľavé ucho <span class="v">' + fmt(p.L) + ' Hz</span>, pravé ucho <span class="v">' + fmt(p.R) + ' Hz</span>. Rozdiel je <span class="v">' + fmt(b) + ' Hz</span>, takže mozog vníma vlnenie ' + fmt(b) + '-krát za sekundu (pásmo ' + bandOf(b) + ').' + flow);
     add('Vedenie dychu', glabel);
     add('Signály nádychu a výdychu', st.markLv > 0 ? 'Pri každej zmene krátky tón: <b>stúpajúci</b> znamená nádych, <b>klesajúci</b> výdych, <b>rovný vyšší tón</b> zadržanie a <b>rovný nižší tón</b> pauzu. Dych by si tak mal vedieť sledovať aj so zavretými očami.' : 'Vypnuté. Zmenu fázy vieš vyčítať len zo šumu a z kruhu.');
@@ -1094,13 +1096,13 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickPlay(); kick(); if (playing && !paused) wake(true); } });
 
   // ---------- vlastný program
-  const DEF = () => ({ name: '', breath: 'free', segs: [{ L: 200, R: 203, min: 2, glide: 0 }, { L: 406, R: 400, min: 8, glide: 60 }, { L: 800, R: 813, min: 5, glide: 60 }] });
+  const DEF = () => ({ name: '', breath: 'free', out: 'hp', segs: [{ L: 200, R: 203, min: 2, glide: 0 }, { L: 406, R: 400, min: 8, glide: 60 }, { L: 800, R: 813, min: 5, glide: 60 }] });
   let draft = DEF(), editId = null;
   const FREE = { intro: [], core: [[['Voľne dýchaj', 10, 0, 0, true]]], outro: [], rhythm: 'voľné dýchanie, bez vedenia', how: 'Dýchaj pokojne nosom, tak ako ti je príjemné. Kruh len jemne svieti.' };
   function progToS(P, key) {
     const B = P.breath !== 'free' && SESSIONS[P.breath] ? SESSIONS[P.breath] : FREE, segs = P.segs.map(s => ({ L: +s.L, R: +s.R, min: +s.min, glide: +s.glide || 0 })), tot = segs.reduce((a, s) => a + s.min, 0);
     return { id: 'p_' + key, name: P.name || 'Vlastný program', purpose: fmt(tot) + ' min', blurb: segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz' + (B === FREE ? ' · voľné dýchanie' : ' · dýchanie ' + B.name),
-      min: tot, fl: segs[0].L, beat: [Math.abs(segs[0].R - segs[0].L), Math.abs(segs[segs.length - 1].R - segs[segs.length - 1].L)], lv: { birds: 0, chimes: 0 }, segs: segs,
+      out: P.out || 'hp', min: tot, fl: segs[0].L, beat: [Math.abs(segs[0].R - segs[0].L), Math.abs(segs[segs.length - 1].R - segs[segs.length - 1].L)], lv: { birds: 0, chimes: 0 }, segs: segs,
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
       why: [['own', 'Tento program si nastavil sám. Frekvencie sa medzi úsekmi menia plynulo počas zvoleného prechodu, bez skokov.']] };
   }
@@ -1119,6 +1121,14 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const i = document.createElement('input'); i.type = 'text'; i.inputMode = 'decimal'; i.value = String(val).replace('.', ',');
     i.addEventListener('input', () => { on(num(i.value)); refresh(false); }); w.appendChild(i); return w;
   }
+  function renderOut() {
+    const m = $('bout'); m.innerHTML = '';
+    [['hp', '🎧 Dva tóny · so slúchadlami'], ['spk', '🔈 Jeden tón · bez slúchadiel']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String((draft.out || 'hp') === k));
+      c.addEventListener('click', () => { draft.out = k; renderOut(); renderSegs(); }); m.appendChild(c); });
+    const n = document.createElement('p'); n.className = 'fine'; n.style.textAlign = 'left'; n.style.width = '100%';
+    n.textContent = draft.out === 'spk' ? 'Jeden tón do oboch uší. Pulzovanie 0 = čistý tón, napríklad 4 = jemné pulzovanie 4-krát za sekundu.' : 'Každé ucho dostane iný tón a z rozdielu vznikne vlnenie. Potrebuješ slúchadlá.';
+    m.appendChild(n);
+  }
   function renderSegs() {
     const box = $('segs'); box.innerHTML = '';
     draft.segs.forEach((s, i) => {
@@ -1130,7 +1140,8 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       if (draft.segs.length > 1) hd.appendChild(x);
       d.appendChild(hd);
       const g = document.createElement('div'); g.className = 'gl';
-      g.appendChild(field('Ľavé ucho (Hz)', s.L, v => s.L = v)); g.appendChild(field('Pravé ucho (Hz)', s.R, v => s.R = v));
+      if (draft.out === 'spk') { g.appendChild(field('Tón (Hz)', s.L, v => { const p = Math.abs(s.R - s.L); s.L = v; s.R = v + p; })); g.appendChild(field('Pulzovanie (Hz)', fmt(Math.abs(s.R - s.L)), v => { s.R = s.L + (v || 0); })); }
+      else { g.appendChild(field('Ľavé ucho (Hz)', s.L, v => s.L = v)); g.appendChild(field('Pravé ucho (Hz)', s.R, v => s.R = v)); }
       g.appendChild(field('Dĺžka (min)', s.min, v => s.min = v));
       if (i > 0) g.appendChild(field('Plynulý prechod (s)', s.glide, v => s.glide = v));
       d.appendChild(g); box.appendChild(d);
@@ -1140,7 +1151,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function refresh() {
     draft.segs.forEach((s, i) => {
       const b = Math.abs(s.R - s.L), bd = $('segs').querySelectorAll('.seg .bd')[i];
-      if (bd) bd.textContent = isFinite(b) ? 'vlnenie ' + fmt(b) + ' Hz · ' + bandOf(b) : '–';
+      if (bd) bd.textContent = !isFinite(b) ? '–' : b < 0.2 ? 'čistý tón' : (draft.out === 'spk' ? 'pulzovanie ' : 'vlnenie ') + fmt(b) + ' Hz · ' + bandOf(b);
     });
     $('segs').querySelectorAll('.trans').forEach(t => { const s = draft.segs[+t.dataset.i]; t.textContent = s && s.glide > 0 ? 'plynulý prechod ' + fmt(s.glide) + ' s' : 'okamžitá zmena'; });
     const err = check(draft); $('berr').textContent = err;
@@ -1163,7 +1174,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     draft = JSON.parse(JSON.stringify(P || DEF())); editId = id || null;
     $('bname').value = draft.name || ''; $('bsave').textContent = editId ? 'Uložiť zmeny' : 'Uložiť do Vlastných programov';
     const od = $('bdel'); if (od) od.remove(); if (editId) addDel();
-    renderSegs(); renderBreath(); show('build');
+    renderOut(); renderSegs(); renderBreath(); show('build');
   }
   function addDel() {
     if ($('bdel')) return;
