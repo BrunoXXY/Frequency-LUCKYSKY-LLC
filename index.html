@@ -262,7 +262,7 @@ body.paid .pm { display:none; }
   <div class="week"><div class="t">Tvoj týždeň</div><div class="dots" id="dots"></div><div class="h" id="weekHint"></div></div>
   <div class="thought"><div class="t">Myšlienka dňa</div><q id="thought"></q></div>
   <div class="menu">
-    <button class="mi" type="button" data-prof="explore"><span class="ic" style="background:#FBEAF2">👤</span><span><b>Môj profil</b><span class="d" id="profCount">Tvoje frekvencie a obľúbené na jednom mieste.</span></span><span class="ch">›</span></button>
+    
     <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8">〰️</span><span><b>Frekvencie</b><span class="d">5 pokojných tónov s jemným vlnením na pokoj, spánok, energiu aj sústredenie. Zadarmo do 30 minút.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8">🌬️</span><span><b>Dýchanie</b><span class="d">7 vedených dýchaní so zvukom. Hojdačka je zadarmo, ostatné sú Premium.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE">✦</span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
@@ -1461,7 +1461,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); if (st.days && st.days[dkey(d)]) w++; }
     $('stWeek').textContent = w; $('stAll').textContent = Object.keys(st.days || {}).length; $('stProgs').textContent = st.progs.length;
     $('pSavedEmpty').hidden = !!st.progs.length; $('pFavEmpty').hidden = !!(st.favs || []).length;
-    $('profCount').textContent = st.progs.length || (st.favs || []).length ? st.progs.length + ' vlastných programov · ' + (st.favs || []).length + ' obľúbených' : 'Tvoje frekvencie a obľúbené na jednom mieste.';
+    if ($('profCount')) $('profCount').textContent = st.progs.length || (st.favs || []).length ? st.progs.length + ' vlastných programov · ' + (st.favs || []).length + ' obľúbených' : 'Tvoje frekvencie a obľúbené na jednom mieste.';
   }
   var profReady = true;
   let profFrom = 'home';
