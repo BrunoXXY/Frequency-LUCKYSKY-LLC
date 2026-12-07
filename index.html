@@ -198,6 +198,8 @@ div.brand small { font-size:12px; margin-top:6px; }
 .bands { display:flex; flex-direction:column; gap:8px; }
 .bands div { display:grid; grid-template-columns:70px 72px 1fr; gap:8px; align-items:baseline; font-size:14px; }
 .bands b { font-family:var(--display); font-size:19px; font-weight:500; }
+.bands.tones div { grid-template-columns:78px 84px 1fr; }
+.bands.tones span:nth-of-type(1) { color:var(--accent); font-weight:500; }
 .bands span { color:var(--muted); }
 .pm { display:inline-block; font-family:var(--body); font-size:10.5px; font-weight:500; letter-spacing:.04em; color:#7A5C9E; background:linear-gradient(90deg,#F1E6FB,#FBEFF6); border:1px solid #E2D2F0; border-radius:999px; padding:2px 8px; vertical-align:4px; margin-left:6px; white-space:nowrap; }
 .tile .pm { margin:0; vertical-align:0; }
@@ -302,6 +304,31 @@ body.paid .pm { display:none; }
     <div><b>Alfa</b><span>8 – 13 Hz</span><span>pokojná bdelosť, oddych</span></div>
     <div><b>Beta</b><span>13 – 30 Hz</span><span>sústredenie, aktivita</span></div>
     <div><b>Gama</b><span>30+ Hz</span><span>vysoká pozornosť</span></div></div></section>
+  <section class="card learn"><h4>Mapa tónov</h4><p>Základný tón môžeš nastaviť od 20 do 1500 Hz. Takto sa približne líši, ako znie a na čo sa hodí:</p><div class="bands tones">
+    <div><b>20–100</b><span>veľmi hlboké</span><span>dunivé, cítiš ich skôr v tele než v ušiach. Na krátke uzemnenie.</span></div>
+    <div><b>100–300</b><span>hlboké</span><span>mäkké a obklopujúce. Najlepšie na spánok, večer a dlhé počúvanie.</span></div>
+    <div><b>300–500</b><span>teplé</span><span>príjemný stred. Na pokoj, meditáciu aj celodenné počúvanie.</span></div>
+    <div><b>500–800</b><span>jasné</span><span>svieže a prebúdzajúce. Na ráno, energiu a sústredenie.</span></div>
+    <div><b>800–1500</b><span>vysoké</span><span>ostrejšie, ucho sa pri nich unaví rýchlejšie. Skôr na kratšie úseky.</span></div></div></section>
+  <section class="card learn"><h4>Známe tóny a s čím sa spájajú</h4><p>Tieto tóny pochádzajú z tradície solfeggio a z hudby. Môžeš si ich zadať do vlastného programu.</p><div class="bands tones">
+    <div><b>174 Hz</b><span>Uzemnenie</span><span>pocit bezpečia a pevnej pôdy pod nohami</span></div>
+    <div><b>285 Hz</b><span>Obnova</span><span>oddych tela, regenerácia, hlboký odpočinok</span></div>
+    <div><b>396 Hz</b><span>Uvoľnenie</span><span>púšťanie strachu, viny a napätia</span></div>
+    <div><b>417 Hz</b><span>Zmena</span><span>nový začiatok, uzavretie starého</span></div>
+    <div><b>432 Hz</b><span>Harmónia</span><span>„prirodzené ladenie“, pokoj a rovnováha</span></div>
+    <div><b>440 Hz</b><span>Jasnosť</span><span>svetový štandard ladenia, čistá hlava</span></div>
+    <div><b>528 Hz</b><span>Láska</span><span>„tón lásky“, radosť, nová energia</span></div>
+    <div><b>639 Hz</b><span>Vzťahy</span><span>porozumenie, blízkosť, harmónia s ľuďmi</span></div>
+    <div><b>741 Hz</b><span>Vyjadrenie</span><span>jasné myslenie, sebavyjadrenie, tvorivosť</span></div>
+    <div><b>852 Hz</b><span>Intuícia</span><span>vnútorný hlas, prebudenie</span></div>
+    <div><b>963 Hz</b><span>Spojenie</span><span>vnútorné svetlo, pocit jednoty</span></div></div></section>
+  <section class="card learn"><h4>Známe rytmy vlnenia</h4><div class="bands tones">
+    <div><b>2–3 Hz</b><span>Delta</span><span>hlboký spánok</span></div>
+    <div><b>6 Hz</b><span>Théta</span><span>meditácia, snívanie</span></div>
+    <div><b>7,83 Hz</b><span>Schumann</span><span>„rytmus Zeme“, prirodzené kmitanie atmosféry okolo planéty</span></div>
+    <div><b>10 Hz</b><span>Alfa</span><span>pokojná bdelosť, uvoľnenie</span></div>
+    <div><b>14 Hz</b><span>Beta</span><span>sústredenie pri práci</span></div>
+    <div><b>40 Hz</b><span>Gama</span><span>plná pozornosť</span></div></div></section>
   <section class="card learn"><h4>Tóny v appke</h4><p><b>285 Hz</b> Hlboký odpočinok · <b>396 Hz</b> Pokoj · <b>432 Hz</b> Rovnováha · <b>440 Hz</b> Sústredenie · <b>528 Hz</b> Energia</p></section>
   <section class="card learn"><h4>Ako si zostaviť vlastný program</h4><ol>
     <li><b>Základný tón</b> (ľavé ucho) daj medzi 100 a 500 Hz. Je to najpríjemnejšie na dlhé počúvanie.</li>
