@@ -502,7 +502,7 @@ body.paid .pm { display:none; }
     <div class="chips" id="lens" role="group" aria-label="Dĺžka relácie"></div>
     <div class="row" id="sleepLbl"><div class="l"><label>Vypnúť po</label><span>na konci sa zvuk pomaly stíši</span></div></div>
     <div class="chips" id="sleep" role="group" aria-label="Časovač vypnutia"></div>
-    <div class="row"><div class="l"><label>Vedenie dychu</label><span>čo ti hovorí nádych a výdych</span></div></div>
+    <div class="row" id="guidesLbl"><div class="l"><label>Vedenie dychu</label><span>čo ti hovorí nádych a výdych</span></div></div>
     <div class="chips" id="guides" role="group" aria-label="Vedenie dychu"></div>
     <div id="sliders" style="display:flex;flex-direction:column;gap:8px"></div>
   </section>
@@ -839,7 +839,7 @@ class Engine {
     // signály zmeny fázy: stúpajúci tón = nádych, klesajúci = výdych, rovný tón = zadržanie alebo pauza
     const mo = this.mosc = c.createOscillator(); mo.frequency.value = 440;
     const mEnv = this.mEnv = c.createGain(); mEnv.gain.value = 0;
-    const ml = this.markLvl = c.createGain(); ml.gain.value = (o.markLv == null ? 6 : o.markLv) / 100;
+    const ml = this.markLvl = c.createGain(); ml.gain.value = (o.markLv == null ? 14 : o.markLv) / 100;
     mo.connect(mEnv); mEnv.connect(ml); ml.connect(master); mo.start(tS); this.srcs.push(mo);
     this.scheduleMarks(0);
     this.setGuide(o.guide, true);
@@ -919,13 +919,18 @@ class Engine {
       const a = t0 + ph.start;
       if (a < now || ph.free) continue;
       const d = Math.min(0.5, ph.dur * 0.5);
-      let f0, f1;
-      if (ph.e1 > ph.e0 + 1e-6) { f0 = 392; f1 = 523; }          // nádych: stúpa
-      else if (ph.e1 < ph.e0 - 1e-6) { f0 = 523; f1 = 392; }     // výdych: klesá
-      else if (ph.e0 > 0.5) { f0 = f1 = 523; }                   // zadržanie s plnými pľúcami
-      else { f0 = f1 = 330; }                                    // pauza naprázdno
-      F.setValueAtTime(f0, a); if (f1 !== f0) F.linearRampToValueAtTime(f1, a + d);
-      G.setValueAtTime(0, a); G.linearRampToValueAtTime(PK, a + 0.03); G.linearRampToValueAtTime(0, a + d);
+      if (ph.e1 > ph.e0 + 1e-6 || ph.e1 < ph.e0 - 1e-6) {          // nádych stúpa, výdych klesá
+        const up = ph.e1 > ph.e0, f0 = up ? 392 : 523, f1 = up ? 523 : 392;
+        F.setValueAtTime(f0, a); F.linearRampToValueAtTime(f1, a + d);
+        G.setValueAtTime(0, a); G.linearRampToValueAtTime(PK, a + 0.03); G.linearRampToValueAtTime(0, a + d);
+      } else if (ph.e0 > 0.5) {                                      // zadržanie: dve jemné cinknutia
+        F.setValueAtTime(659, a);
+        for (const o of [0, 0.3]) { G.setValueAtTime(0, a + o); G.linearRampToValueAtTime(PK * 0.85, a + o + 0.02); G.linearRampToValueAtTime(0, a + o + 0.22); }
+      } else {                                                       // pauza: jeden nízky, dlhší doznievajúci tón
+        const dd = Math.min(1.2, ph.dur * 0.6);
+        F.setValueAtTime(262, a);
+        G.setValueAtTime(0, a); G.linearRampToValueAtTime(PK, a + 0.05); G.linearRampToValueAtTime(PK * 0.35, a + dd * 0.4); G.linearRampToValueAtTime(0, a + dd);
+      }
     }
   }
   setSleep(tAbs) {   // časovač pri ∞: posledných 90 s plynulé stíšenie
@@ -961,8 +966,8 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const $ = id => document.getElementById(id);
   const audio = $('audio');
   const KEY = 'stastie2';
-  let st = { lvv: 2, toneLv: 70, breathLv: 7, markLv: 6, guide: 'wave', spk: false, mix: false, sleep: 0, favs: [], min: {}, lv: {}, progs: [], days: {} };
-  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') st = Object.assign(st, sv, { min: Object.assign({}, sv.min || {}), lv: Object.assign({}, sv.lv || {}) }); if (sv.lvv !== 2) { st.lvv = 2; st.breathLv = 7; st.markLv = 6; } if (!Array.isArray(st.progs)) st.progs = []; } catch (e) {}
+  let st = { lvv: 3, toneLv: 70, breathLv: 7, markLv: 14, guide: 'wave', spk: false, mix: false, sleep: 0, favs: [], min: {}, lv: {}, progs: [], days: {} };
+  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') st = Object.assign(st, sv, { min: Object.assign({}, sv.min || {}), lv: Object.assign({}, sv.lv || {}) }); if (sv.lvv !== 3) { st.lvv = 3; st.breathLv = 7; st.markLv = 14; } if (!Array.isArray(st.progs)) st.progs = []; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const fmt = v => String(Math.round(v * 10) / 10).replace('.', ',');
   const bandOf = b => b < 4 ? 'Delta' : b < 8 ? 'Théta' : b < 13 ? 'Alfa' : b < 30 ? 'Beta' : 'Gama';
@@ -998,6 +1003,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     $('sName').textContent = cur.name + ' · ' + cur.purpose;
     $('sBlurb').textContent = cur.blurb;
     renderPlan(); renderWhy(); renderEdit(); renderModes(); renderHear(); drawIdle(); setBtn(); idleStatus(); renderFav();
+    const nb = noBreath(cur); $('stages').hidden = nb; document.querySelector('#sess .legend').hidden = nb; $('guidesLbl').hidden = $('guides').hidden = nb;
     show('sess');
   }
   function playMsg() { return st.mix ? 'Hrá spolu s tvojou hudbou. Nechaj appku otvorenú, obrazovka ostane svietiť.' : 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; }
@@ -1018,6 +1024,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     sleepAt = (fromNow ? Math.max(actx.currentTime, engine.t0) : engine.t0) + st.sleep * 60; engine.setSleep(sleepAt);
   }
   function isFree(S) { return !!(S.core && S.core.length === 1 && S.core[0].length === 1 && S.core[0][0][4] && S.core[0][0][1] === 10); }
+  function noBreath(S) { return isFree(S) && !(S.intro && S.intro.length); }
   function renderPlan() {
     if (cur.segs) {
       const ol = $('plan'); ol.innerHTML = '';
@@ -1055,10 +1062,10 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const flow = S.segs ? ' Program: ' + S.segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz, prechody sú plynulé.' : ' V prvých ' + rampMin(S) + ' min relácie sa rozdiel plynule mení z ' + S.beat[0] + ' na ' + S.beat[1] + ' Hz a potom ostáva stály.';
     if (st.spk) add('Jeden tón, ktorý jemne pulzuje', (b < 0.2 ? 'Čistý tón <span class="v">' + fmt(p.L) + ' Hz</span> do oboch uší, bez pulzovania. Funguje aj z reproduktora.' : 'Tón <span class="v">' + fmt(p.L) + ' Hz</span> ide do oboch uší a jeho hlasitosť sa vlní <span class="v">' + fmt(b) + '-krát</span> za sekundu (pásmo ' + bandOf(b) + '). Funguje aj z reproduktora, slúchadlá netreba.') + flow);
     else add('Dva tóny, každý do iného ucha', 'Ľavé ucho <span class="v">' + fmt(p.L) + ' Hz</span>, pravé ucho <span class="v">' + fmt(p.R) + ' Hz</span>. Rozdiel je <span class="v">' + fmt(b) + ' Hz</span>, takže mozog vníma vlnenie ' + fmt(b) + '-krát za sekundu (pásmo ' + bandOf(b) + ').' + flow);
-    add('Vedenie dychu', glabel);
-    add('Signály nádychu a výdychu', st.markLv > 0 ? 'Pri každej zmene krátky tón: <b>stúpajúci</b> znamená nádych, <b>klesajúci</b> výdych, <b>rovný vyšší tón</b> zadržanie a <b>rovný nižší tón</b> pauzu. Dych tak môžeš sledovať aj so zavretými očami.' : 'Vypnuté. Zmenu fázy vieš vyčítať len zo šumu a z kruhu.');
+    if (!noBreath(S)) add('Vedenie dychu', glabel);
+    if (!noBreath(S)) add('Signály nádychu a výdychu', st.markLv > 0 ? 'Pri každej zmene krátky tón: <b>stúpajúci</b> znamená nádych, <b>klesajúci</b> výdych, <b>dve jemné cinknutia</b> zadržanie a <b>jeden nízky doznievajúci tón</b> pauzu. Dych tak môžeš sledovať aj so zavretými očami.' : 'Vypnuté. Zmenu fázy vieš vyčítať len zo šumu a z kruhu.');
     add('Zvuky prírody', nat.length ? nat.join(', ') + '. Len ako jemné pozadie.' : 'Vypnuté.');
-    add('Rytmus', S.rhythm + '.');
+    if (!noBreath(S)) add('Rytmus', S.rhythm + '.');
   }
   setInterval(() => { if (playing) tickPlay(); if (cur && $('sess').dataset.on === '1' && playing) renderHear(); }, 1000);
 
@@ -1085,8 +1092,8 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       row.appendChild(inp); row.appendChild(out); sl.appendChild(row);
     };
     slider('Tóny do uší', 'dva tóny, z ktorých vzniká vlnenie', () => st.toneLv, v => { st.toneLv = v; if (engine) engine.setTone(v); });
-    slider('Vedenie dychu', 'šum alebo tón', () => st.breathLv, v => { st.breathLv = v; if (engine) engine.setBreath(v); });
-    slider('Signály nádychu a výdychu', 'tón pri každej zmene', () => st.markLv, v => { st.markLv = v; if (engine) engine.setMarks(v); renderHear(); });
+    if (!noBreath(S)) slider('Vedenie dychu', 'šum alebo tón', () => st.breathLv, v => { st.breathLv = v; if (engine) engine.setBreath(v); });
+    if (!noBreath(S)) slider('Signály nádychu a výdychu', 'tón pri každej zmene', () => st.markLv, v => { st.markLv = v; if (engine) engine.setMarks(v); renderHear(); });
     LAYERS.forEach(l => slider(l.label + ' 💎', 'zvuky prírody · Premium', () => lvOf(S, l.id), v => {
       st.lv[S.id] = Object.assign({}, st.lv[S.id], { [l.id]: v }); if (engine) { engine.setLayerLevel(l.id, v); if (v > 0) ensureLayer(l.id); } renderHear();
     }));
@@ -1202,7 +1209,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     bcircle.style.transform = 'scale(' + (0.5 + 0.5 * e).toFixed(3) + ')';
     const kind = ph.free ? 'free' : ph.e1 > ph.e0 + 1e-6 ? 'in' : ph.e1 < ph.e0 - 1e-6 ? 'out' : ph.e0 > 0.5 ? 'hold' : 'rest', C = RING[kind];
     bcircle.style.setProperty('--ring', C[0]); bcircle.style.setProperty('--glow', C[1]);
-    blabel.textContent = (ph.label === 'Napni telo' || ph.label === 'Voľne dýchaj') ? ph.label : '';
+    blabel.textContent = noBreath(cur) ? '' : (ph.label === 'Napni telo' || ph.label === 'Voľne dýchaj') ? ph.label : '';
     bcount.textContent = ph.dur >= 3 && !(ph.free && isFree(cur)) ? String(Math.max(1, Math.ceil(ph.dur - (rel - ph.start)))) : '';
     stagesBox.childNodes.forEach(s => s.dataset.on = s.dataset.k === ph.stage ? '1' : '0');
     $('remain').textContent = engine.finite ? 'Zostáva ' + mmss(engine.dur - rel) : sleepAt ? 'Vypne sa o ' + mmss(sleepAt - actx.currentTime) : 'Uplynulo ' + mmss(rel);
