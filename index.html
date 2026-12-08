@@ -265,6 +265,7 @@ body.paid .pm { display:none; }
 .start { min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); justify-content:center; gap:18px; }
 .start .ask { margin:6px 0 10px; }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+.brlen{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid #EADFF2}.brlen>span{font-size:15px;color:#4A4450}.brlen>div{display:flex;align-items:center;gap:10px}.brlen b{min-width:58px;text-align:center;font-weight:600}.brlen .chip{width:40px;height:40px;padding:0;font-size:20px;line-height:1}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1413,13 +1414,13 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const WHEN = [['now', '⏱️', 'Teraz hneď'], ['morning', '🌅', 'Ráno'], ['day', '🌤️', 'Cez deň'], ['evening', '🌆', 'Večer'], ['bed', '🛏️', 'Pred spaním']];
   const LEN = [[5, '5 minút'], [10, '10 minút'], [15, '15 minút'], [20, '20 minút'], [30, '30 minút'], [0, 'Bez obmedzenia (∞)']].map(([m, t]) => [m, m ? '⏳' : '♾️', t]);
   const OUT = [['hp', '🎧', 'So slúchadlami'], ['spk', '🔈', 'Bez slúchadiel']];
-  const BR = [['yes', '🌬️', 'Áno, s vedením dychu'], ['no', '🎧', 'Nie, chcem len počúvať']];
+  const BR = [['yes', '🌬️', 'Áno, začnem dýchaním'], ['no', '🎧', 'Nie, chcem len počúvať']];
   const Q = [
     { t: 'Čo práve prežívaš?', l: 'Vyber, čo je ti najbližšie. Zlá odpoveď neexistuje.', o: MOODS, k: 'mood' },
     { t: 'Kedy budeš počúvať?', l: 'Podľa toho upravím, kam ťa zvuk dovedie.', o: WHEN, k: 'when' },
     { t: 'Koľko máš času?', l: 'Pri ∞ frekvencia hrá, kým ju nezastavíš.', o: LEN, k: 'len' },
     { t: 'Ako budeš počúvať?', l: 'So slúchadlami sa vlnenie vytvorí medzi ušami, bez nich tón jemne pulzuje.', o: OUT, k: 'out' },
-    { t: 'Chceš pri tom dýchať?', l: 'Appka ťa povedie nádychom aj výdychom.', o: BR, k: 'br' }
+    { t: 'Chceš začať dýchaním?', l: 'Na začiatku ťa appka chvíľu povedie dychom. Potom už len počúvaš.', o: BR, k: 'br' }
   ];
   let qi = 0, qa = {}, quizFrom = 'home';
   function profile() {
@@ -1430,15 +1431,24 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const a = Math.max(1, Math.round(T * 0.25 * 2) / 2), rest = T - a;
     const segs = [{ L: c, R: c + b0, min: a, glide: 0 }, { L: c, R: c + b1, min: rest, glide: Math.round(Math.min(180, rest * 60 * 0.5)) }];
     if (qa.when === 'bed' && qa.mood !== 'focus' && qa.mood !== 'tired' && T >= 10) { segs[1].min = rest - 3; segs.push({ L: c, R: c + Math.min(b1, 2.5), min: 3, glide: 120 }); }
-    const B = qa.br === 'yes' ? SESSIONS[M[5]] : FREE, lv = Object.assign({ birds: 0, chimes: 0 }, M[6]);
+    const B0 = qa.br === 'yes' ? SESSIONS[M[5]] : null, lv = Object.assign({ birds: 0, chimes: 0 }, M[6]);
+    let B = FREE;
+    if (B0) {   // dýchanie len na začiatku, potom voľné počúvanie
+      let bm = +qa.brMin || 3; if (T > 0) bm = Math.max(1, Math.min(bm, T - 1));
+      const pre = B0.intro.slice(); let sec = pre.reduce((a, c) => a + sumDur(c), 0), k = 0;
+      while (sec + sumDur(B0.core[k % B0.core.length]) <= bm * 60 || k === 0) { const c = B0.core[k % B0.core.length]; pre.push(c); sec += sumDur(c); k++; }
+      B0.outro.forEach(c => pre.push(c));
+      B = { name: B0.name, intro: pre, core: FREE.core, outro: [], rhythm: B0.rhythm,
+        how: 'Prvé ' + bm + ' min ťa vedie dýchanie ' + B0.name + ' (' + B0.rhythm + '). Potom už dýchaš voľne a len počúvaš.' };
+    }
     if (qa.when === 'bed') lv.birds = 0;
     const names = { stress: 'Uvoľnenie', anx: 'Bezpečný prístav', sleep: 'Hlboký spánok', sad: 'Svetlo vo vnútri', think: 'Tichá myseľ', tired: 'Nový dych', focus: 'Jasná hlava', med: 'Vnútorné ticho' };
     if (T === 0) return { id: 'q_' + qa.mood + '_' + qa.when + '_inf', name: names[qa.mood], purpose: '∞', min: 0, fl: c, beat: [b0, b1], lv: lv,
-      blurb: c + ' Hz · vlnenie ' + fmt(b0) + ' → ' + fmt(b1) + ' Hz · bez obmedzenia' + (B === FREE ? ' · len počúvanie' : ' · dýchanie ' + B.name),
+      blurb: c + ' Hz · vlnenie ' + fmt(b0) + ' → ' + fmt(b1) + ' Hz · bez obmedzenia' + (B === FREE ? ' · len počúvanie' : ' · ' + (+qa.brMin || 3) + ' min dýchanie ' + B.name),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
       why: [['own', 'Zostavené podľa tvojich odpovedí: ' + M[2].toLowerCase() + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tón ' + c + ' Hz. ' + NOTE]] };
     return { id: 'q_' + qa.mood + '_' + qa.when, name: names[qa.mood], purpose: T + ' min', min: T, fl: c, beat: [b0, segs[segs.length - 1].R - c], lv: lv, segs: segs,
-      blurb: c + ' Hz · vlnenie ' + segs.map(s => fmt(s.R - s.L)).join(' → ') + ' Hz' + (B === FREE ? ' · len počúvanie' : ' · dýchanie ' + B.name),
+      blurb: c + ' Hz · vlnenie ' + segs.map(s => fmt(s.R - s.L)).join(' → ') + ' Hz' + (B === FREE ? ' · len počúvanie' : ' · ' + Math.min(+qa.brMin || 3, Math.max(1, T - 1)) + ' min dýchanie ' + B.name),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
       why: [['own', 'Zostavené podľa tvojich odpovedí: ' + M[2].toLowerCase() + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tón ' + c + ' Hz. ' + NOTE]] };
   }
@@ -1452,6 +1462,17 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       q.o.forEach(o => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', String(String(qa[q.k]) === String(o[0])));
         b.innerHTML = '<span class="e"></span><span></span><span class="c"></span>'; b.children[0].innerHTML = ICO[{"stress": "lotus", "anx": "cloud", "sleep": "moon", "sad": "drop", "think": "spiral", "tired": "bolt", "focus": "target", "med": "med", "now": "clock", "morning": "sunrise", "day": "day", "evening": "dusk", "bed": "bed", "yes": "wind", "no": "hp", "hp": "hp", "spk": "spk"}[o[0]] || (o[0] === 0 ? 'inf' : 'clock')]; b.children[1].textContent = o[2];
         b.addEventListener('click', () => { qa[q.k] = o[0]; renderQuiz(); }); box.appendChild(b); });
+      if (q.k === 'br' && qa.br === 'yes') {
+        if (!qa.brMin) qa.brMin = 3;
+        const w = document.createElement('div'); w.className = 'brlen';
+        w.innerHTML = '<span>Ako dlho dýchať</span><div><button type="button" class="chip" aria-label="Kratšie">−</button><b></b><button type="button" class="chip" aria-label="Dlhšie">+</button></div>';
+        w.querySelector('b').textContent = qa.brMin + ' min';
+        const [mi, pl] = w.querySelectorAll('button');
+        mi.disabled = qa.brMin <= 1; pl.disabled = qa.brMin >= 10;
+        mi.addEventListener('click', () => { qa.brMin = Math.max(1, qa.brMin - 1); renderQuiz(); });
+        pl.addEventListener('click', () => { qa.brMin = Math.min(10, qa.brMin + 1); renderQuiz(); });
+        box.appendChild(w);
+      }
       $('qNext').textContent = qi === Q.length - 1 ? 'Ukáž moju frekvenciu' : 'Pokračovať'; $('qNext').disabled = qa[q.k] == null;
     } else {
       const S = profile(); $('qNum').textContent = 'Hotovo'; $('qTitle').textContent = 'Tvoja frekvencia je pripravená'; $('qLead').textContent = '';
