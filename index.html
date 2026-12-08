@@ -266,6 +266,8 @@ body.paid .pm { display:none; }
 .start .ask { margin:6px 0 10px; }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 .brlen{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid #EADFF2}.brlen>span{font-size:15px;color:#4A4450}.brlen>div{display:flex;align-items:center;gap:10px}.brlen b{min-width:58px;text-align:center;font-weight:600}.brlen .chip{width:40px;height:40px;padding:0;font-size:20px;line-height:1}
+.bnote{margin:0;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#EEF8F4,#F6F0FA);border:1px solid #D8ECE4;font-size:14px;line-height:1.5;color:#4A4450;text-align:left}#sess .bnote{font-size:13px;text-align:center;margin:2px 0 0}
+.codebox{align-self:stretch;margin-top:6px;text-align:center}.codebox summary{list-style:none;display:inline-block;cursor:pointer;font-size:14px;color:var(--accent);border-bottom:1px solid #CDB7E2;padding-bottom:1px}.codebox summary::-webkit-details-marker{display:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -353,6 +355,7 @@ body.paid .pm { display:none; }
   <button class="back" data-back="explore" type="button">← Späť</button>
   <h2>Dýchanie so zvukom</h2>
   <p class="lead">Aplikácia ti nastaví dych, tóny aj zvuky a povedie ťa celou reláciou: rozbehom, jadrom a doznievaním.</p>
+  <p class="bnote"><b>Dýchaj do brucha.</b> Pri nádychu sa brucho jemne nafúkne, hrudník a plecia ostávajú v pokoji. Pri výdychu brucho pomaly klesá. Dýchaj nosom, ak sa dá.</p>
   <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
 
@@ -362,14 +365,12 @@ body.paid .pm { display:none; }
   <h2>Vlastné programy</h2>
   <p class="lead">Poskladaj si program z úsekov s vlastnými Hz, dĺžkou a plynulými prechodmi.</p>
   <button class="mk" id="goBuild" type="button"><span class="ico">+</span><span><b>Vytvor nový program</b><span>Úseky s vlastnými Hz a plynulými prechodmi</span></span></button>
-  <section class="card" aria-labelledby="h-code">
-    <h4 id="h-code">Mám kód</h4>
-    <p>Kód dostaneš v správe pod naším videom. Zadaj ho a program sa ti sám nastaví.</p>
-    <div style="display:flex;gap:8px"><input class="tin" id="codeIn" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Kód z videa" aria-label="Kód programu"><button class="chip" id="codeGo" type="button" style="flex:none">Použiť</button></div>
-    <div class="err" id="codeMsg" role="status" aria-live="polite" style="text-align:left"></div>
-  </section>
   <p class="fine">* Odporúčame si najprv pozrieť <a href="#" id="toLearn">Vysvetlenie frekvencií</a>.</p>
   <div class="saved" id="saved"></div>
+  <details class="codebox"><summary>Máš kód z videa?</summary>
+    <div style="display:flex;gap:8px;margin-top:10px"><input class="tin" id="codeIn" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Zadaj kód" aria-label="Kód programu"><button class="chip" id="codeGo" type="button" style="flex:none">Použiť</button></div>
+    <div class="err" id="codeMsg" role="status" aria-live="polite" style="text-align:left"></div>
+  </details>
 </section>
 
 <!-- ============ VYSVETLENIE ============ -->
@@ -409,13 +410,14 @@ body.paid .pm { display:none; }
     <div><b>10 Hz</b><span>Alfa</span><span>pokojná bdelosť, uvoľnenie</span></div>
     <div><b>14 Hz</b><span>Beta</span><span>sústredenie pri práci</span></div>
     <div><b>40 Hz</b><span>Gama</span><span>plná pozornosť</span></div></div></section>
-  <section class="card learn"><h4>Tóny v appke</h4><p><b>285 Hz</b> Hlboký odpočinok · <b>396 Hz</b> Pokoj · <b>432 Hz</b> Rovnováha · <b>440 Hz</b> Sústredenie · <b>528 Hz</b> Energia</p></section>
+  <section class="card learn"><h4>Tóny v appke</h4><p><b>285 Hz</b> Hlboký odpočinok · <b>396 Hz</b> Úľava · <b>432 Hz</b> Harmónia · <b>440 Hz</b> Sústredenie · <b>528 Hz</b> Energia</p></section>
   <section class="card learn"><h4>Ako si zostaviť vlastný program</h4><ol>
     <li><b>Základný tón</b> (ľavé ucho) daj medzi 100 a 500 Hz. Je to najpríjemnejšie na dlhé počúvanie.</li>
     <li><b>Pravé ucho</b> nastav o toľko vyššie alebo nižšie, aké vlnenie chceš. 200 a 206 Hz dá vlnenie 6 Hz.</li>
     <li><b>Smer:</b> na spánok a pokoj začni vyššie a choď nižšie (10 → 6 → 3 Hz). Na energiu a sústredenie naopak (8 → 12 → 15 Hz).</li>
     <li><b>Prechod</b> daj aspoň 30 až 60 sekúnd, aby zmena bola plynulá a príjemná.</li>
     <li><b>Príklad na večer:</b> 2 min 200/210, potom 8 min 200/206, potom 5 min 200/203.</li></ol></section>
+  <section class="card learn"><h4>Ako dýchať</h4><p><b>Dýchaj do brucha.</b> Pri nádychu sa brucho jemne nafúkne, hrudník a plecia ostávajú v pokoji. Pri výdychu brucho pomaly klesá. Dýchaj nosom, ak sa dá. Ruku si môžeš položiť na brucho a cítiť, ako sa dvíha a klesá. Taký dych je pomalší a hlbší a telo pri ňom najľahšie povolí.</p></section>
   <section class="card learn"><h4>Pri počúvaní</h4><p>Hlasitosť nechaj nízku a príjemnú. Nepočúvaj počas šoférovania ani pri práci, ktorá vyžaduje plnú pozornosť.</p></section>
 </section>
 
@@ -467,6 +469,7 @@ body.paid .pm { display:none; }
     <div class="stages" id="stages" aria-hidden="true"></div>
     <div class="bstage"><i class="bcircle" id="bcircle"></i><img class="bfig" src="img/figure.png" alt=""><div class="btxt"><b id="blabel">Pripravené</b><span id="bcount"></span></div></div>
     <div class="legend" aria-hidden="true"><span><i style="background:#7CC7B4"></i>nádych</span><span><i style="background:#F0A97A"></i>výdych</span><span><i style="background:#B79CD6"></i>zadržanie</span><span><i style="background:#9DB4E0"></i>pauza</span></div>
+    <p class="bnote" id="bnote">Nádych do brucha: brucho sa jemne nafúkne, hrudník a plecia ostávajú v pokoji.</p>
     <div id="remain"></div>
     <div id="attn"></div>
     <div class="modes" id="modes" role="group" aria-label="Počúvanie"></div>
@@ -1003,7 +1006,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     $('sName').textContent = cur.name + ' · ' + cur.purpose;
     $('sBlurb').textContent = cur.blurb;
     renderPlan(); renderWhy(); renderEdit(); renderModes(); renderHear(); drawIdle(); setBtn(); idleStatus(); renderFav();
-    const nb = noBreath(cur); $('stages').hidden = nb; document.querySelector('#sess .legend').hidden = nb; $('guidesLbl').hidden = $('guides').hidden = nb;
+    const nb = noBreath(cur); $('stages').hidden = nb; document.querySelector('#sess .legend').hidden = nb; $('bnote').hidden = nb; $('guidesLbl').hidden = $('guides').hidden = nb;
     show('sess');
   }
   function playMsg() { return st.mix ? 'Hrá spolu s tvojou hudbou. Nechaj appku otvorenú, obrazovka ostane svietiť.' : 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; }
@@ -1129,6 +1132,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       // zvuk ide priamo do reproduktora s väčšou rezervou (menej praskania); tichá slučka v <audio> drží prehrávanie pri zamknutí
       try { actx = new C({ latencyHint: 'playback' }); } catch (e) { actx = new C(); }
       dest = actx.destination; audio.src = 'audio/silence.wav'; audio.loop = true;
+      actx.addEventListener('statechange', () => { if (actx.state === 'running' && playing && !paused) kick(); });
     }
     if (actx.state !== 'running') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
   }
@@ -1160,9 +1164,17 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const k = m / tot;
     return Object.assign({}, S, { segs: S.segs.map(s => { const mm = s.min * k; return { L: s.L, R: s.R, min: mm, glide: Math.min(s.glide || 0, mm * 60 * 0.6) }; }) });
   }
+  function unlock() {   // iOS: krátky tichý zvuk priamo v ťuknutí odomkne zvukový výstup
+    try { const b = actx.createBuffer(1, 1, actx.sampleRate), s0 = actx.createBufferSource(); s0.buffer = b; s0.connect(actx.destination); s0.start(0); } catch (e) {}
+  }
+  const waitRun = ms => actx.state === 'running' ? Promise.resolve() : Promise.race([new Promise(r => { const f = () => { if (actx.state === 'running') { actx.removeEventListener('statechange', f); r(); } }; actx.addEventListener('statechange', f); }), new Promise(r => setTimeout(r, ms))]);
+  let starting = false;
   async function startSession() {
-    ensureCtx();
+    if (starting) return; starting = true;
+    ensureCtx(); unlock();
     playKeep(); wake(true);
+    if (actx.state !== 'running') { $('status').textContent = 'Pripravujem zvuk…'; await waitRun(1500); if (actx.state !== 'running') { try { await actx.resume(); } catch (e) {} await waitRun(800); } }
+    starting = false;
     const S = cur, lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
     engine = new Engine(actx, dest, fitSegs(S), { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs }).start();
     LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
@@ -1186,7 +1198,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     audio.pause(); wake(false);
     playing = false; paused = false; finishedFlag = true; setBtn(); drawIdle(); $('status').textContent = 'Relácia skončila. Pomaly otvor oči a daj si chvíľu, kým vstaneš.';
   }
-  playBtn.addEventListener('click', () => { if (!cur) return; if (!playing) startSession(); else if (paused) resume(); else pause(); });
+  playBtn.addEventListener('click', () => { if (!cur || starting) return; if (!playing) startSession(); else if (paused) resume(); else if (actx && actx.state !== 'running') { unlock(); actx.resume(); playKeep(); kick(); } else pause(); });
   stopBtn.addEventListener('click', () => endSession());
 
   function tickPlay() {
@@ -1366,11 +1378,11 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   // ---------- frekvencie (tón + vlnenie, voľné dýchanie)
   const NOTE = 'Jemné vlnenie a pokojný tón. Dopraj si tento čas len pre seba.';
   const FREQS = [
-    { id: 'f396', name: 'Pokoj', hz: 396, beat: [10, 8], min: 15, lv: { rain: 25 }, blurb: 'Na stres a napätie. Mäkký tón s dažďom, ktorý spomalí.', sub: 'Alfa' },
+    { id: 'f396', name: 'Úľava', hz: 396, beat: [10, 8], min: 15, lv: { rain: 25 }, blurb: 'Na stres a napätie. Mäkký tón s dažďom, ktorý spomalí.', sub: 'Alfa' },
     { id: 'f285', name: 'Hlboký odpočinok', hz: 285, beat: [6, 3], min: 15, lv: { birds: 0, chimes: 0 }, blurb: 'Na večer a spánok. Hlboký tón, ktorý klesá do ticha.', sub: 'Théta → Delta' },
     { id: 'f528', name: 'Energia', hz: 528, beat: [12, 16], min: 15, lv: { birds: 22, chimes: 0 }, blurb: 'Na ráno a nový štart. Jasný tón s vtákmi.', sub: 'Alfa → Beta' },
     { id: 'f440', name: 'Sústredenie', hz: 440, beat: [12, 14], min: 15, lv: { birds: 0, chimes: 0 }, blurb: 'Na prácu a učenie. Čistý tón bez rušenia.', sub: 'Beta' },
-    { id: 'f432', name: 'Rovnováha', hz: 432, beat: [10, 10], min: 15, lv: { ocean: 28 }, blurb: 'Na celý deň. Harmonický tón s vlnami oceánu.', sub: 'Alfa' }
+    { id: 'f432', name: 'Harmónia', hz: 432, beat: [10, 10], min: 15, lv: { ocean: 28 }, blurb: 'Na celý deň. Harmonický tón s vlnami oceánu.', sub: 'Alfa' }
   ].map(f => Object.assign({}, FREE, f, { purpose: f.hz + ' Hz', fl: f.hz, why: [['own', 'Tón ' + f.hz + ' Hz. ' + NOTE]] }));
   const fbox = $('freqs');
   FREQS.forEach(S => {
