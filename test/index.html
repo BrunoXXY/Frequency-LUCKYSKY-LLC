@@ -742,7 +742,7 @@ const SESSIONS = {
 const ORDER = ['zostup', 'prazdnota', 'hojdacka', 'uder', 'pokles', 'horizont', 'zaostrenie'];
 // hlasitosť zvukov prírody: súbory sú vyrovnané na rovnakú hlasitosť, krivka je mäkšia, aby boli počuť aj pri nízkom nastavení
 const layerGain = v => Math.pow(Math.max(0, v) / 100, 0.5) * 1.1;
-const LAYERS = [{ id: 'ocean', label: 'Vlny', file: 'audio/ocean.mp3', L: 60 }, { id: 'rain', label: 'Dážď', file: 'audio/rain.mp3', L: 40 }, { id: 'birds', label: 'Vtáky', file: 'audio/birds.mp3', L: 120 }, { id: 'chimes', label: 'Zvonkohra', file: 'audio/chimes.mp3', L: 48 }];
+const LAYERS = [{ id: 'birds', label: 'Vtáky', file: 'audio/birds.mp3', L: 120 }, { id: 'chimes', label: 'Zvonkohra', file: 'audio/chimes.mp3', L: 48 }];
 // ---- zvuky prírody vyrobené priamo v appke (šum tvarovaný ako more a dážď)
 function genNature(ctx, kind, secs) {
   const sr = ctx.sampleRate, n = Math.round(secs * sr), buf = ctx.createBuffer(2, n, sr);
@@ -1424,11 +1424,11 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     MANIFEST: { name: 'Manifestácia', lv: { chimes: 15 }, segs: [S2(528, 538, 3), S2(528, 534, 10, 60), S2(963, 969, 2, 60)] },
     LOVE: { name: 'Láska', lv: { chimes: 12 }, segs: [S2(639, 649, 3), S2(639, 645, 12, 60)] },
     ABUNDANCE: { name: 'Hojnosť', lv: { chimes: 12 }, segs: [S2(528, 538, 3), S2(888, 894, 12, 60)] },
-    CALM: { name: 'Pokoj v hlave', lv: { rain: 22 }, segs: [S2(396, 406, 3), S2(396, 404, 12, 60)] },
-    SLEEP: { name: 'Hlboký spánok', lv: { rain: 18 }, segs: [S2(285, 291, 5), S2(285, 289, 10, 90), S2(285, 287.5, 15, 90)] },
+    CALM: { name: 'Pokoj v hlave', lv: { chimes: 15 }, segs: [S2(396, 406, 3), S2(396, 404, 12, 60)] },
+    SLEEP: { name: 'Hlboký spánok', lv: {}, segs: [S2(285, 291, 5), S2(285, 289, 10, 90), S2(285, 287.5, 15, 90)] },
     ENERGY: { name: 'Ranná energia', lv: { birds: 22 }, segs: [S2(528, 538, 3), S2(528, 542, 7, 45)] },
     FOCUS: { name: 'Sústredenie', lv: {}, segs: [S2(440, 452, 5), S2(440, 454, 25, 60)] },
-    EARTH: { name: 'Tep Zeme 7,83 Hz', lv: { ocean: 15 }, segs: [S2(136.1, 146.1, 3), S2(136.1, 143.93, 12, 60)] },
+    EARTH: { name: 'Tep Zeme 7,83 Hz', lv: {}, segs: [S2(136.1, 146.1, 3), S2(136.1, 143.93, 12, 60)] },
     CHAKRA: { name: 'Cesta čakrami', lv: { chimes: 12 }, segs: [396, 417, 528, 639, 741, 852, 963].map((c, i) => S2(c, c + 7.83, 3, i ? 30 : 0)) }
   };
   function redeem() {
@@ -1447,16 +1447,16 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   // ---------- frekvencie (tón + vlnenie, voľné dýchanie)
   const NOTE = 'Jemné vlnenie a pokojný tón. Dopraj si tento čas len pre seba.';
   const FREQS = [
-    { id: 'f396', name: 'Proti stresu', hz: 396, beat: [10, 8], min: 15, lv: { rain: 25 }, sub: 'Alfa', blurb: 'V hlave máš sto vecí naraz a nevieš vypnúť.',
-      desc: 'Strach, výčitky, stres, ktorý nosíš v sebe. Plecia hore, stiahnutý žalúdok. Tento teplý tón môže pomôcť pustiť napätie, aby sa ti uľavilo. Počúvaj v príjemnej hlasitosti, nie naplno. Ak chceš zvuk na pozadí, ideálne sa hodí jemný dážď.' },
+    { id: 'f396', name: 'Proti stresu', hz: 396, beat: [10, 8], min: 15, lv: { chimes: 15 }, sub: 'Alfa', blurb: 'V hlave máš sto vecí naraz a nevieš vypnúť.',
+      desc: 'Strach, výčitky, stres, ktorý nosíš v sebe. Plecia hore, stiahnutý žalúdok. Tento teplý tón môže pomôcť pustiť napätie, aby sa ti uľavilo. Počúvaj v príjemnej hlasitosti, nie naplno. Ak chceš zvuk na pozadí, ideálne sa hodí zvonkohra.' },
     { id: 'f285', name: 'Na spánok', hz: 285, beat: [6, 3], min: 15, lv: { birds: 0, chimes: 0 }, sub: 'Théta → Delta', blurb: 'Ležíš v posteli, je polnoc a hlava stále melie.',
-      desc: 'Hlboký, mäkký tón na večer. Vlnenie pomaly klesá až do rytmu, ktorý mozog používa v spánku. Môže pomôcť telu spomaliť, pustiť napätie z celého dňa a ľahšie zaspať. Počúvaj potichu, ideálne v posteli pri stlmenom svetle. Ak chceš zvuk na pozadí, ideálne sa hodí jemný dážď.' },
+      desc: 'Hlboký, mäkký tón na večer. Vlnenie pomaly klesá až do rytmu, ktorý mozog používa v spánku. Môže pomôcť telu spomaliť, pustiť napätie z celého dňa a ľahšie zaspať. Počúvaj potichu, ideálne v posteli pri stlmenom svetle. Najlepšie funguje v tichu, bez zvukov na pozadí.' },
     { id: 'f528', name: 'Ranná energia', hz: 528, beat: [12, 16], min: 15, lv: { birds: 22, chimes: 0 }, sub: 'Alfa → Beta', blurb: 'Zazvoní budík a nevieš, kde nabrať silu vstať.',
       desc: 'Jasný, svieži tón na ráno. Vlnenie sa postupne zrýchľuje z pokoja do bdelosti. Môže pomôcť jemne sa prebudiť, zdvihnúť náladu a začať deň s ľahkou hlavou. Počúvaj v príjemnej hlasitosti, nie naplno. Ak chceš zvuk na pozadí, ideálne sa hodí vtáčí spev.' },
     { id: 'f440', name: 'Na sústredenie', hz: 440, beat: [12, 14], min: 15, lv: { birds: 0, chimes: 0 }, sub: 'Beta', blurb: 'Sadneš si k práci a po dvoch minútach už scrolluješ telefón.',
       desc: 'Čistý tón na prácu a učenie. Vlnenie sa spája s bdelou, sústredenou mysľou. Môže pomôcť odfiltrovať rušenie okolo a udržať pozornosť pri jednej veci. Počúvaj v príjemnej hlasitosti, nie naplno. Najlepšie funguje bez zvukov na pozadí.' },
-    { id: 'f432', name: 'Pokoj počas dňa', hz: 432, beat: [10, 10], min: 15, lv: { ocean: 28 }, sub: 'Alfa', blurb: 'Varíš, upratuješ alebo čítaš a chceš, aby ti pri tom bolo príjemne.',
-      desc: 'Harmonický tón, ktorý môže hrať kedykoľvek počas dňa. Telo sa uvoľní a hlava ostane jasná. Počúvaj v príjemnej hlasitosti, nie naplno. Ak chceš zvuk na pozadí, ideálne sa hodia vlny oceánu.' },
+    { id: 'f432', name: 'Pokoj počas dňa', hz: 432, beat: [10, 10], min: 15, lv: { birds: 20 }, sub: 'Alfa', blurb: 'Varíš, upratuješ alebo čítaš a chceš, aby ti pri tom bolo príjemne.',
+      desc: 'Harmonický tón, ktorý môže hrať kedykoľvek počas dňa. Telo sa uvoľní a hlava ostane jasná. Počúvaj v príjemnej hlasitosti, nie naplno. Ak chceš zvuk na pozadí, ideálne sa hodí vtáčí spev.' },
     { id: 'f852', name: 'Vnútorný pokoj', hz: 852, beat: [8, 6], min: 15, lv: { chimes: 18 }, sub: 'Alfa → Théta', blurb: 'Chceš sa stíšiť a počuť, čo ti hovorí vnútro.',
       desc: 'Vysoký, jemný tón na meditáciu a ticho. Hodí sa vtedy, keď hľadáš odpoveď v sebe, nie okolo seba. Môže pomôcť stíšiť ruch v hlave. Je to vyšší tón, preto ho počúvaj potichu. Ak chceš zvuk na pozadí, ideálne sa hodí zvonkohra.' }
   ].map(f => Object.assign({}, FREE, f, { purpose: f.hz + ' Hz', fl: f.hz, why: [['own', 'Tón ' + f.hz + ' Hz. ' + NOTE]] }));
@@ -1497,11 +1497,11 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
 
   // ---------- dotazník → vlastná frekvencia
   const MOODS = [
-    ['stress', '🪷', 'Stres a napätie', 396, [10, 8], 'zostup', { rain: 22 }],
-    ['anx', '☁️', 'Úzkosť a obavy', 396, [10, 6], 'hojdacka', { ocean: 25 }],
-    ['sleep', '🌙', 'Neviem zaspať', 285, [6, 3], 'pokles', { rain: 18 }],
+    ['stress', '🪷', 'Stres a napätie', 396, [10, 8], 'zostup', { chimes: 15 }],
+    ['anx', '☁️', 'Úzkosť a obavy', 396, [10, 6], 'hojdacka', { chimes: 12 }],
+    ['sleep', '🌙', 'Neviem zaspať', 285, [6, 3], 'pokles', {}],
     ['sad', '💧', 'Smútok', 528, [10, 8], 'hojdacka', { birds: 15 }],
-    ['think', '🌀', 'Premýšľam dokola', 432, [10, 6], 'prazdnota', { ocean: 22 }],
+    ['think', '🌀', 'Premýšľam dokola', 432, [10, 6], 'prazdnota', { chimes: 15 }],
     ['tired', '☀️', 'Málo energie', 528, [12, 16], 'horizont', { birds: 22 }],
     ['focus', '🎯', 'Potrebujem sa sústrediť', 440, [12, 14], 'zaostrenie', {}],
     ['med', '🧘', 'Chcem meditovať', 432, [8, 6], 'prazdnota', { chimes: 18 }]
