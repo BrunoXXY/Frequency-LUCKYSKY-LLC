@@ -1,0 +1,23 @@
+{
+ "name": "Shambala TEST",
+ "short_name": "Shambala TEST",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FBF8F4",
+ "theme_color": "#FBF8F4",
+ "lang": "sk",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
