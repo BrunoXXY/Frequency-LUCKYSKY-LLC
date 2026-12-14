@@ -290,7 +290,7 @@ body.paid .pm { display:none; }
 /* ===== vzdušnejšie rozloženie (farby ostávajú) ===== */
 #sess{ gap:18px; }
 .stop{ display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:2px; }
-.locknote{ display:block; width:fit-content; max-width:100%; align-self:center; text-align:center; margin:-4px auto 10px; font-size:13px; color:var(--accent); background:var(--surface-2); border-radius:999px; padding:6px 14px; }
+.locknote{ display:block; width:fit-content; max-width:100%; align-self:center; text-align:center; margin:-4px auto 10px; font-size:13px; color:var(--accent); background:var(--surface-2); border-radius:18px; padding:6px 14px; }
 .sbadge{ font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); }
 #sName{ margin:0; }
 .sbox{ background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:16px 18px; box-shadow:0 8px 24px rgba(110,90,140,.06); text-align:left; }
@@ -401,7 +401,7 @@ body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%);
 <section class="screen" id="s-progs">
   <button class="back" data-back="explore" type="button">← Späť</button>
   <h2>Vlastné programy</h2>
-  <p class="locknote">🔒 Môžeš zamknúť displej, program hrá ďalej.</p>
+  <p class="locknote">🔒 Môžeš zamknúť displej, program hrá ďalej. Pri dýchaní nechaj displej zapnutý.</p>
   <p class="lead">Poskladaj si vlastnú frekvenciu presne podľa seba.</p>
   <button class="mk" id="goBuild" type="button"><span class="ico">+</span><span><b>Vytvoriť vlastný program</b><span>Tvoj tón, tvoje vlnenie, tvoja dĺžka</span></span></button>
   <details class="codebox"><summary>Máš kód z videa?</summary>
@@ -549,6 +549,7 @@ body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%);
   <div class="stop">
     <span class="sbadge" id="sHz" hidden></span>
     <h2 id="sName"></h2>
+    <p class="locknote" id="sLock" hidden>🔒 Môžeš zamknúť displej, frekvencia hrá ďalej.</p>
   </div>
 
   <div class="hero">
@@ -1084,6 +1085,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     $('sName').textContent = (isBr || isFr) ? cur.name : cur.name + ' · ' + cur.purpose;
     $('sHz').textContent = isFr ? cur.hz + ' Hz · ' + (cur.sub || '') : (isBr ? 'Vedené dýchanie' : '');
     $('sHz').hidden = !(isFr || isBr);
+    $('sLock').hidden = isFr || isBr; $('sLock').textContent = lockText(cur);
     $('sBlurbLab').textContent = (isFr || isBr) ? 'Poznáš to?' : 'O programe';
     $('sBlurb').textContent = isBr ? cur.purpose : cur.blurb;
     const dsc = cur.desc || (isBr ? cur.blurb : ''); $('sDesc').textContent = dsc; $('sDescBox').hidden = !dsc;
@@ -1109,6 +1111,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     sleepAt = (fromNow ? Math.max(actx.currentTime, engine.t0) : engine.t0) + st.sleep * 60; engine.setSleep(sleepAt);
   }
   function isFree(S) { return !!(S.core && S.core.length === 1 && S.core[0].length === 1 && S.core[0][0][4] && S.core[0][0][1] === 10); }
+  function lockText(S) { return noBreath(S) ? '🔒 Môžeš zamknúť displej, frekvencia hrá ďalej.' : '🔒 Displej môžeš zamknúť, frekvencia hrá ďalej. Počas dýchania ho nechaj zapnutý.'; }
   function noBreath(S) { return isFree(S) && !(S.intro && S.intro.length); }
   function renderPlan() {
     if (cur.segs) {
@@ -1589,6 +1592,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       $('qRes').innerHTML = '<div class="halo" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div><h2></h2><div class="hz"></div><p class="lead"></p>';
       $('qRes').querySelector('h2').textContent = S.name; $('qRes').querySelector('.hz').textContent = S.fl + ' Hz · ' + lenLabel(S.min);
       $('qRes').querySelector('p').textContent = S.blurb.replace(S.fl + ' Hz · ', '').replace(/^./, x => x.toUpperCase()) + '.';
+      const lk = document.createElement('p'); lk.className = 'locknote'; lk.style.margin = '0 auto'; lk.textContent = lockText(S); $('qRes').appendChild(lk);
       const qh = heart(S); qh.classList.add('qfav'); qh.style.position = 'static'; $('qRes').appendChild(qh);
       $('qNext').textContent = 'Spustiť'; $('qNext').disabled = false;
     }
