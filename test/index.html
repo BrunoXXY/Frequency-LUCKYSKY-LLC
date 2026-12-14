@@ -290,6 +290,7 @@ body.paid .pm { display:none; }
 /* ===== vzdušnejšie rozloženie (farby ostávajú) ===== */
 #sess{ gap:18px; }
 .stop{ display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:2px; }
+.locknote{ display:block; width:fit-content; max-width:100%; align-self:center; text-align:center; margin:-4px auto 10px; font-size:13px; color:var(--accent); background:var(--surface-2); border-radius:999px; padding:6px 14px; }
 .sbadge{ font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); }
 #sName{ margin:0; }
 .sbox{ background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:16px 18px; box-shadow:0 8px 24px rgba(110,90,140,.06); text-align:left; }
@@ -382,6 +383,7 @@ body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%);
 <section class="screen" id="s-freqs">
   <button class="back" data-back="explore" type="button">← Späť</button>
   <h2>Frekvencie</h2>
+  <p class="locknote">🔒 Môžeš zamknúť displej, frekvencia hrá ďalej.</p>
   <p class="lead">Pokojný tón s jemným vlnením. Zvoľ podľa toho, čo potrebuješ.</p>
   <div id="freqs" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
