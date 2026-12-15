@@ -1,3 +1,3 @@
 # Generátor Šťastia
 
-Lucky Sky LLC
+LuckySky LLC
