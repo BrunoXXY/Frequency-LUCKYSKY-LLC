@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Shambala">
-<meta name="theme-color" content="#EDE3F7">
+<meta name="theme-color" content="#F4EEF6">
 <title>Shambala Frequency</title>
 <style>
 @font-face{font-family:"Cormorant";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -181,6 +181,17 @@ div.brand small { font-size:12px; margin-top:6px; }
 .opt .c { margin-left:auto; width:22px; height:22px; border-radius:50%; border:1.5px solid #D9CFE0; flex:none; }
 .opt[aria-pressed="true"] { background:linear-gradient(90deg,#EFE4F8,#F6EFFB); border-color:#CDB7E2; font-weight:500; box-shadow:0 6px 18px rgba(126,98,160,.14); }
 .opt[aria-pressed="true"] .c { background:#7E62A0; border-color:#7E62A0; box-shadow:inset 0 0 0 4px #F3EAF9; }
+#fb{position:fixed;inset:0;z-index:60;background:rgba(40,30,50,.35);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+#fb[hidden]{display:none}
+#fb .fbc{width:100%;max-width:420px;max-height:92vh;overflow:auto;background:#FFFDF9}
+#fb h4{margin:0;font-family:var(--display);font-size:28px;font-weight:500;text-align:center;text-transform:none;letter-spacing:0;color:var(--text)}
+#fb .fbs{margin:0;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}
+#fb label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--text);font-weight:500}
+#fb textarea{resize:vertical;font-size:15px}
+#fb .stars{display:flex;justify-content:center;gap:6px}
+#fb .stars button{border:0;background:none;font-size:30px;color:#E6DCC8;cursor:pointer;padding:0 2px}
+#fb .stars button.on{color:#D9A94E}
+#fb .fbno{border:0;background:none;color:var(--muted);font:500 14px var(--body);cursor:pointer;padding:6px}
 .primary:disabled { opacity:.45; cursor:default; box-shadow:none; }
 .res { text-align:center; display:flex; flex-direction:column; gap:6px; align-items:center; }
 .res .hz { font-family:var(--display); font-size:22px; color:var(--accent); }
@@ -301,9 +312,10 @@ body.paid .pm { display:none; }
 .hero{ gap:16px; padding-top:24px; padding-bottom:24px; }
 #remain:empty,#attn:empty,#stages:empty{ display:none; }
 .hear{ gap:16px; } .hear div{ line-height:1.55; padding:2px 0 2px 14px; } .hear > div > b{ margin-bottom:4px; }
-html{ background:#F3ECF8; }
-body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%); }
-:root{ --bg:#F3ECF8; }
+html{ background:#FBF8F3; }
+body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba(251,248,243,0) 72%), radial-gradient(60% 28% at 0% 55%, rgba(234,242,226,.55), rgba(251,248,243,0) 70%), radial-gradient(75% 32% at 100% 100%, rgba(250,228,206,.75), rgba(251,248,243,0) 72%), #FBF8F3; background-attachment:fixed; }
+:root{ --bg:#FBF8F3; --surface-2:#F4EFF7; --gold:#D9BC82; }
+.mi,.tile,.sess,.card,.hero,.sbox,.thought,.seg,.opt,.chip,.back,.pbtn,.mk,.inst,.locknote,.setnote,.bnote,#splash .skip{ border:1.2px solid var(--gold) !important; }
 </style>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -327,12 +339,12 @@ body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%);
   <div class="brand">shambala<small>frequency</small></div>
   <h1 class="ask">Ako sa dnes<br>cítiš?</h1>
   <div class="two">
-    <button class="tile" id="goQuiz" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><b>Vytvor si frekvenciu</b><span class="pm">💎 Premium</span><span>Podľa toho, ako sa práve cítiš</span></button>
+    <button class="tile" id="goQuiz" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><b>Vytvor si frekvenciu</b><span>Podľa toho, ako sa práve cítiš</span></button>
     <button class="tile b2" id="goExplore" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><b>Preskúmaj appku</b><span>Frekvencie, dýchanie a viac</span></button>
   </div>
   <button class="inst" id="goInstall" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5z M11 18.5h2 M12 7v6 M9 10h6"/></svg>Pridaj si appku na plochu</button>
   <div style="flex:1"></div>
-  <p class="fine">Užívaj si 7 dní Premium zdarma<br><a href="#" id="goTerms">Podmienky používania</a> · <a href="#" id="goPrivacy">Ochrana súkromia</a></p>
+  <p class="fine"><a href="#" id="feedHome">💬 Napíš nám, ako sa ti páči</a><br><a href="#" id="goTerms">Podmienky používania</a> · <a href="#" id="goPrivacy">Ochrana súkromia</a></p>
 </section>
 
 <!-- ============ PRESKÚMAJ ============ -->
@@ -346,10 +358,10 @@ body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%);
   <p class="locknote" style="margin:4px auto 0">🔒 Všetko, čo si tu pustíš, môže hrať aj pri zamknutom displeji.</p>
   <div class="menu">
     
-    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frekvencie</b><span class="d">6 pokojných tónov s jemným vlnením na stres, spánok, energiu, sústredenie aj vnútorný pokoj. Zadarmo do 15 minút.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7"/></svg></span><span><b>Dýchanie</b><span class="d">8 vedených dýchaní so zvukom. Rýchle uvoľnenie je zadarmo, ostatné sú Premium.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><span><b>Vlastná frekvencia</b><span class="pm">💎 Premium</span><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4"/></svg></span><span><b>Vytvoriť vlastný program</b><span class="pm">💎 Premium</span><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frekvencie</b><span class="d">6 pokojných tónov s jemným vlnením na stres, spánok, energiu, sústredenie aj vnútorný pokoj.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7"/></svg></span><span><b>Dýchanie</b><span class="d">8 vedených dýchaní so zvukom.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><span><b>Vlastná frekvencia</b><span class="d">Odpovieš na pár otázok a appka ti zostaví frekvenciu presne na mieru.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4"/></svg></span><span><b>Vytvoriť vlastný program</b><span class="d">Nastav si vlastné Hz pre každé ucho, dĺžky a plynulé prechody.</span><span class="nb">* Odporúčame si najprv pozrieť Vysvetlenie frekvencií.</span></span><span class="ch">›</span></button>
     <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20 M8 7h8"/></svg></span><span><b>Vysvetlenie frekvencií</b><span class="d">Čo sú Hz, vlnenie a pásma a ako si zostaviť vlastný program.</span></span><span class="ch">›</span></button>
   </div>
   <footer class="foot">LuckySky LLC</footer>
@@ -369,7 +381,7 @@ body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%);
   <h3 class="sec-title">Moje obľúbené</h3>
   <div id="pFavs" style="display:flex;flex-direction:column;gap:10px"></div>
   <p class="fine" id="pFavEmpty">Zatiaľ nič. Ťukni na ♡ pri čomkoľvek, čo sa ti páči.</p>
-  <p class="fine"><a href="#" data-go2="install">Pridať appku na plochu</a> · <a href="#" data-go2="terms">Podmienky a súkromie</a></p>
+  <p class="fine"><a href="#" id="feedProf">💬 Napíš nám, ako sa ti páči</a><br><a href="#" data-go2="install">Pridať appku na plochu</a> · <a href="#" data-go2="terms">Podmienky a súkromie</a></p>
 </section>
 
 <!-- ============ OBĽÚBENÉ ============ -->
@@ -532,11 +544,12 @@ body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%);
     <p>Shambala Frequency prevádzkuje <b>LuckySky LLC</b>. Používaním appky súhlasíš s týmito podmienkami.</p>
     <p>Appka slúži na relaxáciu a osobnú pohodu. Nie je zdravotníckou pomôckou a nenahrádza radu lekára.</p>
     <p>Nepočúvaj počas šoférovania ani pri obsluhe strojov. Hlasitosť nastav tak, aby bola príjemná.</p>
-    <p><b>7 dní Premium zdarma:</b> nové používanie začína skúšobným obdobím so všetkými funkciami. Po jeho skončení si vyberieš predplatné alebo bezplatnú verziu. Ceny a podmienky predplatného uvidíš vždy pred platbou a predplatné sa bude dať kedykoľvek zrušiť.</p>
+    <p><b>Zatiaľ zadarmo:</b> appka je teraz celá zadarmo, so všetkými funkciami. Ak sa v budúcnosti niektoré funkcie stanú platenými, dopredu ťa o tom budeme informovať. Žiadne platobné údaje od teba nežiadame.</p>
   </section>
   <section class="card learn" id="privacy"><h4>Ochrana súkromia</h4>
-    <p>Appka nevyžaduje účet ani e-mail.</p>
-    <p>Odpovede z dotazníka, nastavenia, vlastné programy a tvoj týždeň sa ukladajú <b>len v tvojom zariadení</b>. Nikam ich neposielame a nepoužívame reklamné sledovanie.</p>
+    <p>Appka zatiaľ nevyžaduje účet ani e-mail.</p>
+    <p><b>Spätná väzba:</b> ak nám napíšeš svoj názor, pošleš ho cez Instagram <b>@soundsofbeing</b>. Použijeme ho len na zlepšovanie appky.</p>
+    <p>Odpovede z dotazníka, nastavenia, vlastné programy a tvoj týždeň sa ukladajú <b>len v tvojom zariadení</b>. Nepoužívame reklamné sledovanie.</p>
     <p>Appku hostí GitHub Pages, ktorý pri načítaní stránky môže zaznamenať technické údaje, napríklad IP adresu.</p>
     <p>Všetky údaje vymažeš vymazaním údajov stránky v prehliadači alebo odstránením appky.</p>
   </section>
@@ -648,6 +661,16 @@ body{ background:linear-gradient(180deg,#EDE3F7 0px,#F3ECF8 700px,#F6F0FA 100%);
 
 </main>
 <audio id="audio" playsinline></audio>
+<div id="fb" hidden><div class="fbc card">
+  <h4>Ako sa ti páči Shambala?</h4>
+  <p class="fbs">Appku ešte vylepšujeme a tvoj názor nám veľmi pomôže. Stačí pár slov.</p>
+  <div class="stars" id="fbStars"><button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button></div>
+  <label>Čo sa ti páči?<textarea class="tin" id="fbGood" rows="2"></textarea></label>
+  <label>Čo nefungovalo alebo ťa trápilo?<textarea class="tin" id="fbBad" rows="2"></textarea></label>
+  <label>Čo by ti tu ešte pomohlo?<textarea class="tin" id="fbMore" rows="2"></textarea></label>
+  <button class="primary" id="fbSend" type="button">Poslať</button>
+  <button class="fbno" id="fbNo" type="button">Teraz nie</button>
+</div></div>
 
 <script id="core">
 // ==CORE-START==
@@ -856,20 +879,25 @@ function lrAt(kf, rel) {
   return kf[kf.length - 1];
 }
 function schedKf(p, kf, f, tS, t0) {
-  p.setValueAtTime(f(kf[0]), tS); p.setValueAtTime(f(kf[0]), t0);
-  for (let i = 1; i < kf.length; i++) p.linearRampToValueAtTime(f(kf[i]), t0 + kf[i].t);
+  const z = x => Math.max(0, x);   // pri pokračovaní po prerušení môžu byť začiatky v minulosti
+  p.setValueAtTime(f(kf[0]), z(tS)); p.setValueAtTime(f(kf[0]), z(t0));
+  for (let i = 1; i < kf.length; i++) p.linearRampToValueAtTime(f(kf[i]), z(t0 + kf[i].t));
 }
 
 // ---- zvukový engine v reálnom čase (funguje s AudioContext aj OfflineAudioContext)
 class Engine {
   constructor(ctx, dest, S, o) { this.ctx = ctx; this.dest = dest; this.S = S; this.o = o; this.layers = {}; this.stopped = false; }
   start() {
-    const c = this.ctx, S = this.S, o = this.o, tS = c.currentTime + 0.05, t0 = this.t0 = tS + 2.7;
+    const c = this.ctx, S = this.S, o = this.o, rs = o.resumeAt > 0;
+    let tS = c.currentTime + 0.05, t0 = tS + 2.7;
+    if (rs) { t0 = c.currentTime + 0.3 - o.resumeAt; tS = t0 - 2.7; }   // pokračovanie po prerušení
+    this.t0 = t0;
     const tl = this.tl = buildTimeline(S, o.total);
     this.finite = tl.finite;
     this.ramp = tl.finite ? Math.min(300, 0.4 * tl.total) : 300;
     const master = this.master = c.createGain();
-    master.gain.setValueAtTime(0, tS); master.gain.linearRampToValueAtTime(0.8, tS + 2.5);
+    if (rs) { master.gain.setValueAtTime(0, c.currentTime); master.gain.linearRampToValueAtTime(0.8, c.currentTime + 1.5); }
+    else { master.gain.setValueAtTime(0, tS); master.gain.linearRampToValueAtTime(0.8, tS + 2.5); }
     const comp = c.createDynamicsCompressor();
     comp.threshold.value = -8; comp.knee.value = 10; comp.ratio.value = 8; comp.attack.value = 0.01; comp.release.value = 0.25;
     master.connect(comp); comp.connect(this.dest);
@@ -893,7 +921,7 @@ class Engine {
     binG.gain.value = o.spk ? 0 : 1; spkG.gain.value = o.spk ? 0.42 : 0;
     mg.connect(binG); binG.connect(toneGain); am.connect(spkG); spkG.connect(toneGain);
     toneGain.connect(master);
-    oL.start(tS); oR.start(tS); oS.start(tS); oM.start(tS); this.srcs.push(oL, oR, oS, oM);
+    const tZ = Math.max(0, tS); oL.start(tZ); oR.start(tZ); oS.start(tZ); oM.start(tZ); this.srcs.push(oL, oR, oS, oM);
     // vedenie dychu: šum (vlnenie) a tón
     const nb = c.createBuffer(1, Math.round(c.sampleRate * 3), c.sampleRate), nd = nb.getChannelData(0);
     let seed = 2463534242;
@@ -908,12 +936,12 @@ class Engine {
     const gl = this.guideLvl = c.createGain(); gl.gain.value = o.breathLv / 100;
     ns.connect(lp); lp.connect(wEnv); wEnv.connect(wSel); wSel.connect(gl);
     go.connect(tEnv); tEnv.connect(tSel); tSel.connect(gl); gl.connect(master);
-    ns.start(tS); go.start(tS); this.srcs.push(ns, go);
+    ns.start(Math.max(0, tS)); go.start(Math.max(0, tS)); this.srcs.push(ns, go);
     // signály zmeny fázy: stúpajúci tón = nádych, klesajúci = výdych, rovný tón = zadržanie alebo pauza
     const mo = this.mosc = c.createOscillator(); mo.frequency.value = 440;
     const mEnv = this.mEnv = c.createGain(); mEnv.gain.value = 0;
     const ml = this.markLvl = c.createGain(); ml.gain.value = (o.markLv == null ? 14 : o.markLv) / 100;
-    mo.connect(mEnv); mEnv.connect(ml); ml.connect(master); mo.start(tS); this.srcs.push(mo);
+    mo.connect(mEnv); mEnv.connect(ml); ml.connect(master); mo.start(Math.max(0, tS)); this.srcs.push(mo);
     this.scheduleMarks(0);
     this.setGuide(o.guide, true);
     // zvuky prírody
@@ -1046,7 +1074,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const bandOf = b => b < 4 ? 'Delta' : b < 8 ? 'Théta' : b < 13 ? 'Alfa' : b < 30 ? 'Beta' : 'Gama';
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
-  let cur = null, engine = null, actx = null, dest = null, playing = false, paused = false, raf = 0, bufs = {}, loading = {}, finishedFlag = false;
+  let cur = null, engine = null, actx = null, dest = null, playing = false, paused = false, raf = 0, bufs = {}, loading = {}, finishedFlag = false, needRebuild = false, resumeRel = 0, sleepLeft = 0;
   const minOf = S => (S.id in st.min) ? st.min[S.id] : S.min;
   const lvOf = (S, id) => (S.id in st.lv && id in st.lv[S.id]) ? st.lv[S.id][id] : ((S.lv && S.lv[id]) || 0);
 
@@ -1064,7 +1092,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const S = SESSIONS[id], b = document.createElement('button');
     b.type = 'button'; b.className = 'sess';
     b.innerHTML = '<span class="n"></span><span class="p"></span><span class="b"></span><span class="m"></span>';
-    b.querySelector('.n').textContent = 'Vedené dýchanie'; b.querySelector('.p').textContent = S.name; if (id !== 'hojdacka') b.querySelector('.n').insertAdjacentHTML('beforeend', '<span class="pm">💎 Premium</span>'); else b.querySelector('.n').textContent = 'Vedené dýchanie · zadarmo'; b.querySelector('.b').textContent = S.purpose; b.querySelector('.m').textContent = lenLabel(S.min);
+    b.querySelector('.n').textContent = 'Vedené dýchanie'; b.querySelector('.p').textContent = S.name;  b.querySelector('.b').textContent = S.purpose; b.querySelector('.m').textContent = lenLabel(S.min);
     b.addEventListener('click', () => openSession(id, null, 's-breath')); list.appendChild(wrapFav(b, S));
   });
   let backTo = 'home';
@@ -1162,7 +1190,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     [[0, 'Nikdy'], [15, '15 min'], [30, '30 min'], [60, '1 h'], [120, '2 h'], [480, '8 h']].forEach(([m, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String((st.sleep || 0) === m));
       c.addEventListener('click', () => { st.sleep = m; save(); armSleep(true); renderEdit(); }); sb.appendChild(c); });
     const LS = S.segs && S.min && !LENGTHS.includes(S.min) ? LENGTHS.filter(x => x && x < S.min).concat([S.min], LENGTHS.filter(x => !x || x > S.min)) : LENGTHS;
-    LS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m) + (m === 0 || m > 15 ? ' 💎' : ''); c.setAttribute('aria-pressed', String(minOf(S) === m));
+    LS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m); c.setAttribute('aria-pressed', String(minOf(S) === m));
       c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); }); lens.appendChild(c); });
     const gb = $('guides'); gb.innerHTML = '';
     [['wave', 'Šum vlnenia'], ['tone', 'Jemný tón'], ['off', 'Bez zvuku']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(st.guide === k));
@@ -1179,7 +1207,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     slider('Tóny do uší', 'dva tóny, z ktorých vzniká vlnenie', () => st.toneLv, v => { st.toneLv = v; if (engine) engine.setTone(v); });
     if (!noBreath(S)) slider('Vedenie dychu', 'šum alebo tón', () => st.breathLv, v => { st.breathLv = v; if (engine) engine.setBreath(v); });
     if (!noBreath(S)) slider('Signály nádychu a výdychu', 'tón pri každej zmene', () => st.markLv, v => { st.markLv = v; if (engine) engine.setMarks(v); renderHear(); });
-    LAYERS.forEach(l => slider(l.label + ' 💎', 'zvuky prírody · Premium', () => lvOf(S, l.id), v => {
+    LAYERS.forEach(l => slider(l.label, 'zvuky prírody', () => lvOf(S, l.id), v => {
       st.lv[S.id] = Object.assign({}, st.lv[S.id], { [l.id]: v }); if (engine) { engine.setLayerLevel(l.id, v); if (v > 0) ensureLayer(l.id); } renderHear();
     }));
   }
@@ -1251,36 +1279,63 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   }
   const waitRun = ms => actx.state === 'running' ? Promise.resolve() : Promise.race([new Promise(r => { const f = () => { if (actx.state === 'running') { actx.removeEventListener('statechange', f); r(); } }; actx.addEventListener('statechange', f); }), new Promise(r => setTimeout(r, ms))]);
   let starting = false;
-  async function startSession() {
+  // iPhone občas po odchode z appky zvuk potichu zastaví (appka ukazuje, že hrá, ale nič nepočuť).
+  // Vtedy reláciu prepneme na pauzu a ďalšie ťuknutie na ▶ postaví zvuk nanovo a pokračuje tam, kde prestal.
+  function markInterrupted() {
+    if (!playing || needRebuild) return;
+    resumeRel = engine ? Math.max(0, actx.currentTime - engine.t0) : resumeRel;
+    sleepLeft = sleepAt ? Math.max(1, sleepAt - actx.currentTime) : 0;
+    if (engine) { engine.stop(); engine = null; }
+    try { audio.pause(); } catch (e) {}
+    wake(false); needRebuild = true; paused = true; setBtn();
+    $('status').textContent = 'Zvuk sa prerušil. Ťukni na ▶ a bude pokračovať tam, kde prestal.';
+  }
+  async function rebuildAndResume() {
+    const old = actx; actx = null; dest = null; bufs = {}; loading = {};
+    try { if (old) old.close(); } catch (e) {}
+    needRebuild = false; playing = false;
+    await startSession(resumeRel);
+  }
+  async function checkAlive() {
+    if (!playing || paused || !actx || needRebuild) return;
+    const ct = actx.currentTime;
+    if (actx.state !== 'running') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
+    if (!st.mix && audio.paused) playKeep();
+    await new Promise(r => setTimeout(r, 700));
+    if (!playing || paused || needRebuild || !actx) return;
+    const ok = actx.state === 'running' && actx.currentTime - ct > 0.3 && (st.mix || !audio.paused);
+    if (!ok) markInterrupted();
+  }
+  async function startSession(resumeAt) {
     if (starting) return; starting = true;
     ensureCtx(); unlock();
     playKeep(); wake(true);
     if (actx.state !== 'running') { $('status').textContent = 'Pripravujem zvuk…'; await waitRun(1500); if (actx.state !== 'running') { try { await actx.resume(); } catch (e) {} await waitRun(800); } }
     starting = false;
     const S = cur, lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
-    engine = new Engine(actx, dest, fitSegs(S), { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs }).start();
+    engine = new Engine(actx, dest, fitSegs(S), { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs, resumeAt: resumeAt > 0 ? resumeAt : 0 }).start();
     LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
-    armSleep(false);
+    if (!(resumeAt > 0)) { armSleep(false); st.uses = (st.uses || 0) + 1; save(); } else if (sleepLeft) sleepAt = actx.currentTime + sleepLeft;
     playing = true; paused = false; finishedFlag = false; setBtn(); meta();
     $('status').textContent = playMsg();
     renderPlan(); renderHear(); kick();
   }
   function pause() { if (!actx) return; actx.suspend(); audio.pause(); wake(false); paused = true; setBtn(); $('status').textContent = 'Pozastavené.'; }
-  function resume() { if (!actx) return; actx.resume(); applySession(); playKeep(); wake(true); paused = false; setBtn(); $('status').textContent = 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; kick(); }
+  function resume() { if (needRebuild) { rebuildAndResume(); return; } if (!actx) return; actx.resume(); applySession(); playKeep(); wake(true); paused = false; setBtn(); $('status').textContent = 'Hrá. Môžeš zavrieť oči a zamknúť obrazovku.'; kick(); }
   function endSession() {
-    sleepAt = 0;
+    sleepAt = 0; needRebuild = false; resumeRel = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 1500);
     if (engine) { engine.stop(); engine = null; }
     if (actx && actx.state === 'suspended') actx.resume();
     audio.pause(); wake(false);
     playing = false; paused = false; setBtn(); drawIdle(); $('status').textContent = 'Ukončené.';
   }
   function finished() {
-    sleepAt = 0;
+    sleepAt = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 2500);
     if (engine) { engine.stop(); engine = null; }
     audio.pause(); wake(false);
     playing = false; paused = false; finishedFlag = true; setBtn(); drawIdle(); $('status').textContent = 'Relácia skončila. Pomaly otvor oči a daj si chvíľu, kým vstaneš.';
   }
-  playBtn.addEventListener('click', () => { if (!cur || starting) return; if (!playing) startSession(); else if (paused) resume(); else if (actx && actx.state !== 'running') { unlock(); actx.resume(); playKeep(); kick(); } else pause(); });
+  playBtn.addEventListener('click', () => { if (!cur || starting) return; if (!playing) startSession(); else if (paused) resume(); else if (actx && actx.state !== 'running') { markInterrupted(); resume(); } else pause(); });
   stopBtn.addEventListener('click', () => endSession());
 
   function tickPlay() {
@@ -1311,7 +1366,8 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     raf = requestAnimationFrame(draw);
   }
   function kick() { if (!raf) raf = requestAnimationFrame(draw); }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickPlay(); kick(); if (playing && !paused) wake(true); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickPlay(); kick(); if (playing && !paused) { wake(true); checkAlive(); } } });
+  window.addEventListener('pageshow', () => { if (playing && !paused) checkAlive(); });
 
   // ---------- vlastný program
   const DEF = () => ({ name: '', breath: 'free', out: 'hp', segs: [{ L: 200, R: 203, min: 2, glide: 0 }, { L: 406, R: 400, min: 8, glide: 60 }, { L: 800, R: 813, min: 5, glide: 60 }] });
@@ -1657,6 +1713,24 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   { const sp = $('splash'); let gone = false;
     const hide = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 1700); };
     sp.addEventListener('click', hide); setTimeout(hide, 3000); }
+
+  // ---------- spätná väzba: po 3. spustení sa raz jemne opýtame, inak cez odkaz 💬
+  { let stars = 0;
+    const fb = $('fb'), open = () => { fb.hidden = false; }, close = () => { fb.hidden = true; };
+    window.__askFeedback = () => { if (!st.fbAsked && (st.uses || 0) >= 3 && !playing) { st.fbAsked = 1; save(); setTimeout(open, 900); } };
+    $('fbStars').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; $('fbStars').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.v <= stars)); }));
+    $('fbNo').addEventListener('click', close);
+    fb.addEventListener('click', e => { if (e.target === fb) close(); });
+    $('fbSend').addEventListener('click', async () => {
+      const txt = ['Shambala – spätná väzba', stars ? 'Hodnotenie: ' + '★'.repeat(stars) : '', 'Páči sa mi: ' + $('fbGood').value.trim(), 'Nefungovalo / trápilo: ' + $('fbBad').value.trim(), 'Pomohlo by: ' + $('fbMore').value.trim()].filter(Boolean).join('\n');
+      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      st.fbAsked = 1; save();
+      fb.querySelector('.fbc').innerHTML = '<h4>Ďakujeme 🤍</h4><p class="fbs">Tvoj text sme skopírovali. Otvorí sa Instagram @soundsofbeing, kde ho stačí vložiť do správy.</p><button class="primary" id="fbIg" type="button">Otvoriť Instagram</button><button class="fbno" id="fbX" type="button">Zavrieť</button>';
+      $('fbIg').addEventListener('click', () => { window.open('https://ig.me/m/soundsofbeing', '_blank'); close(); });
+      $('fbX').addEventListener('click', close);
+    });
+    ['feedHome', 'feedProf'].forEach(id => $(id) && $(id).addEventListener('click', e => { e.preventDefault(); open(); }));
+  }
 
   show('home');
 })();
