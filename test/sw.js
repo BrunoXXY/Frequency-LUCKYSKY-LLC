@@ -1,4 +1,4 @@
-const V='beatytest-v24';
+const V='beatytest-v25';
 // len to, čo appka naozaj potrebuje na prvé spustenie; MP3 zvuky prírody sa uložia až pri prvom použití
 const F=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./audio/silence.wav','./img/figure.png','./fonts/cormorant-latin-400-normal.woff2','./fonts/cormorant-latin-500-normal.woff2','./fonts/cormorant-latin-400-italic.woff2','./fonts/inter-latin-400-normal.woff2','./fonts/inter-latin-500-normal.woff2','./fonts/cormorant-latin-ext-400-normal.woff2','./fonts/cormorant-latin-ext-500-normal.woff2','./fonts/cormorant-latin-ext-400-italic.woff2','./fonts/inter-latin-ext-400-normal.woff2','./fonts/inter-latin-ext-500-normal.woff2'];
 const NAV_TIMEOUT=4000;
