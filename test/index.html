@@ -185,6 +185,12 @@ div.brand small { font-size:12px; margin-top:6px; }
 .opt[aria-pressed="true"] .c { background:#7E62A0; border-color:#7E62A0; box-shadow:inset 0 0 0 4px #F3EAF9; }
 #fb{position:fixed;inset:0;z-index:60;background:rgba(40,30,50,.35);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
 #fb[hidden]{display:none}
+#ah{position:fixed;inset:0;z-index:58;background:rgba(40,30,50,.35);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+#ah[hidden]{display:none}
+#ah .ahc{width:100%;max-width:400px;background:#FFFDF9;display:flex;flex-direction:column;gap:12px;text-align:center}
+#ah h4{margin:0;font-family:var(--display);font-size:26px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text)}
+#ah .fbs{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+#ah .fbno{border:0;background:none;color:var(--muted);font:500 14px var(--body);cursor:pointer;padding:6px}
 #eg{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(120% 60% at 50% -10%, rgba(232,214,246,.7), rgba(251,248,244,0) 60%), radial-gradient(80% 40% at 100% 100%, rgba(250,226,206,.45), rgba(251,248,244,0) 70%), #FBF8F4;overflow:auto}
 #eg[hidden]{display:none}
 #eg .egc{width:100%;max-width:420px;background:#FFFDF9;display:flex;flex-direction:column;gap:14px;text-align:center}
@@ -332,7 +338,7 @@ body.paid .pm { display:none; }
 html{ background:#FBF8F3; }
 body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba(251,248,243,0) 72%), radial-gradient(60% 28% at 0% 55%, rgba(234,242,226,.55), rgba(251,248,243,0) 70%), radial-gradient(75% 32% at 100% 100%, rgba(250,228,206,.75), rgba(251,248,243,0) 72%), #FBF8F3; background-attachment:fixed; }
 :root{ --bg:#FBF8F3; --surface-2:#F4EFF7; --gold:#D9BC82; }
-.mi,.tile,.sess,.card,.hero,.sbox,.thought,.seg,.opt,.chip,.back,.pbtn,.mk,.inst,.locknote,.setnote,.bnote,#eg .egc,#splash .skip{ border:1.2px solid var(--gold) !important; }
+.mi,.tile,.sess,.card,.hero,.sbox,.thought,.seg,.opt,.chip,.back,.pbtn,.mk,.inst,.locknote,.setnote,.bnote,#eg .egc,#ah .ahc,#splash .skip{ border:1.2px solid var(--gold) !important; }
 </style>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -691,6 +697,12 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <p class="err" id="egErr"></p>
   <button class="primary" id="egGo" type="button" disabled>Enter the app</button>
 </div></div>
+<div id="ah" hidden><div class="ahc card">
+  <h4>Add Shambala to your home screen</h4>
+  <p class="fbs">Open it with one tap, full screen, and keep your favourites and programs in one place.</p>
+  <button class="primary" id="ahGo" type="button">Show me how</button>
+  <button class="fbno" id="ahNo" type="button">Later</button>
+</div></div>
 <div id="fb" hidden><div class="fbc card">
   <h4>How do you like Shambala?</h4>
   <p class="fbs">We're still improving the app and your opinion really helps. A few words are enough.</p>
@@ -768,7 +780,7 @@ const SESSIONS = {
     outro: times(4, cyc(4, 0, 6, 0)),
     fl: 250, beat: [14, 20], lv: { birds: 0, chimes: 0 },
     rhythm: 'inhale through your nose 2 s, sharp exhale through your mouth 1 s (30 times), then a full inhale, 10 s tensing your body and 20 s breathing freely',
-    how: 'The exhale is short and strong, like a "HA" while pulling in your belly. When tensing, clench your fists, thighs, belly and jaw. If you feel dizzy, breathe calmly.',
+    how: 'The exhale is short and strong, like a "HA" while pulling in your belly. When tensing, clench your fists, thighs, belly and jaw. If you feel dizzy, breathe calmly. ⚠️ Skip this one if you\'re pregnant or have high blood pressure or a heart condition, and never do it while driving.',
     why: [
       ['own', 'This is our own design: short sharp exhales and tensing the body. It goes the opposite way from slow breathing: the aim isn\'t to calm down but to get moving. We haven\'t tested this effect and haven\'t found a study on it specifically.'],
       ['tr', 'Tones: the difference rises from 14 to 20 Hz, within the Beta band, traditionally associated with focus and alertness.']
@@ -1414,7 +1426,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   window.addEventListener('pageshow', () => { if (playing && !paused) checkAlive(); });
 
   // ---------- vlastný program
-  const DEF = () => ({ name: '', breath: 'free', out: 'hp', segs: [{ L: 200, R: 203, min: 2, glide: 0 }, { L: 406, R: 400, min: 8, glide: 60 }, { L: 800, R: 813, min: 5, glide: 60 }] });
+  const DEF = () => ({ name: '', breath: 'free', out: 'hp', segs: [{ L: 285, R: 295, min: 3, glide: 0 }] });
   let draft = DEF(), editId = null;
   const FREE = { intro: [], core: [[['Breathe freely', 10, 0, 0, true]]], outro: [], rhythm: 'free breathing, unguided', how: 'Breathe calmly through your nose, however feels comfortable. The circle just glows softly.' };
   function progToS(P, key) {
@@ -1790,7 +1802,12 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       st.email = m.value.trim(); st.news = n.checked ? 1 : 0; save();
       queue({ email: st.email, consent: 'terms: yes; news: ' + (n.checked ? 'yes' : 'no') + '; ' + new Date().toISOString(), type: 'signup' });
       $('eg').hidden = true;
+      let sa = false; try { sa = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+      const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (ios && !sa) setTimeout(() => { $('ah').hidden = false; }, 600);
     });
+    $('ahGo').addEventListener('click', () => { $('ah').hidden = true; show('install'); });
+    $('ahNo').addEventListener('click', () => { $('ah').hidden = true; });
   }
   // ---------- spätná väzba: po 3. spustení sa raz jemne opýtame, inak cez odkaz 💬
   { let stars = 0;
