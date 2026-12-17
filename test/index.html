@@ -1744,7 +1744,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
 
 
   // ---------- odosielanie do Google formulára (e-mail + spätná väzba); kým nie je nastavený, čaká to v zariadení
-  const FORM = { url: '', f: { email: '', consent: '', type: '', rating: '', good: '', bad: '', more: '' } };
+  const FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSfDlHhsxo60iKKhRuJzjUxXfKiqpM-5eeuBiW_ajP2ZbAPrcA/formResponse', f: { email: 'entry.567268326', consent: 'entry.1392480106', type: 'entry.438909838', rating: '', good: 'entry.2031701057', bad: 'entry.851682267', more: 'entry.440959338' } };
   const formReady = () => !!(FORM.url && FORM.f.email);
   async function sendForm(d) {
     if (!formReady()) throw new Error('form');
@@ -1784,7 +1784,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     fb.addEventListener('click', e => { if (e.target === fb) close(); });
     $('fbSend').addEventListener('click', async () => {
       if (!stars && !$('fbGood').value.trim() && !$('fbBad').value.trim() && !$('fbMore').value.trim()) { close(); return; }
-      queue({ email: st.email || '', type: 'recenzia', rating: stars ? String(stars) : '', good: $('fbGood').value.trim(), bad: $('fbBad').value.trim(), more: $('fbMore').value.trim() });
+      queue({ email: st.email || '', type: stars ? 'recenzia ' + stars + '/5 ★' : 'recenzia', rating: stars ? String(stars) : '', good: $('fbGood').value.trim(), bad: $('fbBad').value.trim(), more: $('fbMore').value.trim() });
       st.fbAsked = 1; save();
       ['fbGood', 'fbBad', 'fbMore'].forEach(id => $(id).value = ''); stars = 0; $('fbStars').querySelectorAll('button').forEach(x => x.classList.remove('on'));
       fb.querySelector('.fbc').hidden = true; $('fbThx').hidden = false;
