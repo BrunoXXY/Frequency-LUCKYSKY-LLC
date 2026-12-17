@@ -388,8 +388,8 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="halo sm" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
   <h2 id="pHello">My profile</h2>
   <section class="card"><h4>What should we call you?</h4><input class="tin" id="pName" type="text" maxlength="30" autocomplete="given-name" placeholder="Your name" aria-label="Your name"></section>
-  <div class="stats"><div><b id="stWeek">0</b><span>days in the app this week</span></div><div><b id="stAll">0</b><span>days in the app in total</span></div><div><b id="stProgs">0</b><span>own programs</span></div></div>
-  <h3 class="sec-title">My frequencies</h3>
+  <div class="stats"><div><b id="stWeek">0</b><span id="stWeekL">days in the app this week</span></div><div><b id="stAll">0</b><span id="stAllL">days in the app in total</span></div><div><b id="stProgs">0</b><span id="stProgsL">my programs</span></div></div>
+  <h3 class="sec-title">My programs</h3>
   <div class="saved" id="pSaved"></div>
   <p class="fine" id="pSavedEmpty">None yet. Create your own program or enter a code from a video.</p>
   <button class="mk" id="pBuild" type="button"><span class="ico">+</span><span><b>Create a new program</b><span>or enter a code from a video</span></span></button>
@@ -427,7 +427,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 <!-- ============ VLASTNÉ PROGRAMY ============ -->
 <section class="screen" id="s-progs">
   <button class="back" data-back="explore" type="button">← Back</button>
-  <h2>Own programs</h2>
+  <h2>My programs</h2>
   <p class="lead">Build your own frequency exactly the way you want it.</p>
   <button class="mk" id="goBuild" type="button"><span class="ico">+</span><span><b>Create your own program</b><span>Your tone, your pulse, your length</span></span></button>
   <details class="codebox"><summary>Got a code from a video?</summary>
@@ -474,7 +474,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 
     <div class="hw-c"><div class="hw-n">8</div><div class="hw-b"><b>Save and play</b>
       <p>Give your program a name, for example <i>My evening</i>, and tap <b>Save</b>. Then tap <b>Start</b>. Next time you'll find it up here and just press play.</p>
-      <p class="hw-s">Graph <b>Pulse over time</b> doesn't need setting. It just shows how your frequency changes: a lower line calms, a higher line wakes you up.</p></div></div>
+      <p class="hw-s">The <b>Pulse over time</b> graph doesn't need any setting up. It just shows how your frequency changes: a lower line calms, a higher line wakes you up.</p></div></div>
 
     <div class="hw-c hw-ex"><div class="hw-b"><b>✍️ Example to copy: an evening to fall asleep</b>
       <table class="hw-tb"><tr><th></th><th>🎧 Left / Right</th><th>🔈 Tone / Pulse</th><th>Length</th><th>Transition</th></tr>
@@ -525,9 +525,9 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <section class="card learn"><h4>Tones in the app</h4><p><b>285 Hz</b> Sleep · <b>396 Hz</b> Stress relief · <b>432 Hz</b> Calm during the day · <b>440 Hz</b> Focus · <b>528 Hz</b> Morning energy · <b>852 Hz</b> Inner peace</p></section>
   <section class="card learn"><h4>How to build your own program</h4><ol>
     <li><b>Base tone</b> (left ear): set it between 100 and 500 Hz. That's the most pleasant range for long listening.</li>
-    <li><b>Right ear</b> set it higher or lower by the pulse you want. 200 and 206 Hz give a 6 Hz pulse.</li>
+    <li><b>Right ear:</b> set it higher or lower by the pulse you want. 200 and 206 Hz give a 6 Hz pulse.</li>
     <li><b>Direction:</b> for sleep and calm, start higher and go lower (10 → 6 → 3 Hz). For energy and focus, the other way round (8 → 12 → 15 Hz).</li>
-    <li><b>Transition</b> give it at least 30 to 60 seconds so the change is smooth and pleasant.</li>
+    <li><b>Transition:</b> give it at least 30 to 60 seconds so the change is smooth and pleasant.</li>
     <li><b>Evening example:</b> 2 min 200/210, then 8 min 200/206, then 5 min 200/203.</li></ol></section>
   <section class="card learn"><h4>How to breathe</h4><p><b>Breathe into your belly.</b> As you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, your belly slowly falls. Breathe through your nose if you can. You can rest a hand on your belly and feel it rise and fall. This kind of breath is slower and deeper, and it's the easiest way for the body to let go.</p></section>
   <section class="card learn"><h4>While listening</h4><p>Keep the volume low and comfortable. Don't listen while driving or doing anything that needs your full attention.</p></section>
@@ -566,7 +566,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <p><b>Email:</b> when you first open the app, we ask for your email. We store it together with your consent choices so we know who uses the app. We'll send you news, new frequencies and info about the book <b>only if you tick that box</b>. You can unsubscribe at any time via the link in the email or by messaging us on Instagram <b>@soundsofbeing</b>. On request, we'll also delete your email.</p>
     <p><b>Feedback:</b> the rating and text you send us are stored together with your email and used only to improve the app.</p>
     <p>Emails and feedback are stored using Google Forms and Google Sheets (Google). We never sell them to anyone.</p>
-    <p>Your quiz answers, settings, own programs and your week are stored <b>only on your device</b>. We don't use advertising tracking.</p>
+    <p>Your quiz answers, settings, custom programs and your week are stored <b>only on your device</b>. We don't use advertising tracking.</p>
     <p>The app is hosted on GitHub Pages, which may record technical data such as your IP address when the page loads.</p>
     <p>You can delete all data by clearing the site data in your browser or by removing the app.</p>
   </section>
@@ -649,7 +649,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 <section class="screen" id="build">
   <button class="back" id="backBuild" type="button">← Back</button>
   <div>
-    <h2>Own program</h2>
+    <h2>Custom program</h2>
     <p class="lead">Choose two tones with headphones or one tone without them, and set your sections in order. Between sections the sound changes smoothly during the transition.</p>
   </div>
   <section class="card" aria-labelledby="h-segs">
@@ -670,7 +670,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <section class="card" aria-labelledby="h-save">
     <h4 id="h-save">Save</h4>
     <input class="tin" id="bname" type="text" maxlength="40" placeholder="Name, e.g. Evening calm" aria-label="Program name">
-    <button class="linkbtn" id="bsave" type="button">Save to Own programs</button>
+    <button class="linkbtn" id="bsave" type="button">Save to My programs</button>
   </section>
   <div class="err" id="berr" role="status" aria-live="polite"></div>
   <button class="primary" id="bstart" type="button">Start program</button>
@@ -726,7 +726,7 @@ const SESSIONS = {
     how: 'Inhale through your nose, exhale through your nose or mouth. Breathe into your belly, not your chest.',
     why: [
       ['ok', 'Balban et al. (2023) tested cyclic sighing (a double inhale and a long exhale) in a randomised study: 5 minutes a day for a month improved mood and slowed resting breathing more than mindfulness meditation.'],
-      ['own', 'This descent is inspired by that principle (a long exhale that gradually lengthens from 6 to 14 s), but it isn\'t the same exercise. We haven\'t found a study on it specifically.'],
+      ['own', 'This exercise is inspired by that principle (a long exhale that gradually lengthens from 6 to 14 s), but it isn\'t the same exercise. We haven\'t found a study on it specifically.'],
       ['tr', 'Tones: the difference falls from 12 to 8 Hz, within the Alpha band. Alpha is traditionally associated with calm wakefulness.']
     ]
   },
@@ -787,7 +787,7 @@ const SESSIONS = {
   horizont: {
     id: 'horizont', name: 'Calm before performing', purpose: 'Before an exam or an important meeting, nerves are eating you up.', blurb: 'A double inhale, a hold and a long exhale, with your attention on the space around you.', min: 15,
     intro: times(4, cyc(4, 0, 6, 0)),
-    core: [[['Inhale', 4, 0, 0.75], ['Inhale more', 2, 0.75, 1], ['Hold', 6, 1, 1], ['Exhale', 12, 1, 0]]],
+    core: [[['Inhale', 4, 0, 0.75], ['Top up', 2, 0.75, 1], ['Hold', 6, 1, 1], ['Exhale', 12, 1, 0]]],
     outro: times(3, cyc(4, 0, 6, 0)),
     fl: 200, beat: [10, 30], lv: { birds: 0, chimes: 25 },
     rhythm: 'inhale through your nose 4 s plus 2 s more on top, hold 6 s, exhale 12 s',
@@ -1147,7 +1147,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     show('sess');
   }
   function playMsg() { return st.mix ? 'Plays along with your music. Keep the app open; the screen will stay on. Can\'t hear anything? Turn off silent mode.' : 'Playing. You can close your eyes and lock the screen.'; }
-  function idleStatus() { $('status').textContent = st.mix ? 'Turn off silent mode on your iPhone, otherwise you won\'t hear the frequency. Then play music in Spotify, come back here and press Start.' : st.spk ? 'Plays through the speaker or headphones. Press Start.' : 'Put on your headphones. Without them the two tones won\'t blend.'; }
+  function idleStatus() { $('status').textContent = st.mix ? 'Turn off silent mode on your iPhone, otherwise you won\'t hear the frequency. Then play music in Spotify, come back here and press Start.' : st.spk ? 'Plays through the speaker or headphones alike. Press Start.' : 'Put on your headphones. Without them the two tones won\'t blend.'; }
   function renderModes() {
     const m = $('modes'); m.innerHTML = '';
     [[false, 'With headphones', 'hp'], [true, 'Without headphones', 'spk']].forEach(([v, t, ic]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[ic] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String(st.spk === v));
@@ -1169,7 +1169,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     if (cur.segs) {
       const ol = $('plan'); ol.innerHTML = '';
       const segsV = fitSegs(cur).segs, inf = minOf(cur) === 0;
-      segsV.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = inf && i === segsV.length - 1 ? (segsV.length > 1 ? 'Then without limit:' : 'Without limit:') : fmt(Math.round(s.min * 10) / 10) + ' min:'; li.querySelector('span').textContent = (i > 0 && s.glide > 0 ? 'smooth transition ' + fmt(s.glide) + ' s, potom ' : '') + segLine(s) + '.'; ol.appendChild(li); });
+      segsV.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = inf && i === segsV.length - 1 ? (segsV.length > 1 ? 'Then without limit:' : 'Without limit:') : fmt(Math.round(s.min * 10) / 10) + ' min:'; li.querySelector('span').textContent = (i > 0 && s.glide > 0 ? 'smooth transition ' + fmt(s.glide) + ' s, then ' : '') + segLine(s) + '.'; ol.appendChild(li); });
       $('how').textContent = 'How to breathe: ' + cur.how; return;
     }
     if (isFree(cur)) {
@@ -1187,7 +1187,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     items.forEach(([n, sec, t]) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = n + (minOf(S) === 0 ? (n === 'Core' ? ' (no end)' : '') : ' (about ' + Math.max(1, Math.round(sec / 60)) + ' min)') + ':'; li.querySelector('span').textContent = t; ol.appendChild(li); });
     $('how').textContent = 'How to breathe: ' + S.how;
   }
-  const TAGS = { ok: ['Studies', 'ok'], tr: ['Tradition', 'tr'], own: ['Ours', 'own'] };
+  const TAGS = { ok: ['Studies', 'ok'], tr: ['Tradition', 'tr'], own: ['Our design', 'own'] };
   function renderWhy() {
     const box = $('why'); box.innerHTML = '';
     cur.why.forEach(([k, t]) => { const p = document.createElement('p'); const tg = document.createElement('span'); tg.className = 'tag ' + TAGS[k][1]; tg.textContent = TAGS[k][0]; p.appendChild(tg); p.appendChild(document.createTextNode(t)); box.appendChild(p); });
@@ -1402,7 +1402,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const FREE = { intro: [], core: [[['Breathe freely', 10, 0, 0, true]]], outro: [], rhythm: 'free breathing, unguided', how: 'Breathe calmly through your nose, however feels comfortable. The circle just glows softly.' };
   function progToS(P, key) {
     const B = P.breath !== 'free' && SESSIONS[P.breath] ? SESSIONS[P.breath] : FREE, segs = P.segs.map(s => ({ L: +s.L, R: +s.R, min: +s.min, glide: +s.glide || 0 })), tot = segs.reduce((a, s) => a + s.min, 0);
-    return { id: 'p_' + key, name: P.name || 'Own program', purpose: fmt(tot) + ' min', blurb: segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz' + (B === FREE ? ' · free breathing' : ' · breathing ' + B.name),
+    return { id: 'p_' + key, name: P.name || 'Custom program', purpose: fmt(tot) + ' min', blurb: segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz' + (B === FREE ? ' · free breathing' : ' · breathing ' + B.name),
       out: P.out || 'hp', min: tot, fl: segs[0].L, beat: [Math.abs(segs[0].R - segs[0].L), Math.abs(segs[segs.length - 1].R - segs[segs.length - 1].L)], lv: Object.assign({ birds: 0, chimes: 0 }, P.lv || {}), segs: segs,
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
       why: [['own', 'This program is your own. The frequencies change smoothly between sections over the transition you chose, with no jumps.']] };
@@ -1452,7 +1452,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function refresh() {
     draft.segs.forEach((s, i) => {
       const b = Math.abs(s.R - s.L), bd = $('segs').querySelectorAll('.seg .bd')[i];
-      if (bd) bd.textContent = !isFinite(b) ? '–' : b < 0.2 ? 'pure tone' : (draft.out === 'spk' ? 'pulse ' : 'pulse ') + fmt(b) + ' Hz · ' + bandOf(b);
+      if (bd) bd.textContent = !isFinite(b) ? '–' : b < 0.2 ? 'pure tone' : 'pulse ' + fmt(b) + ' Hz · ' + bandOf(b);
     });
     $('segs').querySelectorAll('.trans').forEach(t => { const s = draft.segs[+t.dataset.i]; t.textContent = s && s.glide > 0 ? 'smooth transition ' + fmt(s.glide) + ' s' : 'instant change'; });
     const err = check(draft); $('berr').textContent = err;
@@ -1473,7 +1473,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   }
   function openBuild(P, id) {
     draft = JSON.parse(JSON.stringify(P || DEF())); editId = id || null;
-    $('bname').value = draft.name || ''; $('bsave').textContent = editId ? 'Save changes' : 'Save to Own programs';
+    $('bname').value = draft.name || ''; $('bsave').textContent = editId ? 'Save changes' : 'Save to My programs';
     const od = $('bdel'); if (od) od.remove(); if (editId) addDel();
     renderOut(); renderSegs(); renderBreath(); show('build');
   }
@@ -1489,7 +1489,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     st.progs.forEach(P => {
       const S = progToS(P, P.id), r = document.createElement('div'); r.className = 'srow';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
-      b.innerHTML = '<span class="n">Own</span><span class="p"></span><span class="b"></span><span class="m"></span>';
+      b.innerHTML = '<span class="n">Custom</span><span class="p"></span><span class="b"></span><span class="m"></span>';
       b.querySelector('.p').textContent = S.name; b.querySelector('.b').textContent = S.blurb; b.querySelector('.m').textContent = S.purpose;
       b.addEventListener('click', () => openSession(null, S, from));
       const e = document.createElement('button'); e.type = 'button'; e.className = 'del'; e.textContent = 'Adjust'; e.style.fontSize = '11px';
@@ -1534,7 +1534,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     if (!C) { msg.style.color = '#B4584A'; msg.textContent = 'We don\'t recognise this code. Check it\'s typed exactly as in the video.'; return; }
     const id = 'c_' + k; let P = st.progs.find(p => p.id === id);
     if (!P) { P = { id, name: C.name, breath: 'free', out: 'hp', lv: C.lv, segs: C.segs.map(s => Object.assign({}, s)) }; st.progs.unshift(P); save(); renderSaved(); }
-    msg.style.color = '#3F8F7C'; msg.textContent = 'Done ✓ Program "' + C.name + '" is saved in Own programs.'; $('codeIn').value = '';
+    msg.style.color = '#3F8F7C'; msg.textContent = 'Done ✓ Program "' + C.name + '" is saved in My programs.'; $('codeIn').value = '';
     setTimeout(() => openSession(null, progToS(P, P.id), 's-progs'), 700);
   }
   $('codeGo').addEventListener('click', redeem);
@@ -1552,7 +1552,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     { id: 'f440', name: 'Focus', hz: 440, beat: [12, 14], min: 15, lv: { birds: 0, chimes: 0 }, sub: 'Beta', blurb: 'You sit down to work and two minutes later you\'re scrolling your phone.',
       desc: 'A clean tone for work and study. The pulse is associated with an alert, focused mind. It may help you filter out distractions and keep your attention on one thing. Listen at a comfortable volume, not at full blast. It works best without background sounds.' },
     { id: 'f432', name: 'Calm during the day', hz: 432, beat: [10, 10], min: 15, lv: { birds: 20 }, sub: 'Alpha', blurb: 'You\'re cooking, tidying or reading and want it to feel pleasant.',
-      desc: 'A harmonious tone that can play any time of day. Your body relaxes and your head stays clear. Listen at a comfortable volume, not at full blast. If you\'d like a background sound, birdsong works beautifully.' },
+      desc: 'A harmonious tone that can play any time of day. It may help your body relax while your head stays clear. Listen at a comfortable volume, not at full blast. If you\'d like a background sound, birdsong works beautifully.' },
     { id: 'f852', name: 'Inner peace', hz: 852, beat: [8, 6], min: 15, lv: { chimes: 18 }, sub: 'Alpha → Theta', blurb: 'You want to quiet down and hear what your inner self is saying.',
       desc: 'A high, gentle tone for meditation and stillness. It suits moments when you\'re looking for an answer within, not around you. It may help quiet the noise in your head. It\'s a higher tone, so listen quietly. If you\'d like a background sound, chimes work beautifully.' }
   ].map(f => Object.assign({}, FREE, f, { purpose: f.hz + ' Hz', fl: f.hz, why: [['own', 'Tone ' + f.hz + ' Hz. ' + NOTE]] }));
@@ -1577,7 +1577,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const s = document.createElement('span'); s.textContent = l; if (dkey(d) === dkey(now)) s.className = 'today';
       w.appendChild(c); w.appendChild(s); box.appendChild(w);
     });
-    $('weekHint').textContent = n === 0 ? 'Each day you come, it lights up here.' : n === 7 ? 'A whole week for yourself. Beautiful.' : 'This week you\'ve been here ' + n + (n === 1 ? ' day' : n < 5 ? ' days' : ' days') + '.';
+    $('weekHint').textContent = n === 0 ? 'Each day you come, it lights up here.' : n === 7 ? 'A whole week for yourself. Beautiful.' : 'This week you\'ve been here ' + n + (n === 1 ? ' day' : ' days') + '.';
   }
   function markToday() { const k = dkey(new Date()); if (!st.days[k]) { st.days[k] = 1; const ks = Object.keys(st.days); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(x => delete st.days[x]); save(); renderWeek(); } }
   const THOUGHTS = ["Worry is like a rocking chair. You keep moving but get nowhere.", "Most of the things that scared you last year never happened.", "Your body often tells you more than your head. Just listen to it.", "Peace isn't a place you get to. It's the place you start from.", "You don't have to believe every thought that comes into your head. Most of them are just passing through.", "The hardest days teach you what the easy ones never will.", "When you compare yourself, you're comparing your backstage with someone else's shop window.", "Tiredness isn't weakness. It's a message that you're carrying more than you need to.", "A flower isn't less beautiful just because it hasn't bloomed yet.", "The waves will come. You can choose how you ride them.", "One slow exhale is the shortest way from your head back into your body.", "What angers you today shows you what you care about.", "You're not behind. You're on your own path, in your own time.", "Silence isn't emptiness. It's the space where you can finally hear yourself.", "Put your hand on your heart and wait a moment. The answer will come before you can think it up.", "A boundary isn't a wall against people. It's a door that you open.", "You don't have to change your whole life today. Just change the next hour.", "No one sees your inner world the way you do. That's why your opinion of yourself matters most.", "You don't need to understand everything to let go of what hurts.", "Fear is only an image of the future. You live now.", "What weighs on you today, you may not even remember a year from now.", "When you don't know what's next, take the nearest small step. The path appears as you walk.", "Rest isn't a reward for work. It's part of life.", "Not every day has to be strong. Sometimes it's enough just to get through.", "The mind says: \"It's still not enough.\" The heart knows you are enough.", "Kindness to yourself isn't selfish. It's the foundation you can give from.", "Talk to yourself as kindly as you talk to your best friend.", "The best time for peace isn't when everything is done. It's now.", "Change doesn't start with a big decision. It starts with a small habit.", "Your \"no\" protects your \"yes\".", "Not every storm comes to destroy your life. Some just clear the path.", "Slow steps are still steps forward.", "Anger is a fire. A slow exhale lets it burn out.", "No one else can live your life. So why should others decide about it?", "The less you need others' approval, the more freedom you have.", "What you avoid usually holds you more than what you face.", "Gratitude doesn't change what you have. It changes how you see it.", "If you can't change something, you can change how much room it gets in your head.", "Letting go doesn't mean losing. It means no longer carrying what isn't yours anymore.", "Allow yourself to be imperfect today. The world won't fall apart.", "Your body carries stress too. Give it moments of calm as well.", "Your worth doesn't depend on how much you get done today.", "The morning sets the tone for the whole day. Give it a few minutes of silence.", "Don't answer right away. Calm is the strongest answer.", "Sometimes the bravest thing is just to sit down and do nothing.", "Sadness isn't a mistake. It shows how much something matters to you.", "Everything passes. The good and the hard. So cherish both.", "What you think about yourself, you end up believing. So think something good.", "Don't look for peace outside. Nobody hid it there.", "Every exhale is a small letting go. Practise it a few times today.", "Everyone is at a different point on their path. Where you are is fine.", "If today is hard, it's not a mistake. It means you're human.", "A head full of plans needs a moment of emptiness too.", "Silence after an argument is better than the last word.", "When nothing is working, slow down, don't speed up.", "What's meant for you doesn't need to be chased.", "Kindness to yourself can be learned. Start today with one sentence.", "No one has ever changed by hating themselves. People change when they accept themselves.", "You don't need all the answers. It's enough to ask the right questions.", "The most important conversation of the day is the one you have with yourself.", "You are not your thoughts. You can simply watch them calmly.", "When you don't know what to do, go outside. The sky never looks the same twice.", "A small joy is still a joy. Don't wait for a big one.", "Your sensitivity isn't a weakness. It's a gift for seeing what others overlook.", "When someone takes away your peace, ask yourself how much power over you you're giving them.", "Today is a good day to stop being so hard on yourself.", "The feeling of abundance begins the moment you notice what you already have.", "Not every thought deserves your energy.", "Instead of \"I have to\", try saying \"I want to\" or \"I don't want to\". You'll see what's really yours.", "When you feel like crying, cry. Tears cleanse more than just your eyes.", "When something isn't working, it doesn't mean you can't do it. It means you're learning.", "Don't wait for motivation. Start, and it will follow you.", "Happiness isn't a destination. It's the way you travel.", "When you allow yourself to rest, you lose nothing. You recharge.", "Sometimes you have to get lost to find yourself.", "When you learn to enjoy your own company, being alone stops hurting.", "The world slows down when you slow down.", "Forgive yourself for yesterday. Today you have a clean page.", "What happened to you is part of the story, not the whole story.", "Allow yourself not to know. Answers often come when you stop chasing them.", "What you give others, you give yourself too. So give peace.", "Asking for help isn't weakness. It's courage.", "Your energy is precious. Give it where something good is growing.", "You don't need to wait until you're ready. Willingness to start is enough.", "What doesn't serve you, you don't have to keep carrying.", "The most beautiful things never come in a rush.", "When you feel bad, don't solve your whole life. Just sort out the next ten minutes.", "Doubts speak loudly. Intuition whispers. Get quiet and you'll hear it too.", "Fear and excitement can feel similar in the body. You decide what to call it.", "Self-love isn't a feeling. It's a decision you make every day.", "How you treat yourself today teaches others how to treat you.", "Don't wait for life to get easier. Bring more calm into it today.", "When everyone is running, you can walk. You'll get there too.", "You don't have to be in every storm. Some you can just watch from the window.", "Every day you get 1440 minutes. Give at least ten of them to yourself.", "Peace isn't the absence of problems. It's the ability to stay with yourself in the middle of them.", "Stop apologising for needing space.", "When you don't know how to go on, take a breath. The first step is always the breath.", "Beauty is everywhere you stop for a moment and look.", "You don't have to please everyone. What matters is staying true to yourself.", "If you do just one thing for yourself today, let it be a moment of silence.", "The greatest gift you can give others is your calm presence.", "Saying \"I don't know\" takes courage. And it's the first step towards the truth.", "Change is uncomfortable only until it becomes your new home.", "If it's not happening today, tomorrow is a new beginning. No guilt.", "Look at yourself through the eyes of someone who loves you.", "Growth isn't always visible. Roots grow in the dark too.", "The more present you are, the less the future troubles you.", "You're not here for other people's expectations. You're here for your own life.", "The longest journey is from the head to the heart. But it's worth taking.", "Sometimes all it takes is to switch off your phone and switch on yourself.", "Every day is a new chance to start being kinder to yourself.", "Small moments of calm during the day are like drops that fill a glass.", "When something ends, it makes room for something new.", "Patience with yourself is one of the greatest forms of love.", "When you stop fighting what you feel, the feeling often starts to fade.", "Your breath is always in the present. When you get lost, come back to it.", "If you're looking for a sign, this is it. Take a moment for yourself today.", "It's never too late to start again. Not even this afternoon.", "Happy people don't have the best of everything. They make the best of what they have.", "A calm mind sees solutions that an anxious mind overlooks.", "Give yourself today what you usually give your best friend: understanding and time.", "In the evening, don't count what didn't get done. Remember what went well.", "Sleep isn't a waste of time. It's when your body rests and recharges.", "When you feel the world swallowing you, make it smaller. One breath, one step, one thing.", "The inner voice that criticises you isn't the truth. It's just an old habit.", "Success without peace is just another kind of stress.", "The only person you'll spend your whole life with is you. Treat yourself with love."];
@@ -1610,7 +1610,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const BR = [['yes', '🌬️', 'Yes, I\'ll start with breathing'], ['no', '🎧', 'No, I just want to listen']];
   const Q = [
     { t: 'What are you going through right now?', l: 'Choose what feels closest. There\'s no wrong answer.', o: MOODS, k: 'mood' },
-    { t: 'When will you listen?', l: 'I\'ll adjust where the sound takes you accordingly.', o: WHEN, k: 'when' },
+    { t: 'When will you listen?', l: 'This shapes where the sound takes you.', o: WHEN, k: 'when' },
     { t: 'How much time do you have?', l: 'With ∞ the frequency plays until you stop it.', o: LEN, k: 'len' },
     { t: 'How will you listen?', l: 'With headphones the pulse forms between your ears; without them the tone gently pulses.', o: OUT, k: 'out' },
     { t: 'Want to start with breathing?', l: 'At the start the app guides your breath for a while. After that you just listen.', o: BR, k: 'br' }
@@ -1632,18 +1632,18 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       while (sec + sumDur(B0.core[k % B0.core.length]) <= bm * 60 || k === 0) { const c = B0.core[k % B0.core.length]; pre.push(c); sec += sumDur(c); k++; }
       B0.outro.forEach(c => pre.push(c));
       B = { name: B0.name, intro: pre, core: FREE.core, outro: [], rhythm: B0.rhythm,
-        how: 'For the first ' + bm + ' min you\'re guided by the breathing "' + B0.name + '" (' + B0.rhythm + '). After that you breathe freely and just listen.' };
+        how: 'For the first ' + bm + ' min you\'re guided by the "' + B0.name + '" breathing exercise (' + B0.rhythm + '). After that you breathe freely and just listen.' };
     }
     if (qa.when === 'bed') lv.birds = 0;
     const names = { stress: 'Release', anx: 'Safe harbour', sleep: 'Deep sleep', sad: 'Light within', think: 'Quiet mind', tired: 'New breath', focus: 'Clear head', med: 'Inner stillness' };
     if (T === 0) return { id: 'q_' + qa.mood + '_' + qa.when + '_inf', name: names[qa.mood], purpose: '∞', min: 0, fl: c, beat: [b0, b1], lv: lv,
       blurb: c + ' Hz · pulse ' + fmt(b0) + ' → ' + fmt(b1) + ' Hz · no limit' + (B === FREE ? ' · listening only' : ' · ' + (+qa.brMin || 3) + ' min breathing "' + B.name + '"'),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
-      why: [['own', 'Built from your answers: ' + M[2].toLowerCase() + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tone ' + c + ' Hz. ' + NOTE]] };
+      why: [['own', 'Built from your answers: ' + (/^I /.test(M[2]) ? M[2] : M[2][0].toLowerCase() + M[2].slice(1)) + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tone ' + c + ' Hz. ' + NOTE]] };
     return { id: 'q_' + qa.mood + '_' + qa.when, name: names[qa.mood], purpose: T + ' min', min: T, fl: c, beat: [b0, segs[segs.length - 1].R - c], lv: lv, segs: segs,
       blurb: c + ' Hz · pulse ' + segs.map(s => fmt(s.R - s.L)).join(' → ') + ' Hz' + (B === FREE ? ' · listening only' : ' · ' + Math.min(+qa.brMin || 3, Math.max(1, T - 1)) + ' min breathing "' + B.name + '"'),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
-      why: [['own', 'Built from your answers: ' + M[2].toLowerCase() + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tone ' + c + ' Hz. ' + NOTE]] };
+      why: [['own', 'Built from your answers: ' + (/^I /.test(M[2]) ? M[2] : M[2][0].toLowerCase() + M[2].slice(1)) + ', ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tone ' + c + ' Hz. ' + NOTE]] };
   }
   function renderQuiz() {
     const done = qi >= Q.length;
@@ -1719,9 +1719,9 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const n = (st.name || '').trim(); $('pHello').textContent = n ? 'Hi, ' + n : 'My profile';
     const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7)); let w = 0;
     for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); if (st.days && st.days[dkey(d)]) w++; }
-    $('stWeek').textContent = w; $('stAll').textContent = Object.keys(st.days || {}).length; $('stProgs').textContent = st.progs.length;
+    const nAll = Object.keys(st.days || {}).length; $('stWeek').textContent = w; $('stAll').textContent = nAll; $('stProgs').textContent = st.progs.length; $('stWeekL').textContent = (w === 1 ? 'day' : 'days') + ' in the app this week'; $('stAllL').textContent = (nAll === 1 ? 'day' : 'days') + ' in the app in total'; $('stProgsL').textContent = st.progs.length === 1 ? 'my program' : 'my programs';
     $('pSavedEmpty').hidden = !!st.progs.length; $('pFavEmpty').hidden = !!(st.favs || []).length;
-    if ($('profCount')) $('profCount').textContent = st.progs.length || (st.favs || []).length ? st.progs.length + ' own programs · ' + (st.favs || []).length + ' favourites' : 'Your frequencies and favourites in one place.';
+    if ($('profCount')) $('profCount').textContent = st.progs.length || (st.favs || []).length ? st.progs.length + (st.progs.length === 1 ? ' program · ' : ' programs · ') + (st.favs || []).length + ((st.favs || []).length === 1 ? ' favourite' : ' favourites') : 'Your frequencies and favourites in one place.';
   }
   var profReady = true;
   let profFrom = 'home';
