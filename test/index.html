@@ -183,7 +183,22 @@ div.brand small { font-size:12px; margin-top:6px; }
 .opt[aria-pressed="true"] .c { background:#7E62A0; border-color:#7E62A0; box-shadow:inset 0 0 0 4px #F3EAF9; }
 #fb{position:fixed;inset:0;z-index:60;background:rgba(40,30,50,.35);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
 #fb[hidden]{display:none}
+#eg{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(120% 60% at 50% -10%, rgba(232,214,246,.7), rgba(251,248,244,0) 60%), radial-gradient(80% 40% at 100% 100%, rgba(250,226,206,.45), rgba(251,248,244,0) 70%), #FBF8F4;overflow:auto}
+#eg[hidden]{display:none}
+#eg .egc{width:100%;max-width:420px;background:#FFFDF9;display:flex;flex-direction:column;gap:14px;text-align:center}
+#eg .halo{width:150px;height:142px;margin:0 auto}
+#eg .halo img{width:92px}
+#eg h4{margin:0;font-family:var(--display);font-size:30px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text)}
+#eg .egs{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+#eg input[type=email]{font-size:16px;text-align:center}
+#eg .chk{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;color:var(--text);line-height:1.45;cursor:pointer}
+#eg .chk input{margin-top:2px;width:18px;height:18px;accent-color:#C9A25E;flex:none}
+#eg .chk a{color:inherit}
+#eg .err{margin:0;color:#B4535A;font-size:13px;min-height:1em}
+#eg .primary:disabled{opacity:.45}
+
 #fb .fbc{width:100%;max-width:420px;max-height:92vh;overflow:auto;background:#FFFDF9}
+#fb .fbc[hidden]{display:none}
 #fb h4{margin:0;font-family:var(--display);font-size:28px;font-weight:500;text-align:center;text-transform:none;letter-spacing:0;color:var(--text)}
 #fb .fbs{margin:0;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}
 #fb label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--text);font-weight:500}
@@ -315,7 +330,7 @@ body.paid .pm { display:none; }
 html{ background:#FBF8F3; }
 body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba(251,248,243,0) 72%), radial-gradient(60% 28% at 0% 55%, rgba(234,242,226,.55), rgba(251,248,243,0) 70%), radial-gradient(75% 32% at 100% 100%, rgba(250,228,206,.75), rgba(251,248,243,0) 72%), #FBF8F3; background-attachment:fixed; }
 :root{ --bg:#FBF8F3; --surface-2:#F4EFF7; --gold:#D9BC82; }
-.mi,.tile,.sess,.card,.hero,.sbox,.thought,.seg,.opt,.chip,.back,.pbtn,.mk,.inst,.locknote,.setnote,.bnote,#splash .skip{ border:1.2px solid var(--gold) !important; }
+.mi,.tile,.sess,.card,.hero,.sbox,.thought,.seg,.opt,.chip,.back,.pbtn,.mk,.inst,.locknote,.setnote,.bnote,#eg .egc,#splash .skip{ border:1.2px solid var(--gold) !important; }
 </style>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -547,8 +562,10 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <p><b>Zatiaľ zadarmo:</b> appka je teraz celá zadarmo, so všetkými funkciami. Ak sa v budúcnosti niektoré funkcie stanú platenými, dopredu ťa o tom budeme informovať. Žiadne platobné údaje od teba nežiadame.</p>
   </section>
   <section class="card learn" id="privacy"><h4>Ochrana súkromia</h4>
-    <p>Appka zatiaľ nevyžaduje účet ani e-mail.</p>
-    <p><b>Spätná väzba:</b> ak nám napíšeš svoj názor, pošleš ho cez Instagram <b>@soundsofbeing</b>. Použijeme ho len na zlepšovanie appky.</p>
+    <p><b>Kto spracúva údaje:</b> LuckySky LLC, prevádzkovateľ appky Shambala Frequency.</p>
+    <p><b>E-mail:</b> pri prvom otvorení appky ťa požiadame o e-mail. Uložíme ho spolu s tvojimi voľbami súhlasu, aby sme vedeli, kto appku používa. Novinky, nové frekvencie a info o knihe ti pošleme <b>len ak si to zaškrtneš</b>. Odhlásiť sa môžeš kedykoľvek, odkazom v e-maili alebo správou na Instagram <b>@soundsofbeing</b>. Na požiadanie tvoj e-mail aj vymažeme.</p>
+    <p><b>Spätná väzba:</b> hodnotenie a text, ktoré nám pošleš, uložíme spolu s tvojím e-mailom a použijeme ich len na zlepšovanie appky.</p>
+    <p>E-maily a spätnú väzbu ukladáme cez Google Forms a Google Sheets (Google). Nikomu ich nepredávame.</p>
     <p>Odpovede z dotazníka, nastavenia, vlastné programy a tvoj týždeň sa ukladajú <b>len v tvojom zariadení</b>. Nepoužívame reklamné sledovanie.</p>
     <p>Appku hostí GitHub Pages, ktorý pri načítaní stránky môže zaznamenať technické údaje, napríklad IP adresu.</p>
     <p>Všetky údaje vymažeš vymazaním údajov stránky v prehliadači alebo odstránením appky.</p>
@@ -661,6 +678,16 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 
 </main>
 <audio id="audio" playsinline></audio>
+<div id="eg" hidden><div class="egc card">
+  <div class="halo" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
+  <h4>Vitaj v Shambala 🤍</h4>
+  <p class="egs">Appka je celá zadarmo. Na vstup potrebujeme len tvoj e-mail.</p>
+  <input class="tin" id="egMail" type="email" inputmode="email" autocomplete="email" placeholder="tvoj@email.com" aria-label="E-mail">
+  <label class="chk"><input type="checkbox" id="egTerms"><span>Súhlasím s <a href="#" id="egT">podmienkami používania</a> a beriem na vedomie <a href="#" id="egP">ochranu súkromia</a>.</span></label>
+  <label class="chk"><input type="checkbox" id="egNews"><span>Chcem dostávať novinky, nové frekvencie a info o knihe. Odhlásiť sa môžem kedykoľvek.</span></label>
+  <p class="err" id="egErr"></p>
+  <button class="primary" id="egGo" type="button" disabled>Vstúpiť do appky</button>
+</div></div>
 <div id="fb" hidden><div class="fbc card">
   <h4>Ako sa ti páči Shambala?</h4>
   <p class="fbs">Appku ešte vylepšujeme a tvoj názor nám veľmi pomôže. Stačí pár slov.</p>
@@ -670,7 +697,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <label>Čo by ti tu ešte pomohlo?<textarea class="tin" id="fbMore" rows="2"></textarea></label>
   <button class="primary" id="fbSend" type="button">Poslať</button>
   <button class="fbno" id="fbNo" type="button">Teraz nie</button>
-</div></div>
+</div><div class="fbc card" id="fbThx" hidden><h4>Ďakujeme 🤍</h4><p class="fbs">Tvoj názor sme dostali. Veľmi nám pomôže appku ešte vylepšiť.</p><button class="primary" id="fbX" type="button">Zavrieť</button></div></div>
 
 <script id="core">
 // ==CORE-START==
@@ -1711,23 +1738,56 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
 
   // krátke privítanie: samo zmizne, ťuknutím sa preskočí
   { const sp = $('splash'); let gone = false;
+    if (!st.email) $('eg').hidden = false;
     const hide = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 1700); };
     sp.addEventListener('click', hide); setTimeout(hide, 3000); }
 
+
+  // ---------- odosielanie do Google formulára (e-mail + spätná väzba); kým nie je nastavený, čaká to v zariadení
+  const FORM = { url: '', f: { email: '', consent: '', type: '', rating: '', good: '', bad: '', more: '' } };
+  const formReady = () => !!(FORM.url && FORM.f.email);
+  async function sendForm(d) {
+    if (!formReady()) throw new Error('form');
+    const b = new URLSearchParams(); Object.keys(d).forEach(k => FORM.f[k] && b.append(FORM.f[k], d[k] || ''));
+    await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: b });
+  }
+  function queue(d) { st.outbox = (st.outbox || []).concat([d]).slice(-20); save(); flush(); }
+  async function flush() {
+    if (!formReady() || !(st.outbox || []).length || !navigator.onLine) return;
+    const left = [];
+    for (const d of st.outbox) { try { await sendForm(d); } catch (e) { left.push(d); } }
+    st.outbox = left; save();
+  }
+  addEventListener('online', flush); setTimeout(flush, 4000);
+
+  // ---------- e-mail pri prvom otvorení
+  { const m = $('egMail'), t = $('egTerms'), n = $('egNews'), go = $('egGo'), err = $('egErr');
+    const ok = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim());
+    const upd = () => { go.disabled = !(ok() && t.checked); err.textContent = ''; };
+    [m, t, n].forEach(x => x.addEventListener('input', upd)); t.addEventListener('change', upd);
+    m.addEventListener('blur', () => { if (m.value.trim() && !ok()) err.textContent = 'Skontroluj, prosím, e-mail.'; });
+    const peek = id => e => { e.preventDefault(); const sec = $(id); if (!sec) return; const box = document.createElement('div'); box.className = 'card'; box.style.cssText = 'text-align:left;max-height:40vh;overflow:auto;font-size:13px'; box.innerHTML = sec.innerHTML; const old = $('eg').querySelector('.egpeek'); if (old) old.remove(); box.classList.add('egpeek'); go.after(box); };
+    $('egT').addEventListener('click', peek('terms')); $('egP').addEventListener('click', peek('privacy'));
+    go.addEventListener('click', () => {
+      if (!(ok() && t.checked)) return;
+      st.email = m.value.trim(); st.news = n.checked ? 1 : 0; save();
+      queue({ email: st.email, consent: 'podmienky: áno; novinky: ' + (n.checked ? 'áno' : 'nie') + '; ' + new Date().toISOString(), type: 'registrácia' });
+      $('eg').hidden = true;
+    });
+  }
   // ---------- spätná väzba: po 3. spustení sa raz jemne opýtame, inak cez odkaz 💬
   { let stars = 0;
-    const fb = $('fb'), open = () => { fb.hidden = false; }, close = () => { fb.hidden = true; };
+    const fb = $('fb'), open = () => { fb.querySelector('.fbc').hidden = false; $('fbThx').hidden = true; fb.hidden = false; }, close = () => { fb.hidden = true; };
     window.__askFeedback = () => { if (!st.fbAsked && (st.uses || 0) >= 3 && !playing) { st.fbAsked = 1; save(); setTimeout(open, 900); } };
     $('fbStars').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; $('fbStars').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.v <= stars)); }));
-    $('fbNo').addEventListener('click', close);
+    $('fbNo').addEventListener('click', close); $('fbX').addEventListener('click', close);
     fb.addEventListener('click', e => { if (e.target === fb) close(); });
     $('fbSend').addEventListener('click', async () => {
-      const txt = ['Shambala – spätná väzba', stars ? 'Hodnotenie: ' + '★'.repeat(stars) : '', 'Páči sa mi: ' + $('fbGood').value.trim(), 'Nefungovalo / trápilo: ' + $('fbBad').value.trim(), 'Pomohlo by: ' + $('fbMore').value.trim()].filter(Boolean).join('\n');
-      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      if (!stars && !$('fbGood').value.trim() && !$('fbBad').value.trim() && !$('fbMore').value.trim()) { close(); return; }
+      queue({ email: st.email || '', type: 'recenzia', rating: stars ? String(stars) : '', good: $('fbGood').value.trim(), bad: $('fbBad').value.trim(), more: $('fbMore').value.trim() });
       st.fbAsked = 1; save();
-      fb.querySelector('.fbc').innerHTML = '<h4>Ďakujeme 🤍</h4><p class="fbs">Tvoj text sme skopírovali. Otvorí sa Instagram @soundsofbeing, kde ho stačí vložiť do správy.</p><button class="primary" id="fbIg" type="button">Otvoriť Instagram</button><button class="fbno" id="fbX" type="button">Zavrieť</button>';
-      $('fbIg').addEventListener('click', () => { window.open('https://ig.me/m/soundsofbeing', '_blank'); close(); });
-      $('fbX').addEventListener('click', close);
+      ['fbGood', 'fbBad', 'fbMore'].forEach(id => $(id).value = ''); stars = 0; $('fbStars').querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      fb.querySelector('.fbc').hidden = true; $('fbThx').hidden = false;
     });
     ['feedHome', 'feedProf'].forEach(id => $(id) && $(id).addEventListener('click', e => { e.preventDefault(); open(); }));
   }
