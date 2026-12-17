@@ -38,7 +38,7 @@ p { margin:0 0 10px; }
 .screen[data-on="1"] { display:flex; animation:fadein .6s ease both; }
 @keyframes fadein { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 .card { background:var(--surface); border:1px solid var(--line); border-radius:26px; padding:18px; display:flex; flex-direction:column; gap:10px; box-shadow:0 10px 30px rgba(110,90,140,.07); }
-.card h4 { margin:0; font-size:11.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#8A7F92; }
+.card h4 { margin:0; font-size:11.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#716879; }
 .card p, .card li { font-size:14px; line-height:1.6; color:var(--muted); margin:0; }
 .card ul, .card ol { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
 .card b, .card strong { color:var(--text); font-weight:500; }
@@ -115,7 +115,7 @@ td,th { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); v
 th { color:var(--text); font-weight:500; }
 a { color:var(--accent); }
 .src li { font-size:13px; }
-.foot { text-align:center; margin:18px 0 6px; font-family:var(--display); font-size:15px; letter-spacing:.22em; color:#8A7F92; }
+.foot { text-align:center; margin:18px 0 6px; font-family:var(--display); font-size:15px; letter-spacing:.22em; color:#716879; }
 :focus-visible { outline:2px solid var(--accent-2); outline-offset:2px; }
 .brand { font-family:var(--display); font-weight:400; font-size:44px; letter-spacing:.3em; padding-left:.3em; line-height:1; margin-top:2px; }
 .brand small { display:block; font-size:16px; letter-spacing:.42em; padding-left:.42em; margin-top:8px; color:#4A4450; font-weight:500; }
@@ -129,12 +129,12 @@ a { color:var(--accent); }
 .seg .hd { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .seg .hd b { font-family:var(--display); font-size:20px; font-weight:500; }
 .seg .hd .bd { font-size:12.5px; color:var(--accent); background:#F3ECF9; border-radius:999px; padding:4px 10px; white-space:nowrap; }
-.seg .x { border:0; background:none; color:#9A90A2; font-size:22px; line-height:1; cursor:pointer; padding:2px 6px; }
+.seg .x { border:0; background:none; color:#746A7C; font-size:22px; line-height:1; cursor:pointer; padding:2px 6px; }
 .seg .gl { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .fld { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
 .fld input, .tin { width:100%; font:500 16px var(--body); color:var(--text); background:#FBF8FC; border:1px solid #E2D8E8; border-radius:12px; padding:10px 12px; font-variant-numeric:lining-nums tabular-nums; }
 .fld input:focus, .tin:focus { outline:2px solid #CDB7E2; outline-offset:0; }
-.trans { font-size:12.5px; color:#8A7F92; text-align:center; display:flex; align-items:center; gap:8px; }
+.trans { font-size:12.5px; color:#716879; text-align:center; display:flex; align-items:center; gap:8px; }
 .trans::before, .trans::after { content:""; flex:1; height:1px; background:var(--line); }
 #graph { width:100%; height:120px; display:block; }
 .primary { width:100%; height:56px; border:0; border-radius:28px; background:linear-gradient(90deg,#6A5480,#5A4870); color:#fff; font:500 16px var(--body); cursor:pointer; box-shadow:0 10px 24px rgba(90,72,112,.28); }
@@ -142,7 +142,7 @@ a { color:var(--accent); }
 .saved { display:flex; flex-direction:column; gap:10px; }
 .srow { display:flex; gap:8px; align-items:stretch; }
 .srow .sess { flex:1; }
-.srow .del { flex:none; width:68px; border:1px solid var(--line); background:rgba(255,255,255,.8); border-radius:18px; color:#9A90A2; font-size:13px; cursor:pointer; }
+.srow .del { flex:none; width:68px; border:1px solid var(--line); background:rgba(255,255,255,.8); border-radius:18px; color:#746A7C; font-size:13px; cursor:pointer; }
 .halo.sm { width:130px; height:118px; margin:0 auto -2px; }
 .halo.sm img { width:80px; }
 .halo.lg { width:290px; height:270px; margin:8px auto; }
@@ -164,9 +164,9 @@ div.brand small { font-size:12px; margin-top:6px; }
 .dots i { width:36px; height:36px; border-radius:50%; border:1.5px dashed #DCD2E2; }
 .dots i.on { border:0; }
 .dots .today { color:var(--text); font-weight:500; }
-.week .h { margin-top:10px; font-size:12.5px; color:#8A7F92; }
+.week .h { margin-top:10px; font-size:12.5px; color:#716879; }
 .thought { text-align:center; padding:18px 20px 20px; border-radius:26px; background:linear-gradient(135deg,#F3EAF9,#FBEFE8); }
-.thought .t { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8A7F92; margin-bottom:6px; }
+.thought .t { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#716879; margin-bottom:6px; }
 .thought q { font-family:var(--display); font-style:italic; font-size:23px; line-height:1.25; quotes:none; }
 .intro { min-height:calc(100vh - 60px); justify-content:center; align-items:center; text-align:center; }
 .intro h1 { font-size:50px; }
@@ -225,7 +225,7 @@ div.brand small { font-size:12px; margin-top:6px; }
 .mi .ic { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:22px; }
 .mi b { display:block; font-family:var(--display); font-weight:500; font-size:23px; line-height:1.1; }
 .mi .d { display:block; font-size:13px; color:var(--muted); line-height:1.4; margin-top:3px; }
-.mi .nb { display:block; font-size:11.5px; color:#8A7F92; margin-top:6px; font-style:italic; }
+.mi .nb { display:block; font-size:11.5px; color:#716879; margin-top:6px; font-style:italic; }
 .mi .ch { margin-left:auto; color:#B5A8C2; font-size:22px; }
 .learn h4 { margin:0; }
 .learn p { margin:0; }
@@ -328,7 +328,7 @@ body.paid .pm { display:none; }
 .sbadge{ font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); }
 #sName{ margin:0; }
 .sbox{ background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:16px 18px; box-shadow:0 8px 24px rgba(110,90,140,.06); text-align:left; }
-.slab{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8A7F92; margin-bottom:6px; }
+.slab{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#716879; margin-bottom:6px; }
 .sbox p{ margin:0; font-size:15px; line-height:1.6; color:var(--text); }
 .sbox .sdesc{ text-align:left; max-width:none; color:var(--muted); }
 .setnote{ background:var(--surface-2); border-radius:16px; padding:12px 16px; text-align:left; margin:0; align-self:stretch; max-width:none; }
@@ -360,6 +360,11 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 .egpeek .x{display:block;margin:8px auto 0;border:0;background:none;color:var(--muted);font:500 14px var(--body);padding:10px;cursor:pointer}
 
 .mi,.tile,.sess,.card,.hero,.sbox,.thought,.seg,.opt,.chip,.back,.pbtn,.mk,.inst,.locknote,.setnote,.bnote,#eg .egc,#ah .ahc,#splash .skip{ border:1.2px solid var(--gold) !important; }
+#eg .card:focus,#ah .card:focus,#fb .card:focus{outline:none}
+#bdel .bdelask{text-align:center}
+#bdel .bdelask p{margin:6px 0 2px;font-size:14px;color:var(--text)}
+#bdel .bdelask div{display:flex;gap:18px;justify-content:center}
+.screen:focus{outline:none}
 </style>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -672,7 +677,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="opts" id="qOpts"></div>
   <div class="res" id="qRes" hidden></div>
   <button class="primary" id="qNext" type="button">Continue</button>
-  <p class="lead" style="font-size:12px;color:#9A90A2">Your answers stay only on this device.</p>
+  <p class="lead" style="font-size:12px;color:#746A7C">Your answers stay only on this device.</p>
 </section>
 
 <!-- ============ VLASTNÝ PROGRAM ============ -->
@@ -708,9 +713,9 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 
 </main>
 <audio id="audio" playsinline></audio>
-<div id="eg" hidden><div class="egc card">
+<div id="eg" hidden role="dialog" aria-modal="true" aria-labelledby="egH"><div class="egc card" tabindex="-1">
   <div class="halo" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
-  <h4>Welcome to Shambala&nbsp;🤍</h4>
+  <h4 id="egH">Welcome to Shambala&nbsp;🤍</h4>
   <p class="egs">The app is completely free. All we need to let you in is your email.</p>
   <input class="tin" id="egMail" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" aria-label="Email">
   <label class="chk"><input type="checkbox" id="egTerms"><span>I agree to the <a href="#" id="egT">terms of use</a> and acknowledge the <a href="#" id="egP">privacy policy</a>.</span></label>
@@ -718,23 +723,23 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <p class="err" id="egErr"></p>
   <button class="primary" id="egGo" type="button" disabled>Enter the app</button>
 </div></div>
-<div id="ah" hidden><div class="ahc card">
-  <h4>Add Shambala to your home screen now</h4>
+<div id="ah" hidden role="dialog" aria-modal="true" aria-labelledby="ahH"><div class="ahc card" tabindex="-1">
+  <h4 id="ahH">Add Shambala to your home screen now</h4>
   <p class="fbs">On iPhone, Safari and the home screen app keep <b>separate data</b>. If you add the app later, it will ask for your email again and your favourites and programs from Safari won't be there.</p>
   <p class="fbs">Add it now and from then on open Shambala only from the icon on your home screen. One tap, full screen, and everything stays in one place.</p>
   <button class="primary" id="ahGo" type="button">Show me how</button>
   <button class="fbno" id="ahNo" type="button">Later</button>
 </div></div>
-<div id="fb" hidden><div class="fbc card">
-  <h4>How do you like Shambala?</h4>
+<div id="fb" hidden role="dialog" aria-modal="true" aria-labelledby="fbH"><div class="fbc card" tabindex="-1">
+  <h4 id="fbH">How do you like Shambala?</h4>
   <p class="fbs">We're still improving the app and your opinion really helps. A few words are enough.</p>
-  <div class="stars" id="fbStars"><button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button></div>
+  <div class="stars" id="fbStars" role="group" aria-label="Rating"><button type="button" data-v="1" aria-label="1 star" aria-pressed="false">★</button><button type="button" data-v="2" aria-label="2 stars" aria-pressed="false">★</button><button type="button" data-v="3" aria-label="3 stars" aria-pressed="false">★</button><button type="button" data-v="4" aria-label="4 stars" aria-pressed="false">★</button><button type="button" data-v="5" aria-label="5 stars" aria-pressed="false">★</button></div>
   <label>What do you like?<textarea class="tin" id="fbGood" rows="2"></textarea></label>
   <label>What didn't work or bothered you?<textarea class="tin" id="fbBad" rows="2"></textarea></label>
   <label>What else would help you here?<textarea class="tin" id="fbMore" rows="2"></textarea></label>
   <button class="primary" id="fbSend" type="button">Send</button>
   <button class="fbno" id="fbNo" type="button">Not now</button>
-</div><div class="fbc card" id="fbThx" hidden><h4>Thank you 🤍</h4><p class="fbs">We've received your feedback. It will really help us make the app even better.</p><button class="primary" id="fbX" type="button">Close</button></div></div>
+</div><div class="fbc card" id="fbThx" hidden tabindex="-1"><h4>Thank you 🤍</h4><p class="fbs">We've received your feedback. It will really help us make the app even better.</p><button class="primary" id="fbX" type="button">Close</button></div></div>
 
 <script id="core">
 // ==CORE-START==
@@ -880,7 +885,7 @@ function fillCore(tl, S, until, outroDur) {
   for (;;) {
     const c = S.core[tl.k % S.core.length], d = sumDur(c);
     const over = tl.total + d + outroDur - until, under = until - (tl.total + outroDur);
-    if (over > 0 && (over > under || over > 30)) break;
+    if (over > 0 && over >= under) break;   // najbližšia dĺžka k zvolenej, ako to celé cykly dovolia
     tl.add(c, 'core'); tl.k++;
   }
 }
@@ -1117,7 +1122,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const rate = ab.sampleRate, PAD = 2048, X = 2 * rate, len = Math.min(Math.round(secs * rate), ab.length - PAD), nb = ctx.createBuffer(2, len, rate);
   for (let ch = 0; ch < 2; ch++) {
     const src = ab.getChannelData(Math.min(ch, ab.numberOfChannels - 1)).subarray(PAD), out = nb.getChannelData(ch), Xe = Math.max(0, Math.min(X, src.length - len));
-    for (let i = 0; i < len; i++) out[i] = src[i];
+    out.set(src.subarray(0, len));   // rýchla natívna kópia namiesto cyklu (menej blokovania pri štarte)
     for (let i = 0; i < Xe; i++) { const w = (i / Xe) * Math.PI / 2; out[i] = src[i] * Math.sin(w) + src[len + i] * Math.cos(w); }
   }
   return nb;
@@ -1130,25 +1135,76 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   'use strict';
   const $ = id => document.getElementById(id);
   const audio = $('audio');
-  const KEY = 'stastie2';
-  let st = { lvv: 3, toneLv: 70, breathLv: 7, markLv: 14, guide: 'wave', spk: false, mix: false, sleep: 0, favs: [], min: {}, lv: {}, progs: [], days: {} };
-  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') st = Object.assign(st, sv, { min: Object.assign({}, sv.min || {}), lv: Object.assign({}, sv.lv || {}) }); if (sv.lvv !== 3) { st.lvv = 3; st.breathLv = 7; st.markLv = 14; } if (!Array.isArray(st.progs)) st.progs = []; } catch (e) {}
-  st.mix = false;
+  // testovacia kópia (/test/) má vlastné úložisko a jej odoslania do formulára sú označené
+  const IS_TEST = /\/test\//.test(location.pathname);
+  const TAGS = { ok: ['Studies', 'ok'], tr: ['Tradition', 'tr'], own: ['Our design', 'own'] };
+  const KEY = IS_TEST ? 'stastie2-test' : 'stastie2';
+  let st = { lvv: 3, toneLv: 70, breathLv: 7, markLv: 14, guide: 'wave', spk: false, sleep: 0, favs: [], min: {}, lv: {}, progs: [], days: {} };
+  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object' && !Array.isArray(sv)) st = cleanState(sv, st); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+  // ---------- kontrola uloženého stavu: staré alebo poškodené dáta nesmú zhodiť appku
+  function cleanState(sv, def) {
+    const o = Object.assign({}, def);
+    const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+    const pct = (v, d) => (typeof v === 'number' && isFinite(v)) ? Math.max(0, Math.min(100, Math.round(v))) : d;
+    const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+    if (sv.lvv === 3) { o.lvv = 3; o.toneLv = pct(sv.toneLv, def.toneLv); o.breathLv = pct(sv.breathLv, def.breathLv); o.markLv = pct(sv.markLv, def.markLv); }
+    else o.toneLv = pct(sv.toneLv, def.toneLv);
+    o.guide = ['wave', 'tone', 'off'].includes(sv.guide) ? sv.guide : def.guide;
+    o.spk = sv.spk === true;
+    o.sleep = [0, 15, 30, 60, 120, 480].includes(sv.sleep) ? sv.sleep : 0;
+    ['email', 'name'].forEach(k => { if (typeof sv[k] === 'string') o[k] = str(sv[k], 200); });
+    ['news', 'fbAsked', 'paid'].forEach(k => { if (sv[k]) o[k] = 1; });
+    if (typeof sv.uses === 'number' && isFinite(sv.uses) && sv.uses > 0) o.uses = Math.floor(sv.uses);
+    const okMin = v => typeof v === 'number' && isFinite(v) && v >= 0 && v <= 240;
+    o.min = {}; if (isObj(sv.min)) Object.keys(sv.min).slice(-300).forEach(k => { if (okMin(sv.min[k])) o.min[k] = sv.min[k]; });
+    o.lv = {}; if (isObj(sv.lv)) Object.keys(sv.lv).slice(-300).forEach(k => { const v = sv.lv[k]; if (!isObj(v)) return; const r = {}; LAYERS.forEach(l => { if (typeof v[l.id] === 'number' && isFinite(v[l.id])) r[l.id] = pct(v[l.id], 0); }); o.lv[k] = r; });
+    o.days = {}; if (isObj(sv.days)) Object.keys(sv.days).forEach(k => { if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(k) && sv.days[k]) o.days[k] = 1; });
+    o.progs = Array.isArray(sv.progs) ? sv.progs.map(cleanProg).filter(Boolean) : [];
+    o.favs = Array.isArray(sv.favs) ? sv.favs.filter(f => validS(f, o.progs)).slice(0, 200) : [];
+    o.outbox = Array.isArray(sv.outbox) ? sv.outbox.filter(isObj).map(d => { const r = {}; Object.keys(d).forEach(k => { if (typeof d[k] === 'string' || typeof d[k] === 'number') r[k] = String(d[k]).slice(0, 2000); }); return r; }).filter(d => d.type).slice(-20) : [];
+    return o;
+  }
+  function cleanProg(P) {
+    if (!P || typeof P !== 'object' || typeof P.id !== 'string' || !Array.isArray(P.segs) || !P.segs.length) return null;
+    const segs = P.segs.map(s => s && typeof s === 'object' ? { L: +s.L, R: +s.R, min: +s.min, glide: +s.glide || 0 } : null);
+    if (segs.some(s => !s || ![s.L, s.R, s.min, s.glide].every(isFinite))) return null;
+    const lv = {}; if (P.lv && typeof P.lv === 'object') LAYERS.forEach(l => { const v = +P.lv[l.id]; if (isFinite(v)) lv[l.id] = Math.max(0, Math.min(100, v)); });
+    const C = { id: P.id.slice(0, 60), name: typeof P.name === 'string' ? P.name.slice(0, 40) : '', breath: P.breath !== 'free' && SESSIONS[P.breath] ? P.breath : 'free', out: P.out === 'spk' ? 'spk' : 'hp', lv: lv, segs: segs };
+    return check(C) ? null : C;
+  }
+  function validS(S, progs) {   // obľúbená položka musí mať tvar, ktorý vie appka prehrať
+    try {
+      if (!S || typeof S !== 'object' || typeof S.id !== 'string' || !S.id) return false;
+      if (SESSIONS[S.id]) return true;   // tie sa berú z aktuálnych dát
+      if (/^p_/.test(S.id) && (progs || st.progs).some(p => 'p_' + p.id === S.id)) return true;
+      const ph = c => Array.isArray(c) && c.length && c.every(p => Array.isArray(p) && typeof p[0] === 'string' && typeof p[1] === 'number' && p[1] > 0 && isFinite(p[2]) && isFinite(p[3]));
+      const cyc = a => Array.isArray(a) && a.every(ph);
+      if (typeof S.name !== 'string' || !cyc(S.intro) || !cyc(S.core) || !S.core.length || !cyc(S.outro)) return false;
+      if (typeof S.rhythm !== 'string' || typeof S.how !== 'string' || !Array.isArray(S.why) || !S.why.every(w => Array.isArray(w) && TAGS[w[0]] && typeof w[1] === 'string')) return false;
+      if (!(typeof S.min === 'number' && S.min >= 0 && isFinite(S.min)) || !isFinite(S.fl) || !Array.isArray(S.beat) || S.beat.length !== 2 || !S.beat.every(isFinite)) return false;
+      if (S.lv != null && typeof S.lv !== 'object') return false;
+      if (S.segs != null && (!Array.isArray(S.segs) || !S.segs.length || !S.segs.every(s => s && [s.L, s.R, s.min].every(v => typeof v === 'number' && isFinite(v)) && s.min > 0))) return false;
+      return true;
+    } catch (e) { return false; }
+  }
   const fmt = v => String(Math.round(v * 10) / 10);
   const bandOf = b => b < 4 ? 'Delta' : b < 8 ? 'Theta' : b < 13 ? 'Alpha' : b < 30 ? 'Beta' : 'Gamma';
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
   let cur = null, engine = null, actx = null, dest = null, playing = false, paused = false, raf = 0, bufs = {}, loading = {}, finishedFlag = false, needRebuild = false, resumeRel = 0, sleepLeft = 0;
-  const minOf = S => (S.id in st.min) ? st.min[S.id] : S.min;
-  const lvOf = (S, id) => (S.id in st.lv && id in st.lv[S.id]) ? st.lv[S.id][id] : ((S.lv && S.lv[id]) || 0);
+  const minOf = S => { const m = Object.prototype.hasOwnProperty.call(st.min, S.id) ? st.min[S.id] : S.min; return typeof m === 'number' && isFinite(m) && m >= 0 ? m : (+S.min >= 0 ? +S.min : 15); };
+  const lvOf = (S, id) => { const o = st.lv[S.id], v = o && typeof o === 'object' && id in o ? o[id] : ((S.lv && S.lv[id]) || 0); return typeof v === 'number' && isFinite(v) ? v : 0; };
 
   // ---------- navigácia
-  const scrollAt = {};
+  const scrollAt = {}; let shownOnce = false;
   function show(id, keep) {
     const curScr = document.querySelector('.screen[data-on="1"]'); if (curScr) scrollAt[curScr.id] = window.scrollY;
     document.querySelectorAll('.screen').forEach(s => s.dataset.on = s.id === id ? '1' : '0');
     window.scrollTo(0, keep && scrollAt[id] ? scrollAt[id] : 0);
+    const scr = $(id); if (shownOnce && scr && $('eg').hidden) { scr.tabIndex = -1; try { scr.focus({ preventScroll: true }); } catch (e) {} }   // čítačky obrazovky ostanú na novej obrazovke
+    shownOnce = true;
   }
   function lenLabel(m) { return m === 0 ? '∞' : m + ' min'; }
   // domov
@@ -1161,16 +1217,19 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     b.addEventListener('click', () => openSession(id, null, 's-breath')); list.appendChild(wrapFav(b, S));
   });
   let backTo = 'home';
-  $('back').addEventListener('click', () => { if (playing || paused) endSession(); cur = null; show(backTo, true); });
+  $('back').addEventListener('click', () => { cancelStart(); if (playing || paused) endSession(); cur = null; show(backTo, true); });
 
   // ---------- obrazovka relácie
   const stagesBox = $('stages');
   ['intro', 'core', 'outro'].forEach(k => { const d = document.createElement('div'); d.className = 'stg'; d.dataset.k = k; d.textContent = STAGE[k]; stagesBox.appendChild(d); });
 
+  let spk = !!st.spk;   // režim pre otvorenú reláciu; vlastný program alebo dotazník nemení globálne nastavenie
   function openSession(id, S, from) {
-    if (engine) endSession();
-    cur = S || SESSIONS[id]; finishedFlag = false; backTo = from || 'home';
-    if (cur.out) { st.spk = cur.out === 'spk'; save(); }
+    const N = S || SESSIONS[id]; if (!N) return;
+    cancelStart();
+    if (engine || playing || paused) endSession();
+    cur = N; finishedFlag = false; backTo = from || 'home';
+    spk = cur.out ? cur.out === 'spk' : !!st.spk;
     const isBr = ORDER.includes(cur.id);
     const isFr = /^f\d/.test(cur.id || '');
     $('sName').textContent = (isBr || isFr) ? cur.name : cur.name + ' · ' + cur.purpose;
@@ -1180,16 +1239,16 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     $('sBlurbLab').textContent = (isFr || isBr) ? 'Sound familiar?' : 'About this program';
     $('sBlurb').textContent = isBr ? cur.purpose : cur.blurb;
     const dsc = cur.desc || (isBr ? cur.blurb : ''); $('sDesc').textContent = dsc; $('sDescBox').hidden = !dsc;
-    renderPlan(); renderWhy(); renderEdit(); renderModes(); renderHear(); drawIdle(); setBtn(); idleStatus(); renderFav();
+    [renderPlan, renderWhy, renderEdit, renderModes, renderHear, drawIdle, setBtn, idleStatus, renderFav].forEach(f => { try { f(); } catch (e) { console.warn(e); } });
     const nb = noBreath(cur); $('stages').hidden = nb; document.querySelector('#sess .legend').hidden = nb; $('bnote').hidden = nb; $('guidesLbl').hidden = $('guides').hidden = nb;
     show('sess');
   }
-  function playMsg() { return st.mix ? 'Plays along with your music. Keep the app open; the screen will stay on. Can\'t hear anything? Turn off silent mode.' : 'Playing. You can close your eyes and lock the screen.'; }
-  function idleStatus() { $('status').textContent = st.mix ? 'Turn off silent mode on your phone, otherwise you won\'t hear the frequency. Then play music in Spotify, come back here and press Start.' : st.spk ? 'Plays through the speaker or headphones alike. Press Start.' : 'Put on your headphones. Without them the two tones won\'t blend.'; }
+  function playMsg() { return 'Playing. You can close your eyes and lock the screen.'; }
+  function idleStatus() { $('status').textContent = spk ? 'Plays through the speaker or headphones alike. Press Start.' : 'Put on your headphones. Without them the two tones won\'t blend.'; }
   function renderModes() {
     const m = $('modes'); m.innerHTML = '';
-    [[false, 'With headphones', 'hp'], [true, 'Without headphones', 'spk']].forEach(([v, t, ic]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[ic] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String(st.spk === v));
-      c.addEventListener('click', () => { st.spk = v; save(); if (engine) engine.setSpeaker(v); renderModes(); renderHear(); if (!playing) idleStatus(); }); m.appendChild(c); });
+    [[false, 'With headphones', 'hp'], [true, 'Without headphones', 'spk']].forEach(([v, t, ic]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[ic] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String(spk === v));
+      c.addEventListener('click', () => { spk = v; if (!cur.out) { st.spk = v; save(); } if (engine) engine.setSpeaker(v); renderModes(); renderHear(); if (!playing) idleStatus(); }); m.appendChild(c); });
   }
   function segLine(s) { const b = Math.abs(s.R - s.L); return fmt(s.L) + ' / ' + fmt(s.R) + ' Hz, pulse ' + fmt(b) + ' Hz (' + bandOf(b) + ')'; }
   let sleepAt = 0;
@@ -1222,7 +1281,6 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     items.forEach(([n, sec, t]) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = n + (minOf(S) === 0 ? (n === 'Core' ? ' (no end)' : '') : ' (about ' + Math.max(1, Math.round(sec / 60)) + ' min)') + ':'; li.querySelector('span').textContent = t; ol.appendChild(li); });
     $('how').textContent = 'How to breathe: ' + S.how;
   }
-  const TAGS = { ok: ['Studies', 'ok'], tr: ['Tradition', 'tr'], own: ['Our design', 'own'] };
   function renderWhy() {
     const box = $('why'); box.innerHTML = '';
     cur.why.forEach(([k, t]) => { const p = document.createElement('p'); const tg = document.createElement('span'); tg.className = 'tag ' + TAGS[k][1]; tg.textContent = TAGS[k][0]; p.appendChild(tg); p.appendChild(document.createTextNode(t)); box.appendChild(p); });
@@ -1232,15 +1290,16 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const S = cur, h = $('hear'), rel = engine && playing && actx ? actx.currentTime - engine.t0 : 0, p = engine ? engine.lrAt(rel) : lrAt(keyframes(S, 300), 0), b = Math.abs(p.R - p.L);
     const g = st.guide, glabel = g === 'wave' ? 'Wave sound: it grows louder and brighter as you inhale and fades into silence as you exhale.' : g === 'tone' ? 'Soft tone: it rises and grows louder as you inhale and falls as you exhale.' : 'Off. Follow your breath using the circle only.';
     const nat = LAYERS.filter(l => lvOf(S, l.id) > 0).map(l => l.label.toLowerCase() + ' ' + lvOf(S, l.id) + '%');
-    h.innerHTML = '';
-    const add = (t, body) => { const d = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = t; const p = document.createElement('span'); p.innerHTML = body; d.appendChild(bb); d.appendChild(p); h.appendChild(d); };
-    const flow = S.segs ? ' Program: ' + S.segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz, transitions are smooth.' : (S.beat[0] === S.beat[1] ? ' The pulse stays at ' + S.beat[0] + ' Hz the whole time.' : ' In the first ' + rampMin(S) + ' min of the session, the pulse changes smoothly from ' + S.beat[0] + ' to ' + S.beat[1] + ' Hz and then stays constant.');
-    if (st.spk) add('One tone that gently pulses', (b < 0.2 ? 'A pure tone of <span class="v">' + fmt(p.L) + ' Hz</span> in both ears, without pulsing. Works through a speaker too.' : 'A tone of <span class="v">' + fmt(p.L) + ' Hz</span> plays in both ears and its volume pulses <span class="v">' + fmt(b) + ' times</span> per second (' + bandOf(b) + ' band). Works through a speaker too, no headphones needed.') + flow);
+    const box = document.createElement('div'), esc = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const add = (t, body) => { const d = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = t; const p = document.createElement('span'); p.innerHTML = body; d.appendChild(bb); d.appendChild(p); box.appendChild(d); };
+    const flow = S.segs ? ' Program: ' + S.segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz, transitions are smooth.' : (S.beat[0] === S.beat[1] ? ' The pulse stays at ' + +S.beat[0] + ' Hz the whole time.' : ' In the first ' + rampMin(S) + ' min of the session, the pulse changes smoothly from ' + +S.beat[0] + ' to ' + +S.beat[1] + ' Hz and then stays constant.');
+    if (spk) add('One tone that gently pulses', (b < 0.2 ? 'A pure tone of <span class="v">' + fmt(p.L) + ' Hz</span> in both ears, without pulsing. Works through a speaker too.' : 'A tone of <span class="v">' + fmt(p.L) + ' Hz</span> plays in both ears and its volume pulses <span class="v">' + fmt(b) + ' times</span> per second (' + bandOf(b) + ' band). Works through a speaker too, no headphones needed.') + flow);
     else add('Two tones, one in each ear', 'Left ear <span class="v">' + fmt(p.L) + ' Hz</span>, right ear <span class="v">' + fmt(p.R) + ' Hz</span>. The difference is <span class="v">' + fmt(b) + ' Hz</span>, so your brain perceives a pulse ' + fmt(b) + ' times per second (' + bandOf(b) + ').' + flow);
     if (!noBreath(S)) add('Breath guide', glabel);
     if (!noBreath(S)) add('Inhale and exhale cues', st.markLv > 0 ? 'A short tone at each change: <b>rising</b> means inhale, <b>falling</b> means exhale, <b>two soft chimes</b> mean hold and <b>one low fading tone</b> means pause. This lets you follow your breath even with your eyes closed.' : 'Off. You can tell phase changes only from the wave sound and the circle.');
     add('Nature sounds', nat.length ? nat.join(', ') + '. Just a soft background. You can turn them down or off under Adjust below.' : 'Off. You can turn them on below under Adjust.');
-    if (!noBreath(S)) add('Rhythm', S.rhythm + '.');
+    if (!noBreath(S)) add('Rhythm', esc(S.rhythm) + '.');
+    if (box.innerHTML !== h.innerHTML) h.innerHTML = box.innerHTML;   // prekresliť len pri zmene
   }
   setInterval(() => { if (playing) tickPlay(); if (cur && $('sess').dataset.on === '1' && playing) renderHear(); }, 1000);
 
@@ -1287,38 +1346,42 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     bcircle.style.transform = 'scale(.55)'; bcircle.style.removeProperty('--ring'); bcircle.style.removeProperty('--glow'); blabel.textContent = finishedFlag ? 'Done' : 'Ready'; bcount.textContent = ''; $('remain').textContent = ''; $('attn').textContent = '';
     stagesBox.childNodes.forEach(s => s.dataset.on = '0');
   }
-  // hrať spolu s hudbou (Spotify): iPhone zvuky zmieša, appka musí ostať otvorená, preto držíme obrazovku zapnutú
-  function applySession() { try { if (navigator.audioSession) navigator.audioSession.type = st.mix ? 'ambient' : 'playback'; } catch (e) {} }
-  let wl = null;
-  async function wake(on) {
-    try {
-      if (on && st.mix && 'wakeLock' in navigator && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); }
-      else if (!on && wl) { const w = wl; wl = null; await w.release(); }
-    } catch (e) {}
-  }
-  function playKeep() { if (st.mix) { audio.pause(); return; } const pl = audio.play(); if (pl && pl.catch) pl.catch(() => {}); }
+  // zvuk hrá ako bežné prehrávanie (samostatne, nie popri inej hudbe)
+  function applySession() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} }
+  function playKeep() { const pl = audio.play(); if (pl && pl.catch) pl.catch(() => {}); }
   function ensureCtx() {
     applySession();
     if (!actx) {
       const C = window.AudioContext || window.webkitAudioContext;
       // zvuk ide priamo do reproduktora s väčšou rezervou (menej praskania); tichá slučka v <audio> drží prehrávanie pri zamknutí
       try { actx = new C({ latencyHint: 'playback' }); } catch (e) { actx = new C(); }
+      const ctx = actx;
       dest = actx.destination; audio.src = 'audio/silence.wav'; audio.loop = true;
-      actx.addEventListener('statechange', () => { if (actx.state === 'running' && playing && !paused) kick(); });
+      actx.addEventListener('statechange', () => { if (ctx === actx && ctx.state === 'running' && playing && !paused) kick(); });
     }
     if (actx.state !== 'running') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
   }
-  async function loadLayerBuf(l) {
+  function closeCtx() {
+    const old = actx; actx = null; dest = null; bufs = {}; loading = {};
+    if (old && old.state !== 'closed') { try { const p = old.close(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  }
+  let idleT = 0;
+  function idleCtx(ms) {   // po skončení zvuk úplne vypneme: nešetrí sa batéria, ak graf beží naprázdno
+    clearTimeout(idleT); const ctx = actx;
+    idleT = setTimeout(() => { if (ctx && ctx === actx && !playing && !paused && !starting && !engine) closeCtx(); }, ms);
+  }
+  async function loadLayerBuf(l, ctx) {
     const resp = await fetch(l.file); if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.arrayBuffer();
-    return await new Promise((res, rej) => { const p = actx.decodeAudioData(data, res, rej); if (p && p.then) p.then(res, rej); });
+    return await new Promise((res, rej) => { const p = ctx.decodeAudioData(data, res, rej); if (p && p.then) p.then(res, rej); });
   }
   async function ensureLayer(id) {
     if (!actx || loading[id]) return;
     if (bufs[id]) { if (engine) engine.addLayer(id, bufs[id]); return; }
-    const l = LAYERS.find(x => x.id === id); loading[id] = 1;
-    try { const ab = await loadLayerBuf(l); bufs[id] = makeLoopBuf(actx, ab, l.L); if (engine) engine.addLayer(id, bufs[id]); }
-    catch (e) { $('status').textContent = 'The ' + l.label.toLowerCase() + ' sound couldn\'t be loaded.'; }
+    const l = LAYERS.find(x => x.id === id), ctx = actx, ld = loading; ld[id] = 1;
+    try { const ab = await loadLayerBuf(l, ctx); if (ctx !== actx) return; bufs[id] = makeLoopBuf(ctx, ab, l.L); if (engine && engine.ctx === ctx) engine.addLayer(id, bufs[id]); }
+    catch (e) { if (ctx === actx) $('status').textContent = 'The ' + l.label.toLowerCase() + ' sound couldn\'t be loaded.'; }
+    finally { delete ld[id]; }   // pri chybe sa dá skúsiť znova (posuvník alebo ďalšie spustenie)
   }
   function meta() {
     if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
@@ -1339,71 +1402,102 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function unlock() {   // iOS: krátky tichý zvuk priamo v ťuknutí odomkne zvukový výstup
     try { const b = actx.createBuffer(1, 1, actx.sampleRate), s0 = actx.createBufferSource(); s0.buffer = b; s0.connect(actx.destination); s0.start(0); } catch (e) {}
   }
-  const waitRun = ms => actx.state === 'running' ? Promise.resolve() : Promise.race([new Promise(r => { const f = () => { if (actx.state === 'running') { actx.removeEventListener('statechange', f); r(); } }; actx.addEventListener('statechange', f); }), new Promise(r => setTimeout(r, ms))]);
-  let starting = false, wasAway = false;
+  const waitRun = (ctx, ms) => ctx.state === 'running' ? Promise.resolve() : Promise.race([new Promise(r => { const f = () => { if (ctx.state === 'running') { ctx.removeEventListener('statechange', f); r(); } }; ctx.addEventListener('statechange', f); }), new Promise(r => setTimeout(r, ms))]);
+  const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise(r => setTimeout(r, ms))]);   // resume() sa na iPhone občas nikdy nevyrieši
+  let starting = false, startTok = 0;
   // iPhone občas po odchode z appky zvuk potichu zastaví (appka ukazuje, že hrá, ale nič nepočuť).
   // Vtedy reláciu prepneme na pauzu a ďalšie ťuknutie na ▶ postaví zvuk nanovo a pokračuje tam, kde prestal.
   function markInterrupted() {
     if (!playing || needRebuild) return;
-    resumeRel = engine ? Math.max(0, actx.currentTime - engine.t0) : resumeRel;
-    sleepLeft = sleepAt ? Math.max(1, sleepAt - actx.currentTime) : 0;
+    resumeRel = engine && actx ? Math.max(0, actx.currentTime - engine.t0) : resumeRel;
+    sleepLeft = sleepAt && actx ? Math.max(1, sleepAt - actx.currentTime) : 0;
     if (engine) { engine.stop(); engine = null; }
     try { audio.pause(); } catch (e) {}
-    wake(false); needRebuild = true; paused = true; setBtn(); $('fixSnd').hidden = true;
+    needRebuild = true; paused = true; setBtn(); $('fixSnd').hidden = true;
     $('status').textContent = 'The sound was interrupted. Tap ▶ and it will continue where it stopped.';
   }
   async function rebuildAndResume() {
-    const old = actx; actx = null; dest = null; bufs = {}; loading = {};
-    try { if (old) old.close(); } catch (e) {}
+    if (starting) return;
+    closeCtx();
     needRebuild = false; playing = false;
     await startSession(resumeRel);
   }
   async function checkAlive() {
-    if (!playing || paused || !actx || needRebuild) return;
-    const ct = actx.currentTime;
-    if (actx.state !== 'running') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
-    if (!st.mix && audio.paused) playKeep();
+    if (!playing || paused || !actx || needRebuild || starting) return;
+    const ctx = actx, ct = ctx.currentTime, t = performance.now();
+    if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+    if (audio.paused) playKeep();
     await new Promise(r => setTimeout(r, 700));
-    if (!playing || paused || needRebuild || !actx) return;
-    const ok = actx.state === 'running' && actx.currentTime - ct > 0.3 && (st.mix || !audio.paused);
-    if (!ok) markInterrupted();
+    if (!playing || paused || needRebuild || ctx !== actx) return;
+    const adv = ctx.currentTime - ct, real = (performance.now() - t) / 1000;
+    const ok = ctx.state === 'running' && adv > 0.3 && !audio.paused;
+    if (!ok) { markInterrupted(); $('fixSnd').hidden = false; return; }
+    // zvuk beží, len čas ide podozrivo pomaly: ponúkneme opravu, inak tlačidlo neukazujeme
+    $('fixSnd').hidden = !(adv < real * 0.6);
+  }
+  // spustenie, ktoré ešte len „pripravuje zvuk“, sa zruší, keď používateľ odíde alebo otvorí inú reláciu
+  function cancelStart() {
+    if (!starting) return;
+    startTok++; starting = false;
+    try { audio.pause(); } catch (e) {}
+    if (!playing) { needRebuild = false; resumeRel = 0; sleepLeft = 0; idleCtx(300); }
+  }
+  function startFailed(rs) {
+    try { audio.pause(); } catch (e) {}
+    closeCtx();
+    if (rs) { playing = true; paused = true; needRebuild = true; } else { playing = false; paused = false; }
+    setBtn(); $('status').textContent = 'The sound didn\'t start. Tap ▶ to try again.';
   }
   async function startSession(resumeAt) {
-    if (starting) return; starting = true;
-    if (!(resumeAt > 0) && actx) { const old = actx; actx = null; dest = null; bufs = {}; loading = {}; try { old.close(); } catch (e) {} }
-    $('fixSnd').hidden = true; wasAway = false;
-    ensureCtx(); unlock();
-    playKeep(); wake(true);
-    if (actx.state !== 'running') { $('status').textContent = 'Preparing sound…'; await waitRun(1500); if (actx.state !== 'running') { try { await actx.resume(); } catch (e) {} await waitRun(800); } }
-    starting = false;
-    const S = cur, lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
-    engine = new Engine(actx, dest, fitSegs(S), { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs, resumeAt: resumeAt > 0 ? resumeAt : 0 }).start();
-    LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
-    if (!(resumeAt > 0)) { armSleep(false); st.uses = (st.uses || 0) + 1; save(); } else if (sleepLeft) sleepAt = actx.currentTime + sleepLeft;
-    playing = true; paused = false; finishedFlag = false; setBtn(); meta();
-    $('status').textContent = playMsg();
-    renderPlan(); renderHear(); kick();
+    if (starting || !cur) return;
+    const S = cur, rs = resumeAt > 0, tok = ++startTok; starting = true;
+    clearTimeout(idleT);
+    try {
+      if (!rs && actx) closeCtx();
+      $('fixSnd').hidden = true;
+      ensureCtx(); unlock();
+      playKeep();
+      const ctx = actx;
+      if (ctx.state !== 'running') {
+        $('status').textContent = 'Preparing sound…';
+        await waitRun(ctx, 1500); if (tok !== startTok) return;
+        if (ctx.state === 'suspended' || ctx.state === 'interrupted') { await within(ctx.resume(), 2500); if (tok !== startTok) return; await waitRun(ctx, 800); }
+        if (tok !== startTok) return;
+        if (ctx.state !== 'running') { startFailed(rs); return; }
+      }
+      if (cur !== S || ctx !== actx) return;
+      const lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
+      engine = new Engine(ctx, dest, fitSegs(S), { total: minOf(S) * 60, spk: spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs, resumeAt: rs ? resumeAt : 0 }).start();
+      LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
+      if (!rs) { armSleep(false); st.uses = (st.uses || 0) + 1; save(); }
+      else if (sleepLeft && !engine.finite) { sleepAt = ctx.currentTime + sleepLeft; engine.setSleep(sleepAt); }   // časovač aj stíšenie platia aj po oprave zvuku
+      playing = true; paused = false; finishedFlag = false; setBtn(); meta();
+      $('status').textContent = playMsg();
+      renderPlan(); renderHear(); kick();
+    } catch (e) {
+      console.warn(e); if (tok === startTok) { if (engine) { try { engine.stop(); } catch (x) {} engine = null; } startFailed(rs); }
+    } finally { if (tok === startTok) starting = false; }
   }
-  function pause() { if (!actx) return; actx.suspend(); audio.pause(); wake(false); paused = true; setBtn(); $('status').textContent = 'Paused.'; }
-  function resume() { if (needRebuild) { rebuildAndResume(); return; } if (!actx) return; actx.resume(); applySession(); playKeep(); wake(true); paused = false; setBtn(); $('status').textContent = 'Playing. You can close your eyes and lock the screen.'; kick(); }
+  function pause() { if (!actx) return; const p = actx.suspend(); if (p && p.catch) p.catch(() => {}); audio.pause(); paused = true; setBtn(); $('status').textContent = 'Paused.'; }
+  function resume() { if (needRebuild) { rebuildAndResume(); return; } if (!actx) return; const p = actx.resume(); if (p && p.catch) p.catch(() => {}); applySession(); playKeep(); paused = false; setBtn(); $('status').textContent = 'Playing. You can close your eyes and lock the screen.'; kick(); }
   function endSession() {
-    $('fixSnd').hidden = true; wasAway = false;
-    sleepAt = 0; needRebuild = false; resumeRel = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 1500);
+    $('fixSnd').hidden = true;
+    sleepAt = 0; needRebuild = false; resumeRel = 0; sleepLeft = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 1500);
     if (engine) { engine.stop(); engine = null; }
-    if (actx && actx.state === 'suspended') actx.resume();
-    audio.pause(); wake(false);
+    audio.pause();
     playing = false; paused = false; setBtn(); drawIdle(); $('status').textContent = 'Ended.';
+    idleCtx(1200);
   }
   function finished() {
-    $('fixSnd').hidden = true; wasAway = false;
-    sleepAt = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 2500);
+    $('fixSnd').hidden = true;
+    sleepAt = 0; sleepLeft = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 2500);
     if (engine) { engine.stop(); engine = null; }
-    audio.pause(); wake(false);
+    audio.pause();
     playing = false; paused = false; finishedFlag = true; setBtn(); drawIdle(); $('status').textContent = 'The session is over. Slowly open your eyes and take a moment before you get up.';
+    idleCtx(1200);
   }
   playBtn.addEventListener('click', () => { if (!cur || starting) return; if (!playing) startSession(); else if (paused) resume(); else if (actx && actx.state !== 'running') { markInterrupted(); resume(); } else pause(); });
   stopBtn.addEventListener('click', () => endSession());
-
   function tickPlay() {
     if (!engine || !actx) return;
     const rel = actx.currentTime - engine.t0;
@@ -1433,12 +1527,13 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   }
   function kick() { if (!raf) raf = requestAnimationFrame(draw); }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (playing && !paused) wasAway = true; return; }
+    if (document.hidden) return;
     tickPlay(); kick();
-    if (playing && !paused) { wake(true); checkAlive(); if (wasAway) $('fixSnd').hidden = false; }
+    if (playing && !paused) checkAlive();   // „No sound?“ sa ukáže len vtedy, keď kontrola naznačí problém
   });
   $('fixSnd').addEventListener('click', () => {
     $('fixSnd').hidden = true;
+    if (starting) return;
     if (!playing) { startSession(); return; }
     if (!needRebuild) markInterrupted();
     rebuildAndResume();
@@ -1469,12 +1564,12 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function field(label, val, on, step) {
     const w = document.createElement('label'); w.className = 'fld'; w.textContent = label;
     const i = document.createElement('input'); i.type = 'text'; i.inputMode = 'decimal'; i.value = String(val);
-    i.addEventListener('input', () => { on(num(i.value)); refresh(false); }); w.appendChild(i); return w;
+    i.addEventListener('input', () => { on(num(i.value)); refresh(false); unsaved(); }); w.appendChild(i); return w;
   }
   function renderOut() {
     const m = $('bout'); m.innerHTML = '';
     [['hp', 'Two tones · with headphones'], ['spk', 'One tone · without headphones']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[k] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String((draft.out || 'hp') === k));
-      c.addEventListener('click', () => { draft.out = k; renderOut(); renderSegs(); }); m.appendChild(c); });
+      c.addEventListener('click', () => { draft.out = k; renderOut(); renderSegs(); unsaved(); }); m.appendChild(c); });
     const n = document.createElement('p'); n.className = 'fine'; n.style.textAlign = 'left'; n.style.width = '100%';
     n.textContent = draft.out === 'spk' ? 'One tone in both ears. Pulse 0 = a pure tone; for example 4 = a gentle pulse 4 times per second.' : 'Each ear gets a different tone and the difference creates the pulse. You need headphones.';
     m.appendChild(n);
@@ -1486,7 +1581,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const d = document.createElement('div'); d.className = 'seg';
       const hd = document.createElement('div'); hd.className = 'hd'; hd.innerHTML = '<b></b><span class="bd"></span>'; hd.querySelector('b').textContent = 'Section ' + (i + 1);
       const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove section ' + (i + 1));
-      x.addEventListener('click', () => { draft.segs.splice(i, 1); if (draft.segs[0]) draft.segs[0].glide = 0; renderSegs(); refresh(); });
+      x.addEventListener('click', () => { draft.segs.splice(i, 1); if (draft.segs[0]) draft.segs[0].glide = 0; renderSegs(); refresh(); unsaved(); });
       if (draft.segs.length > 1) hd.appendChild(x);
       d.appendChild(hd);
       const g = document.createElement('div'); g.className = 'gl';
@@ -1518,24 +1613,35 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function renderBreath() {
     const bb = $('bbreath'); bb.innerHTML = '';
     [['free', 'Free breathing']].concat(ORDER.map(id => [id, SESSIONS[id].name])).forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(draft.breath === k));
-      c.addEventListener('click', () => { draft.breath = k; renderBreath(); }); bb.appendChild(c); });
+      c.addEventListener('click', () => { draft.breath = k; renderBreath(); unsaved(); }); bb.appendChild(c); });
   }
   function openBuild(P, id) {
     draft = JSON.parse(JSON.stringify(P || DEF())); editId = id || null;
+    if (!editId) { delete st.min.p_draft; delete st.lv.p_draft; }   // nový koncept nepreberá dĺžku ani zvuky z predošlého
     $('bname').value = draft.name || ''; $('bsave').textContent = editId ? 'Save changes' : 'Save to My programs';
     const od = $('bdel'); if (od) od.remove(); if (editId) addDel();
     renderOut(); renderSegs(); renderBreath(); show('build');
   }
   function addDel() {
     if ($('bdel')) return;
-    const d = document.createElement('button'); d.type = 'button'; d.className = 'linkbtn'; d.id = 'bdel'; d.textContent = 'Delete program'; d.style.color = '#B4584A';
-    d.addEventListener('click', () => { st.progs = st.progs.filter(p => p.id !== editId); save(); renderSaved(); d.remove(); show('s-progs'); });
-    $('bsave').after(d);
+    const w = document.createElement('div'); w.id = 'bdel';
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'linkbtn'; d.textContent = 'Delete program'; d.style.color = '#B4584A';
+    const ask = document.createElement('div'); ask.className = 'bdelask'; ask.hidden = true; ask.setAttribute('role', 'alertdialog'); ask.setAttribute('aria-label', 'Delete this program?');
+    ask.innerHTML = '<p>Delete this program? This can\'t be undone.</p><div><button type="button" class="linkbtn" data-a="yes" style="color:#B4584A">Yes, delete</button><button type="button" class="linkbtn" data-a="no">Cancel</button></div>';
+    d.addEventListener('click', () => { d.hidden = true; ask.hidden = false; ask.querySelector('[data-a="no"]').focus(); });
+    ask.querySelector('[data-a="no"]').addEventListener('click', () => { ask.hidden = true; d.hidden = false; d.focus(); });
+    ask.querySelector('[data-a="yes"]').addEventListener('click', () => {
+      const pid = 'p_' + editId; st.progs = st.progs.filter(p => p.id !== editId);
+      st.favs = st.favs.filter(f => f.id !== pid); delete st.min[pid]; delete st.lv[pid];
+      save(); renderSaved(); renderFavs(); syncHearts(); w.remove(); show('s-progs');
+    });
+    w.appendChild(d); w.appendChild(ask);
+    $('bsave').after(w);
   }
   function renderSaved() { ['saved', 'pSaved'].forEach(bid => renderSavedIn($(bid), bid === 'pSaved' ? 'profile' : 's-progs')); renderProfile(); }
   function renderSavedIn(box, from) {
     box.innerHTML = '';
-    st.progs.forEach(P => {
+    st.progs.forEach(P => { try {
       const S = progToS(P, P.id), r = document.createElement('div'); r.className = 'srow';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
       b.innerHTML = '<span class="n">My program</span><span class="p"></span><span class="b"></span><span class="m"></span>';
@@ -1544,18 +1650,19 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const e = document.createElement('button'); e.type = 'button'; e.className = 'del'; e.textContent = 'Edit';
       e.addEventListener('click', () => openBuild(P, P.id));
       r.appendChild(wrapFav(b, S)); r.appendChild(e); box.appendChild(r);
-    });
+    } catch (err) { console.warn(err); } });
   }
   $('goBuild').addEventListener('click', () => openBuild());
   $('backBuild').addEventListener('click', () => { renderSaved(); show('s-progs', true); });
-  $('addSeg').addEventListener('click', () => { const l = draft.segs[draft.segs.length - 1] || { L: 200, R: 206 }; draft.segs.push({ L: l.L, R: l.R, min: 5, glide: draft.segs.length ? 60 : 0 }); renderSegs(); });
-  $('bname').addEventListener('input', () => { draft.name = $('bname').value.trim(); });
+  $('addSeg').addEventListener('click', () => { const l = draft.segs[draft.segs.length - 1] || { L: 200, R: 206 }; draft.segs.push({ L: l.L, R: l.R, min: 5, glide: draft.segs.length ? 60 : 0 }); renderSegs(); unsaved(); });
+  function unsaved() { if ($('bsave').textContent === 'Saved ✓') $('bsave').textContent = editId ? 'Save changes' : 'Save to My programs'; }
+  $('bname').addEventListener('input', () => { draft.name = $('bname').value.trim(); unsaved(); });
   $('bsave').addEventListener('click', () => {
     const err = check(draft); if (err) { $('berr').textContent = err; return; }
     draft.name = $('bname').value.trim() || 'My program ' + (st.progs.length + 1);
-    if (editId) { const i = st.progs.findIndex(p => p.id === editId); if (i >= 0) st.progs[i] = Object.assign({}, draft, { id: editId }); }
+    if (editId) { const i = st.progs.findIndex(p => p.id === editId); if (i >= 0) st.progs[i] = Object.assign({}, draft, { id: editId }); delete st.min['p_' + editId]; }   // nová dĺžka programu platí hneď
     else { editId = 'u' + Date.now().toString(36); st.progs.push(Object.assign({}, draft, { id: editId })); }
-    save(); renderSaved(); $('bname').value = draft.name; $('bsave').textContent = 'Saved ✓'; addDel();
+    save(); renderSaved(); renderFavs(); $('bname').value = draft.name; $('bsave').textContent = 'Saved ✓'; addDel();
   });
   $('bstart').addEventListener('click', () => {
     const err = check(draft); if (err) { $('berr').textContent = err; return; }
@@ -1684,12 +1791,13 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
         how: 'For the first ' + bm + ' min you\'re guided by the "' + B0.name + '" breathing exercise (' + B0.rhythm + '). After that you breathe freely and just listen.' };
     }
     if (qa.when === 'bed') lv.birds = 0;
+    const qid = 'q_' + [qa.mood, qa.when, T, qa.out === 'spk' ? 'spk' : 'hp', B0 ? 'b' + (+qa.brMin || 3) : 'nb'].join('_');   // každá kombinácia odpovedí má vlastnú dĺžku aj srdiečko
     const names = { stress: 'Release', anx: 'Safe harbour', sleep: 'Deep sleep', sad: 'Light within', think: 'Quiet mind', tired: 'New breath', focus: 'Clear head', med: 'Inner stillness' };
-    if (T === 0) return { id: 'q_' + qa.mood + '_' + qa.when + '_inf', name: names[qa.mood], purpose: '∞', min: 0, fl: c, beat: [b0, b1], lv: lv,
+    if (T === 0) return { id: qid, out: qa.out === 'spk' ? 'spk' : 'hp', name: names[qa.mood], purpose: '∞', min: 0, fl: c, beat: [b0, b1], lv: lv,
       blurb: c + ' Hz · pulse ' + fmt(b0) + ' → ' + fmt(b1) + ' Hz · no limit' + (B === FREE ? ' · listening only' : ' · ' + (+qa.brMin || 3) + ' min breathing "' + B.name + '"'),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
       why: [['own', 'Based on your answers: "' + M[2] + '" · ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tone ' + c + ' Hz. ' + NOTE]] };
-    return { id: 'q_' + qa.mood + '_' + qa.when, name: names[qa.mood], purpose: T + ' min', min: T, fl: c, beat: [b0, segs[segs.length - 1].R - c], lv: lv, segs: segs,
+    return { id: qid, out: qa.out === 'spk' ? 'spk' : 'hp', name: names[qa.mood], purpose: T + ' min', min: T, fl: c, beat: [b0, segs[segs.length - 1].R - c], lv: lv, segs: segs,
       blurb: c + ' Hz · pulse ' + segs.map(s => fmt(s.R - s.L)).join(' → ') + ' Hz' + (B === FREE ? ' · listening only' : ' · ' + Math.min(+qa.brMin || 3, Math.max(1, T - 1)) + ' min breathing "' + B.name + '"'),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
       why: [['own', 'Based on your answers: "' + M[2] + '" · ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tone ' + c + ' Hz. ' + NOTE]] };
@@ -1727,7 +1835,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   }
   $('goQuiz').addEventListener('click', () => { qi = 0; qa = {}; quizFrom = 'home'; renderQuiz(); show('quiz'); });
   $('qBack').addEventListener('click', () => { if (qi > 0) { qi--; renderQuiz(); } else show(quizFrom, true); });
-  $('qNext').addEventListener('click', () => { if (qi < Q.length) { qi++; renderQuiz(); window.scrollTo(0, 0); } else { st.spk = qa.out === 'spk'; save(); openSession(null, profile(), quizFrom); } });
+  $('qNext').addEventListener('click', () => { if (qi < Q.length) { qi++; renderQuiz(); window.scrollTo(0, 0); } else openSession(null, profile(), quizFrom); });
 
   // ---------- obľúbené
   if (!Array.isArray(st.favs)) st.favs = [];
@@ -1738,10 +1846,10 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     toggleFav(cur);
   });
   function renderFavs() { ['favs', 'pFavs'].forEach(bid => renderFavsIn($(bid), bid === 'pFavs' ? 'profile' : 's-favs')); renderProfile(); }
-  const liveOf = S => (S && (SESSIONS[S.id] || FREQS.find(f => f.id === S.id))) || S;
+  const liveOf = S => { if (!S) return S; const P = /^p_/.test(S.id) && st.progs.find(p => 'p_' + p.id === S.id); return SESSIONS[S.id] || FREQS.find(f => f.id === S.id) || (P ? progToS(P, P.id) : S); };
   function renderFavsIn(box, from) {
     box.innerHTML = '';
-    st.favs.forEach(S0 => { const S = liveOf(S0);
+    st.favs.forEach(S0 => { try { const S = liveOf(S0);
       const r = document.createElement('div'); r.className = 'srow';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
       b.innerHTML = '<span class="n">♥ Favourites</span><span class="p"></span><span class="b"></span><span class="m"></span>';
@@ -1750,7 +1858,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = 'Remove'; d.style.fontSize = '11px';
       d.addEventListener('click', () => { st.favs = st.favs.filter(f => f.id !== S.id); save(); renderFavs(); syncHearts(); });
       r.appendChild(b); r.appendChild(d); box.appendChild(r);
-    });
+    } catch (err) { console.warn(err); } });
   }
   // srdiečka a profil
   function favOn(S) { return (st.favs || []).some(f => f.id === S.id); }
@@ -1785,9 +1893,25 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     $('goInstall').hidden = sa; $('goInstall').addEventListener('click', () => show('install')); }
   if (st.paid) document.body.classList.add('paid');
 
+  // ---------- dialógy: zameranie, aria-modal; appka za dialógom je neaktívna (inert)
+  const MAIN = document.querySelector('main'), MODALS = ['fb', 'ah', 'eg'], lastFocus = {};
+  function modal(el, on) {
+    if (on && el.hidden) { lastFocus[el.id] = document.activeElement; el.hidden = false; const c = [...el.children].find(x => !x.hidden); if (c) try { c.focus({ preventScroll: true }); } catch (e) {} }
+    else if (!on && !el.hidden) { el.hidden = true; const f = lastFocus[el.id]; if (f && f.isConnected && f.focus) try { f.focus({ preventScroll: true }); } catch (e) {} }
+    const any = MODALS.some(id => !$(id).hidden);
+    MAIN.inert = any; if (any) MAIN.setAttribute('aria-hidden', 'true'); else MAIN.removeAttribute('aria-hidden');
+  }
+  document.addEventListener('keydown', e => {
+    const m = MODALS.map($).find(x => !x.hidden); if (!m) return;
+    if (e.key === 'Escape' && m.id !== 'eg') { modal(m, false); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...m.querySelectorAll('button,input,textarea,a[href]')].filter(x => !x.disabled && x.offsetParent !== null); if (!f.length) return;
+    const a = f[0], z = f[f.length - 1], ae = document.activeElement;
+    if (e.shiftKey && (ae === a || !m.contains(ae))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (ae === z || !m.contains(ae))) { e.preventDefault(); a.focus(); }
+  });
   // krátke privítanie: samo zmizne, ťuknutím sa preskočí
   { const sp = $('splash'); let gone = false;
-    if (!st.email) $('eg').hidden = false;
+    if (!st.email) modal($('eg'), true);
     const hide = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 1700); };
     sp.addEventListener('click', hide); setTimeout(hide, 3000); }
 
@@ -1795,21 +1919,29 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   // ---------- odosielanie do Google formulára (e-mail + spätná väzba); kým nie je nastavený, čaká to v zariadení
   const FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSfDlHhsxo60iKKhRuJzjUxXfKiqpM-5eeuBiW_ajP2ZbAPrcA/formResponse', f: { email: 'entry.567268326', consent: 'entry.1392480106', type: 'entry.438909838', rating: '', good: 'entry.2031701057', bad: 'entry.851682267', more: 'entry.440959338' } };
   const formReady = () => !!(FORM.url && FORM.f.email);
+  // no-cors nevie potvrdiť doručenie; položka sa zmaže až po odoslaní, pri chybe siete sa skúsi znova
   async function sendForm(d) {
     if (!formReady()) throw new Error('form');
-    const b = new URLSearchParams(); Object.keys(d).forEach(k => FORM.f[k] && b.append(FORM.f[k], d[k] || ''));
-    await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: b });
+    const b = new URLSearchParams(); Object.keys(d).forEach(k => FORM.f[k] && b.append(FORM.f[k], k === 'type' && IS_TEST ? 'TEST ' + (d[k] || '') : (d[k] || '')));
+    await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: b, keepalive: true });
   }
-  function queue(d) { st.outbox = (st.outbox || []).concat([d]).slice(-20); save(); flush(); }
-  let flushing = false;
+  let qn = 0;
+  function queue(d) { d = Object.assign({ qid: Date.now().toString(36) + '-' + (qn++) }, d); st.outbox = (Array.isArray(st.outbox) ? st.outbox : []).concat([d]).slice(-20); save(); flush(); }
+  let flushing = false, retryT = 0, retryN = 0;
+  const sent = new Set();   // ochrana proti dvojitému odoslaniu tej istej položky
   async function flush() {
-    if (flushing || !formReady() || !(st.outbox || []).length || !navigator.onLine) return;
-    flushing = true;
-    const batch = st.outbox.slice(); st.outbox = []; save();
-    const left = [];
-    for (const d of batch) { try { await sendForm(d); } catch (e) { left.push(d); } }
-    st.outbox = left.concat(st.outbox || []); save(); flushing = false;
-    if (left.length === 0 && (st.outbox || []).length) flush();
+    if (!Array.isArray(st.outbox)) st.outbox = [];
+    if (flushing || !formReady() || !st.outbox.length || !navigator.onLine) return;
+    flushing = true; clearTimeout(retryT);
+    let failed = false;
+    try {
+      while (st.outbox.length) {
+        const d = st.outbox[0], id = d.qid || JSON.stringify(d);
+        if (!sent.has(id)) { try { await sendForm(d); sent.add(id); } catch (e) { failed = true; break; } }
+        st.outbox = st.outbox.filter(x => x !== d); save();
+      }
+    } finally { flushing = false; }
+    if (failed) { retryN = Math.min(retryN + 1, 6); retryT = setTimeout(flush, 5000 * Math.pow(2, retryN - 1)); } else retryN = 0;
   }
   addEventListener('online', flush); setTimeout(flush, 4000);
 
@@ -1825,27 +1957,28 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       if (!(ok() && t.checked)) return;
       st.email = m.value.trim(); st.news = n.checked ? 1 : 0; save();
       queue({ email: st.email, consent: 'terms: yes; news: ' + (n.checked ? 'yes' : 'no') + '; ' + new Date().toISOString(), type: 'signup' });
-      $('eg').hidden = true;
+      modal($('eg'), false);
       let sa = false; try { sa = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) {}
       const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (ios && !sa) setTimeout(() => { $('ah').hidden = false; }, 600);
+      if (ios && !sa) setTimeout(() => modal($('ah'), true), 600);
     });
-    $('ahGo').addEventListener('click', () => { $('ah').hidden = true; show('install'); });
-    $('ahNo').addEventListener('click', () => { $('ah').hidden = true; });
+    $('ahGo').addEventListener('click', () => { modal($('ah'), false); show('install'); });
+    $('ahNo').addEventListener('click', () => modal($('ah'), false));
   }
   // ---------- spätná väzba: po 3. spustení sa raz jemne opýtame, inak cez odkaz 💬
   { let stars = 0;
-    const fb = $('fb'), open = () => { fb.querySelector('.fbc').hidden = false; $('fbThx').hidden = true; fb.hidden = false; }, close = () => { fb.hidden = true; };
-    window.__askFeedback = () => { if (!st.fbAsked && (st.uses || 0) >= 3 && !playing) { st.fbAsked = 1; save(); setTimeout(open, 900); } };
-    $('fbStars').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; $('fbStars').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.v <= stars)); }));
+    const fb = $('fb'), open = () => { fb.querySelector('.fbc').hidden = false; $('fbThx').hidden = true; modal(fb, true); }, close = () => modal(fb, false);
+    const canAsk = () => !st.fbAsked && (st.uses || 0) >= 3 && !playing && !paused && !starting && $('eg').hidden && $('ah').hidden;
+    window.__askFeedback = () => { if (canAsk()) setTimeout(() => { if (canAsk()) { st.fbAsked = 1; save(); open(); } }, 900); };   // nevyskočí nad práve spustenou reláciou
+    $('fbStars').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; $('fbStars').querySelectorAll('button').forEach(x => { x.classList.toggle('on', +x.dataset.v <= stars); x.setAttribute('aria-pressed', String(+x.dataset.v === stars)); }); }));
     $('fbNo').addEventListener('click', close); $('fbX').addEventListener('click', close);
     fb.addEventListener('click', e => { if (e.target === fb) close(); });
     $('fbSend').addEventListener('click', async () => {
       if (!stars && !$('fbGood').value.trim() && !$('fbBad').value.trim() && !$('fbMore').value.trim()) { close(); return; }
       queue({ email: st.email || '', type: stars ? 'review ' + stars + '/5 ★' : 'review', rating: stars ? String(stars) : '', good: $('fbGood').value.trim(), bad: $('fbBad').value.trim(), more: $('fbMore').value.trim() });
       st.fbAsked = 1; save();
-      ['fbGood', 'fbBad', 'fbMore'].forEach(id => $(id).value = ''); stars = 0; $('fbStars').querySelectorAll('button').forEach(x => x.classList.remove('on'));
-      fb.querySelector('.fbc').hidden = true; $('fbThx').hidden = false;
+      ['fbGood', 'fbBad', 'fbMore'].forEach(id => $(id).value = ''); stars = 0; $('fbStars').querySelectorAll('button').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      fb.querySelector('.fbc').hidden = true; $('fbThx').hidden = false; try { $('fbThx').focus({ preventScroll: true }); } catch (e) {}
     });
     ['feedHome', 'feedProf'].forEach(id => $(id) && $(id).addEventListener('click', e => { e.preventDefault(); open(); }));
   }
