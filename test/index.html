@@ -365,6 +365,61 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 #bdel .bdelask p{margin:6px 0 2px;font-size:14px;color:var(--text)}
 #bdel .bdelask div{display:flex;gap:18px;justify-content:center}
 .screen:focus{outline:none}
+
+/* ===== restyle: menej textu naraz, informácie v rozbaľovačoch ===== */
+body{ font-size:15px; line-height:1.6; }
+.screen{ gap:18px; }
+#sess{ gap:20px; }
+.sr{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+/* accordion */
+.accs{ gap:0; padding:16px 18px 4px; }
+.accs > h4{ margin-bottom:2px; }
+.acc + .acc{ border-top:1px solid #EFE6D6; }
+.acc-h{ display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:12px 0; border:0; background:none; font:inherit; color:var(--text); text-align:left; cursor:pointer; }
+.acc-t{ font-family:var(--display); font-size:20px; font-weight:500; line-height:1.2; flex:1 0 auto; max-width:100%; }
+.acc-s{ font:400 12.5px/1.35 var(--body); color:#7D7286; text-align:right; flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.acc-h::after{ content:""; flex:none; width:7px; height:7px; margin:-4px 3px 0 4px; border-right:1.4px solid #A893C4; border-bottom:1.4px solid #A893C4; transform:rotate(45deg); transition:transform .2s; }
+.acc-h[aria-expanded="true"]::after{ transform:rotate(-135deg); margin-top:4px; }
+.acc-h:focus-visible{ outline-offset:-2px; border-radius:10px; }
+.acc-p{ padding:0 0 16px; display:flex; flex-direction:column; gap:10px; }
+.acc-p p, .acc-p li{ font-size:14.5px; line-height:1.6; color:var(--muted); margin:0; }
+.acc-p ol, .acc-p ul{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+.acc-p b{ color:var(--text); font-weight:500; }
+.acc-p .hear span, .acc-p .hear div{ font-size:14.5px; }
+.acc-solo{ background:var(--surface); border:1.2px solid var(--gold); border-radius:20px; padding:0 16px; }
+.acc-solo .acc-t{ font-size:19px; }
+.adj{ padding-top:4px; }
+.adj .acc-t{ font-size:22px; }
+.adj .acc-p{ gap:10px; }
+@media (max-width:380px){ .acc-t{ font-size:19px; } .acc-h{ gap:8px; } .accs{ padding-left:16px; padding-right:16px; } }
+/* štítky pod prehrávačom */
+.pills{ list-style:none; margin:-4px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.pills li{ font:500 12.5px/1.2 var(--body); letter-spacing:.02em; color:#6E5A8C; background:rgba(255,255,255,.72); border:1px solid #E8D9B8; border-radius:999px; padding:7px 12px; }
+.sintro{ text-align:center; padding:2px 14px 0; }
+.squote{ font-family:var(--display); font-style:italic; font-size:23px; line-height:1.3; color:var(--text); margin:0 auto; max-width:17em; text-wrap:balance; }
+.sinfo{ font-size:14.5px; line-height:1.55; color:var(--muted); margin:0 auto; max-width:30em; }
+.more{ margin-top:8px; border:0; background:none; padding:8px 6px; font:500 13px var(--body); letter-spacing:.02em; color:var(--accent); cursor:pointer; }
+.more::after{ content:" ⌄"; }
+.more[aria-expanded="true"]::after{ content:" ⌃"; }
+.sintro .sdesc{ margin:6px auto 0; max-width:30em; text-align:center; color:var(--muted); font-size:14.5px; line-height:1.6; }
+#sess .bnote{ font-size:12.5px; padding:6px 14px; border-radius:999px; letter-spacing:.02em; margin:0; }
+/* preskúmaj */
+.locknote{ background:none; padding:0; border:0 !important; margin:-6px auto 0; font-size:12.5px; color:var(--muted); }
+.mi .d{ font-size:13px; margin-top:2px; }
+.sess:not(:has(.n)) .m{ grid-row:1 / span 2; }
+/* návod: číslovaný rozbaľovač */
+.hw{ gap:8px; }
+.hw-c.acc{ display:block; padding:0 16px; border-radius:20px; }
+.hw-c .acc-h{ gap:12px; }
+.hw-c .acc-t{ font-size:19px; }
+.hw-c .hw-n{ font-size:13px; }
+.hw-ex .hw-n{ background:none; font-size:18px; }
+.hw-c .acc-p.hw-b{ display:block; font-size:14.5px; line-height:1.5; }
+.hw-c .acc-p.hw-b > :last-child{ margin-bottom:0; }
+/* vysvetlenie */
+#learn .accs{ padding-top:4px; }
+.lnote{ max-width:30em; align-self:center; }
+.learn .acc-p .bands div{ font-size:14px; }
 </style>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -404,14 +459,14 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="brand">shambala<small>frequency</small></div>
   <div class="week"><div class="t">Your week</div><div class="dots" id="dots"></div><div class="h" id="weekHint"></div></div>
   <div class="thought"><div class="t">Thought of the day</div><q id="thought"></q></div>
-  <p class="locknote" style="margin:4px auto 0">🔒 Everything you play here keeps playing even with your screen locked.</p>
+  <p class="locknote"><span aria-hidden="true">🔒</span> Keeps playing with your screen locked</p>
   <div class="menu">
     
-    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frequencies</b><span class="d">6 calm tones with a gentle pulse for stress, sleep, energy, focus and inner peace.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7"/></svg></span><span><b>Breathing</b><span class="d">8 guided breathing sessions with sound.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><span><b>Your own frequency</b><span class="d">Answer a few questions and the app builds a frequency made just for you.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4"/></svg></span><span><b>Create your own program</b><span class="d">Set your own Hz for each ear, lengths and smooth transitions.</span><span class="nb">* We recommend reading Frequencies explained first.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20 M8 7h8"/></svg></span><span><b>Frequencies explained</b><span class="d">What Hz, pulses and bands are, and how to build your own program.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frequencies</b><span class="d">6 tones for stress, sleep, focus</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7"/></svg></span><span><b>Breathing</b><span class="d">8 guided sessions</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><span><b>Your own frequency</b><span class="d">A few questions, made for you</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4"/></svg></span><span><b>Create your own program</b><span class="d">Your Hz, your pulse, your length</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20 M8 7h8"/></svg></span><span><b>Frequencies explained</b><span class="d">Hz, pulses and bands, simply</span></span><span class="ch">›</span></button>
   </div>
   <footer class="foot">LuckySky LLC</footer>
 </section>
@@ -422,7 +477,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="halo sm" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
   <h2 id="pHello">My profile</h2>
   <section class="card"><h4>What should we call you?</h4><input class="tin" id="pName" type="text" maxlength="30" autocomplete="given-name" placeholder="Your name" aria-label="Your name"></section>
-  <div class="stats"><div><b id="stWeek">0</b><span id="stWeekL">days in the app this week</span></div><div><b id="stAll">0</b><span id="stAllL">days in the app in total</span></div><div><b id="stProgs">0</b><span id="stProgsL">my programs</span></div></div>
+  <div class="stats"><div><b id="stWeek">0</b><span id="stWeekL">days this week</span></div><div><b id="stAll">0</b><span id="stAllL">days in total</span></div><div><b id="stProgs">0</b><span id="stProgsL">programs</span></div></div>
   <h3 class="sec-title">My programs</h3>
   <div class="saved" id="pSaved"></div>
   <p class="fine" id="pSavedEmpty">None yet. Create your own program or enter a code from a video.</p>
@@ -453,8 +508,11 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 <section class="screen" id="s-breath">
   <button class="back" data-back="explore" type="button">← Back</button>
   <h2>Breathing with sound</h2>
-  <p class="lead">The app sets your breath, tones and sounds and guides you through the whole session: warm-up, core and wind-down.</p>
-  <p class="bnote"><b>Breathe into your belly.</b> As you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, your belly slowly falls. Breathe through your nose if you can.</p>
+  <p class="lead">Breath, tones and sound, guided for you.</p>
+  <div class="acc acc-solo">
+    <button class="acc-h" type="button" aria-expanded="false" aria-controls="accBreathHow"><span class="acc-t">How to breathe</span><span class="acc-s">Belly, through the nose</span></button>
+    <div class="acc-p" id="accBreathHow" hidden><p><b>Breathe into your belly.</b> As you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, your belly slowly falls. Breathe through your nose if you can.</p><p>You can rest a hand on your belly and feel it rise and fall. This kind of breath is slower and deeper, and it may help the body let go more easily.</p><p>Each session guides you through a warm-up, a core and a wind-down.</p></div>
+  </div>
   <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
 
@@ -472,46 +530,47 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="saved" id="saved"></div>
 
   <div class="hw">
-    <div class="hw-h"><span>How it works</span><b>Simple guide</b><i>Read it once and you'll be set.</i></div>
+    <div class="hw-h"><span>How it works</span><b>Simple guide</b></div>
 
-    <div class="hw-c"><div class="hw-n">1</div><div class="hw-b"><b>What is your own program?</b>
-      <p>It's <b>your very own frequency</b>. You decide which tone plays, how it should tune you and for how long.</p></div></div>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw1"><span class="hw-n">1</span><span class="acc-t">What is your own program?</span></button>
+      <div class="acc-p hw-b" id="hw1" hidden><p>It's <b>your very own frequency</b>. You decide which tone plays, how it should tune you and for how long.</p></div></div>
 
-    <div class="hw-c"><div class="hw-n">2</div><div class="hw-b"><b>Have headphones?</b>
-      <p>Choose at the top how you'll listen.</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw2"><span class="hw-n">2</span><span class="acc-t">Have headphones?</span></button>
+      <div class="acc-p hw-b" id="hw2" hidden><p>Choose at the top how you'll listen.</p>
       <div class="hw-two"><div><em>🎧</em><b>With headphones</b><span>fill in the left and right ear</span></div><div><em>🔈</em><b>Without headphones</b><span>fill in the tone and pulse</span></div></div></div></div>
 
-    <div class="hw-c"><div class="hw-n">3</div><div class="hw-b"><b>What is a section?</b>
-      <p>A section is <b>one part</b> of your frequency. Like train carriages, they play one after another.</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw3"><span class="hw-n">3</span><span class="acc-t">What is a section?</span></button>
+      <div class="acc-p hw-b" id="hw3" hidden><p>A section is <b>one part</b> of your frequency. Like train carriages, they play one after another.</p>
       <div class="hw-train"><div style="background:#E9DDF6">Section 1<span>relaxes</span></div><div style="background:#DCD3F2">Section 2<span>calms</span></div><div style="background:#CFC6EC">Section 3<span>sends you to sleep</span></div></div>
       <p class="hw-s">Even <b>one section</b> is enough. You only need more sections if you want the frequency to change gradually. Add another with <b>+ Add section</b>; remove one with <b>×</b>.</p></div></div>
 
-    <div class="hw-c"><div class="hw-n">4</div><div class="hw-b"><b>What goes into a section?</b>
-      <p><b>🎧 With headphones:</b></p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw4"><span class="hw-n">4</span><span class="acc-t">What goes into a section?</span></button>
+      <div class="acc-p hw-b" id="hw4" hidden><p><b>🎧 With headphones:</b></p>
       <div class="hw-fl"><div><span>Left ear</span>285</div><div><span>Right ear</span>295</div><div><span>Length</span>3</div></div>
       <ul class="hw-l"><li><b>Left ear</b> = the tone. Pick one from the table below.</li><li><b>Right ear</b> = the same tone <b>+ the pulse</b>. For example 285 + 10 = 295.</li><li><b>Length</b> = how many minutes the section plays.</li></ul>
       <p><b>🔈 Without headphones</b> it's even simpler:</p>
       <div class="hw-fl"><div><span>Tone</span>285</div><div><span>Pulse</span>10</div><div><span>Length</span>3</div></div>
       <ul class="hw-l"><li><b>Tone</b> = a tone from the table.</li><li><b>Pulse</b> = how many times per second it pulses (just the number).</li></ul></div></div>
 
-    <div class="hw-c"><div class="hw-n">5</div><div class="hw-b"><b>Which tone?</b><p>Depending on what you need:</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw5"><span class="hw-n">5</span><span class="acc-t">Which tone?</span></button>
+      <div class="acc-p hw-b" id="hw5" hidden><p>Depending on what you need:</p>
       <div class="hw-t"><div><b>285</b>when you can't fall asleep</div><div><b>396</b>when you're stressed</div><div><b>432</b>when you just want calm</div><div><b>440</b>when you need to focus</div><div><b>528</b>when you're low on energy</div><div><b>639</b>when things are hard with people</div></div>
       <p class="hw-s">You'll find more tones in <a href="#" class="toLearn2">Frequencies explained</a>.</p></div></div>
 
-    <div class="hw-c"><div class="hw-n">6</div><div class="hw-b"><b>Which pulse?</b>
-      <p>Just remember one thing: <b>a lower number tends to calm, a higher one to wake you up.</b></p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw6"><span class="hw-n">6</span><span class="acc-t">Which pulse?</span></button>
+      <div class="acc-p hw-b" id="hw6" hidden><p>Just remember one thing: <b>a lower number tends to calm, a higher one to wake you up.</b></p>
       <div class="hw-w"><div><em>🌙</em><b>3</b>sleep</div><div><em>🪷</em><b>6</b>deep calm</div><div><em>🍃</em><b>10</b>ease</div><div><em>☀️</em><b>14</b>energy</div></div></div></div>
 
-    <div class="hw-c"><div class="hw-n">7</div><div class="hw-b"><b>Smooth transition</b>
-      <p>Appears from section 2 onwards. It sets how slowly the sound changes from the previous section. <b>Type 60</b> and the sound will change slowly and pleasantly.</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw7"><span class="hw-n">7</span><span class="acc-t">Smooth transition</span></button>
+      <div class="acc-p hw-b" id="hw7" hidden><p>Appears from section 2 onwards. It sets how slowly the sound changes from the previous section. <b>Type 60</b> and the sound will change slowly and pleasantly.</p>
       <div class="hw-g"><div><svg viewBox="0 0 120 50"><path d="M4 12 H40 C70 12 80 38 116 38" fill="none" stroke="#8E70B2" stroke-width="3" stroke-linecap="round"/></svg><span>60 = gentle ✓</span></div><div><svg viewBox="0 0 120 50"><path d="M4 12 H60 V38 H116" fill="none" stroke="#C9B9D8" stroke-width="3" stroke-linecap="round"/></svg><span>0 = sudden</span></div></div></div></div>
 
-    <div class="hw-c"><div class="hw-n">8</div><div class="hw-b"><b>Save and play</b>
-      <p>Give your program a name, for example <i>My evening</i>, and tap <b>Save</b>. Then tap <b>Start</b>. Next time you'll find it up here and just press play.</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw8"><span class="hw-n">8</span><span class="acc-t">Save and play</span></button>
+      <div class="acc-p hw-b" id="hw8" hidden><p>Give your program a name, for example <i>My evening</i>, and tap <b>Save</b>. Then tap <b>Start</b>. Next time you'll find it up here and just press play.</p>
       <p class="hw-s">The <b>Pulse over time</b> graph doesn't need any setting up. It just shows how your frequency changes: a lower line tends to calm, a higher line to wake you up.</p></div></div>
 
-    <div class="hw-c hw-ex"><div class="hw-b"><b>✍️ Example to copy: an evening to fall asleep</b>
-      <table class="hw-tb"><tr><th></th><th>🎧 Left / Right</th><th>🔈 Tone / Pulse</th><th>Length</th><th>Transition</th></tr>
+    <div class="hw-c hw-ex acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hwEx"><span class="hw-n" aria-hidden="true">✍️</span><span class="acc-t">Example to copy</span><span class="acc-s">For falling asleep</span></button>
+      <div class="acc-p hw-b" id="hwEx" hidden><table class="hw-tb"><tr><th></th><th>🎧 Left / Right</th><th>🔈 Tone / Pulse</th><th>Length</th><th>Transition</th></tr>
       <tr><td>Section 1</td><td>285 / 295</td><td>285 / 10</td><td>3</td><td>–</td></tr>
       <tr><td>Section 2</td><td>285 / 291</td><td>285 / 6</td><td>7</td><td>60</td></tr>
       <tr><td>Section 3</td><td>285 / 288</td><td>285 / 3</td><td>10</td><td>90</td></tr></table>
@@ -523,21 +582,28 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 <section class="screen" id="learn">
   <button class="back" data-back="explore" type="button">← Back</button>
   <h2>Frequencies explained</h2>
-  <section class="card learn"><h4>What is Hz?</h4><p>Every tone vibrates. <b>Hz (hertz)</b> tells you how many times per second. 200 Hz is a deep, soft tone; 800 Hz is bright and high.</p></section>
-  <section class="card learn"><h4>Two tones, one pulse</h4><p>With headphones each ear gets a different tone, for example left <b>200 Hz</b> and right <b>206 Hz</b>. From the difference, your brain perceives a gentle pulse <b>6 times per second</b>. In the app we call this difference the <b>pulse</b>.</p><p>Without headphones a single tone plays, pulsing at the same speed. It works through a speaker too.</p></section>
-  <section class="card learn"><h4>Pulse bands</h4><div class="bands">
+  <p class="lead">Tap a topic to open it.</p>
+  <section class="card accs learn" aria-label="Topics">
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn0"><span class="acc-t">What is Hz?</span><span class="acc-s">Vibrations per second</span></button>
+      <div class="acc-p" id="lrn0" hidden><p>Every tone vibrates. <b>Hz (hertz)</b> tells you how many times per second. 200 Hz is a deep, soft tone; 800 Hz is bright and high.</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn1"><span class="acc-t">Two tones, one pulse</span><span class="acc-s">One per ear</span></button>
+      <div class="acc-p" id="lrn1" hidden><p>With headphones each ear gets a different tone, for example left <b>200 Hz</b> and right <b>206 Hz</b>. From the difference, your brain perceives a gentle pulse <b>6 times per second</b>. In the app we call this difference the <b>pulse</b>.</p><p>Without headphones a single tone plays, pulsing at the same speed. It works through a speaker too.</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn2"><span class="acc-t">Pulse bands</span><span class="acc-s">Delta to Gamma</span></button>
+      <div class="acc-p" id="lrn2" hidden><div class="bands">
     <div><b>Delta</b><span>0.5 – 4 Hz</span><span>deep sleep, complete calm</span></div>
     <div><b>Theta</b><span>4 – 8 Hz</span><span>meditation, dreaming, letting go</span></div>
     <div><b>Alpha</b><span>8 – 13 Hz</span><span>calm wakefulness, rest</span></div>
     <div><b>Beta</b><span>13 – 30 Hz</span><span>focus, activity</span></div>
-    <div><b>Gamma</b><span>30+ Hz</span><span>high alertness</span></div></div></section>
-  <section class="card learn"><h4>Tone map</h4><p>You can set the base tone from 20 to 1500 Hz. Roughly, this is how it sounds and what it suits:</p><div class="bands tones">
+    <div><b>Gamma</b><span>30+ Hz</span><span>high alertness</span></div></div></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn3"><span class="acc-t">Tone map</span><span class="acc-s">20 to 1500 Hz</span></button>
+      <div class="acc-p" id="lrn3" hidden><p>You can set the base tone from 20 to 1500 Hz. Roughly, this is how it sounds and what it suits:</p><div class="bands tones">
     <div><b>20–100</b><span>very deep</span><span>rumbling, felt more in the body than in the ears. For short grounding.</span></div>
     <div><b>100–300</b><span>deep</span><span>soft and enveloping. Best for sleep, evenings and long listening.</span></div>
     <div><b>300–500</b><span>warm</span><span>a pleasant middle. For calm, meditation and all-day listening.</span></div>
     <div><b>500–800</b><span>bright</span><span>fresh and awakening. For mornings, energy and focus.</span></div>
-    <div><b>800–1500</b><span>high</span><span>sharper; ears tire of them sooner. Better for shorter sections.</span></div></div></section>
-  <section class="card learn"><h4>Well-known tones and what they're associated with</h4><p>These tones come from the solfeggio tradition and from music. You can use them in your own program.</p><div class="bands tones">
+    <div><b>800–1500</b><span>high</span><span>sharper; ears tire of them sooner. Better for shorter sections.</span></div></div></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn4"><span class="acc-t">Well-known tones</span><span class="acc-s">174 to 963 Hz</span></button>
+      <div class="acc-p" id="lrn4" hidden><p>These tones come from the solfeggio tradition and from music. You can use them in your own program.</p><div class="bands tones">
     <div><b>174 Hz</b><span>Grounding</span><span>a feeling of safety and solid ground under your feet</span></div>
     <div><b>285 Hz</b><span>Renewal</span><span>body rest, recovery, deep relaxation</span></div>
     <div><b>396 Hz</b><span>Release</span><span>letting go of fear, guilt and tension</span></div>
@@ -548,23 +614,26 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <div><b>639 Hz</b><span>Relationships</span><span>understanding, closeness, harmony with people</span></div>
     <div><b>741 Hz</b><span>Expression</span><span>clear thinking, self-expression, creativity</span></div>
     <div><b>852 Hz</b><span>Intuition</span><span>inner voice, awakening</span></div>
-    <div><b>963 Hz</b><span>Connection</span><span>inner light, a sense of oneness</span></div></div></section>
-  <section class="card learn"><h4>Well-known pulse rhythms</h4><div class="bands tones">
+    <div><b>963 Hz</b><span>Connection</span><span>inner light, a sense of oneness</span></div></div></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn5"><span class="acc-t">Pulse rhythms</span><span class="acc-s">2 to 40 Hz</span></button>
+      <div class="acc-p" id="lrn5" hidden><div class="bands tones">
     <div><b>2–3 Hz</b><span>Delta</span><span>deep sleep</span></div>
     <div><b>6 Hz</b><span>Theta</span><span>meditation, dreaming</span></div>
     <div><b>7.83 Hz</b><span>Schumann</span><span>"the Earth's rhythm", the natural resonance of the atmosphere around the planet</span></div>
     <div><b>10 Hz</b><span>Alpha</span><span>calm wakefulness, relaxation</span></div>
     <div><b>14 Hz</b><span>Beta</span><span>focus at work</span></div>
-    <div><b>40 Hz</b><span>Gamma</span><span>full attention</span></div></div></section>
-  <section class="card learn"><h4>Tones in the app</h4><p><b>285 Hz</b> Sleep · <b>396 Hz</b> Stress relief · <b>432 Hz</b> Calm during the day · <b>440 Hz</b> Focus · <b>528 Hz</b> Morning energy · <b>852 Hz</b> Inner peace</p></section>
-  <section class="card learn"><h4>How to build your own program</h4><ol>
+    <div><b>40 Hz</b><span>Gamma</span><span>full attention</span></div></div></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn6"><span class="acc-t">Tones in the app</span><span class="acc-s">The 6 app tones</span></button>
+      <div class="acc-p" id="lrn6" hidden><p><b>285 Hz</b> Sleep · <b>396 Hz</b> Stress relief · <b>432 Hz</b> Calm during the day · <b>440 Hz</b> Focus · <b>528 Hz</b> Morning energy · <b>852 Hz</b> Inner peace</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn7"><span class="acc-t">Build your own program</span><span class="acc-s">5 simple steps</span></button>
+      <div class="acc-p" id="lrn7" hidden><ol>
     <li><b>Base tone</b> (left ear): set it between 100 and 500 Hz. That's the most pleasant range for long listening.</li>
     <li><b>Right ear:</b> set it higher or lower by the pulse you want. 200 and 206 Hz give a 6 Hz pulse.</li>
     <li><b>Direction:</b> for sleep and calm, start higher and go lower (10 → 6 → 3 Hz). For energy and focus, the other way round (8 → 12 → 15 Hz).</li>
     <li><b>Transition:</b> give it at least 30 to 60 seconds so the change is smooth and pleasant.</li>
-    <li><b>Evening example:</b> 2 min 200/210, then 8 min 200/206, then 5 min 200/203.</li></ol></section>
-  <section class="card learn"><h4>How to breathe</h4><p><b>Breathe into your belly.</b> As you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, your belly slowly falls. Breathe through your nose if you can. You can rest a hand on your belly and feel it rise and fall. This kind of breath is slower and deeper, and it can help the body let go more easily.</p></section>
-  <section class="card learn"><h4>While listening</h4><p>Keep the volume low and comfortable. Don't listen while driving or doing anything that needs your full attention.</p></section>
+    <li><b>Evening example:</b> 2 min 200/210, then 8 min 200/206, then 5 min 200/203.</li></ol></div></div>
+  </section>
+  <p class="fine lnote">Keep the volume low and comfortable. Don't listen while driving or doing anything that needs your full attention.</p>
 </section>
 
 <!-- ============ NÁVOD: PRIDAŤ NA PLOCHU ============ -->
@@ -618,7 +687,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <div class="stages" id="stages" aria-hidden="true"></div>
     <div class="bstage"><i class="bcircle" id="bcircle"></i><img class="bfig" src="img/figure.png" alt=""><div class="btxt"><b id="blabel">Ready</b><span id="bcount"></span></div></div>
     <div class="legend" aria-hidden="true"><span><i style="background:#7CC7B4"></i>inhale</span><span><i style="background:#F0A97A"></i>exhale</span><span><i style="background:#B79CD6"></i>hold</span><span><i style="background:#9DB4E0"></i>pause</span></div>
-    <p class="bnote" id="bnote">Breathe into your belly: it gently rises while your chest and shoulders stay relaxed.</p>
+    <p class="bnote" id="bnote">Belly breathing · shoulders soft</p>
     <div id="remain"></div>
     <div id="attn"></div>
     <div class="modes" id="modes" role="group" aria-label="Listening mode"></div>
@@ -633,29 +702,26 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <button id="fixSnd" type="button" hidden>🔈 No sound? Tap here</button>
   </div>
 
-  <p class="setnote">💡 Everything is already set: tone, volume, nature sounds and length. If you like, <a href="#h-edit" id="toEdit">you can change or turn off anything below under Adjust ↓</a></p>
+  <ul class="pills" id="sPills" aria-label="Session at a glance"></ul>
 
-  <div class="sbox"><span class="slab" id="sBlurbLab">Sound familiar?</span><p id="sBlurb"></p></div>
-  <div class="sbox" id="sDescBox" hidden><span class="slab">What it's for</span><p class="sdesc" id="sDesc"></p></div>
+  <div class="sintro">
+    <span class="slab sr" id="sBlurbLab">Sound familiar?</span><p class="squote" id="sBlurb"></p>
+    <div id="sDescBox" hidden><button class="more" id="sDescBtn" type="button" aria-expanded="false" aria-controls="sDescP">What it's for</button><div id="sDescP" hidden><p class="sdesc" id="sDesc"></p></div></div>
+  </div>
 
-  <section class="card" aria-labelledby="h-hear">
-    <h4 id="h-hear">What you're hearing</h4>
-    <div class="hear" id="hear"></div>
+  <section class="card accs" aria-labelledby="h-about">
+    <h4 id="h-about">About this session</h4>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="pHear"><span class="acc-t">What you're hearing</span><span class="acc-s" id="sumHear"></span></button>
+      <div class="acc-p" id="pHear" hidden><div class="hear" id="hear"></div></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="pPlan"><span class="acc-t">What will happen</span><span class="acc-s" id="sumPlan"></span></button>
+      <div class="acc-p" id="pPlan" hidden><ol id="plan"></ol><p id="how"></p><p id="bfull"><b>Belly breathing:</b> as you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, it slowly falls.</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="pWhy"><span class="acc-t">The science</span><span class="acc-s" id="sumWhy"></span></button>
+      <div class="acc-p" id="pWhy" hidden><div id="why" style="display:flex;flex-direction:column;gap:10px"></div></div></div>
   </section>
 
-  <section class="card" aria-labelledby="h-plan">
-    <h4 id="h-plan">What will happen</h4>
-    <ol id="plan"></ol>
-    <p id="how"></p>
-  </section>
-
-  <section class="card" aria-labelledby="h-why">
-    <h4 id="h-why">Why it's done this way</h4>
-    <div id="why" style="display:flex;flex-direction:column;gap:10px"></div>
-  </section>
-
-  <section class="card" aria-labelledby="h-edit">
-    <h4 id="h-edit">Adjust</h4>
+  <section class="card accs adj" aria-label="Adjust">
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="pEdit"><span class="acc-t" id="h-edit">Adjust</span><span class="acc-s" id="sumEdit"></span></button>
+    <div class="acc-p" id="pEdit" hidden>
     <div class="row" id="lensLbl"><div class="l"><label>Session length</label><span>choose before starting</span></div></div>
     <div class="chips" id="lens" role="group" aria-label="Session length"></div>
     <div class="row" id="sleepLbl"><div class="l"><label>Turn off after</label><span>the sound fades out slowly at the end</span></div></div>
@@ -663,6 +729,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <div class="row" id="guidesLbl"><div class="l"><label>Breath guide</label><span>what tells you when to inhale and exhale</span></div></div>
     <div class="chips" id="guides" role="group" aria-label="Breath guide"></div>
     <div id="sliders" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div></div>
   </section>
 </section>
 
@@ -685,7 +752,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <button class="back" id="backBuild" type="button">← Back</button>
   <div>
     <h2>My own program</h2>
-    <p class="lead">Choose two tones with headphones or one tone without them, and set your sections in order. Between sections the sound changes smoothly during the transition.</p>
+    <p class="lead">Pick your tones and sections. Sound glides smoothly between them.</p>
   </div>
   <section class="card" aria-labelledby="h-segs">
     <h4 id="h-segs">Sections</h4>
@@ -1213,7 +1280,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const S = SESSIONS[id], b = document.createElement('button');
     b.type = 'button'; b.className = 'sess';
     b.innerHTML = '<span class="n"></span><span class="p"></span><span class="b"></span><span class="m"></span>';
-    b.querySelector('.n').textContent = 'Guided breathing'; b.querySelector('.p').textContent = S.name;  b.querySelector('.b').textContent = S.purpose; b.querySelector('.m').textContent = lenLabel(S.min);
+    b.querySelector('.n').remove(); b.querySelector('.p').textContent = S.name;  b.querySelector('.b').textContent = S.purpose; b.querySelector('.m').textContent = lenLabel(S.min);
     b.addEventListener('click', () => openSession(id, null, 's-breath')); list.appendChild(wrapFav(b, S));
   });
   let backTo = 'home';
@@ -1237,10 +1304,11 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     $('sHz').hidden = !(isFr || isBr);
    
     $('sBlurbLab').textContent = (isFr || isBr) ? 'Sound familiar?' : 'About this program';
-    $('sBlurb').textContent = isBr ? cur.purpose : cur.blurb;
+    $('sBlurb').textContent = isBr ? cur.purpose : cur.blurb; $('sBlurb').className = (isFr || isBr) ? 'squote' : 'sinfo';
     const dsc = cur.desc || (isBr ? cur.blurb : ''); $('sDesc').textContent = dsc; $('sDescBox').hidden = !dsc;
-    [renderPlan, renderWhy, renderEdit, renderModes, renderHear, drawIdle, setBtn, idleStatus, renderFav].forEach(f => { try { f(); } catch (e) { console.warn(e); } });
-    const nb = noBreath(cur); $('stages').hidden = nb; document.querySelector('#sess .legend').hidden = nb; $('bnote').hidden = nb; $('guidesLbl').hidden = $('guides').hidden = nb;
+    document.querySelectorAll('#sess [aria-expanded]').forEach(accClose);
+    [renderPlan, renderWhy, renderEdit, renderModes, renderHear, renderSum, drawIdle, setBtn, idleStatus, renderFav].forEach(f => { try { f(); } catch (e) { console.warn(e); } });
+    const nb = noBreath(cur); $('stages').hidden = nb; document.querySelector('#sess .legend').hidden = nb; $('bnote').hidden = $('bfull').hidden = nb; $('guidesLbl').hidden = $('guides').hidden = nb;
     show('sess');
   }
   function playMsg() { return 'Playing. You can close your eyes and lock the screen.'; }
@@ -1248,7 +1316,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function renderModes() {
     const m = $('modes'); m.innerHTML = '';
     [[false, 'With headphones', 'hp'], [true, 'Without headphones', 'spk']].forEach(([v, t, ic]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[ic] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String(spk === v));
-      c.addEventListener('click', () => { spk = v; if (!cur.out) { st.spk = v; save(); } if (engine) engine.setSpeaker(v); renderModes(); renderHear(); if (!playing) idleStatus(); }); m.appendChild(c); });
+      c.addEventListener('click', () => { spk = v; if (!cur.out) { st.spk = v; save(); } if (engine) engine.setSpeaker(v); renderModes(); renderHear(); renderSum(); if (!playing) idleStatus(); }); m.appendChild(c); });
   }
   function segLine(s) { const b = Math.abs(s.R - s.L); return fmt(s.L) + ' / ' + fmt(s.R) + ' Hz, pulse ' + fmt(b) + ' Hz (' + bandOf(b) + ')'; }
   let sleepAt = 0;
@@ -1281,6 +1349,29 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     items.forEach(([n, sec, t]) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = n + (minOf(S) === 0 ? (n === 'Core' ? ' (no end)' : '') : ' (about ' + Math.max(1, Math.round(sec / 60)) + ' min)') + ':'; li.querySelector('span').textContent = t; ol.appendChild(li); });
     $('how').textContent = 'How to breathe: ' + S.how;
   }
+  // ---------- prehľad: štítky pod prehrávačom a zhrnutia v rozbaľovačoch (vždy podľa skutočného nastavenia)
+  function renderSum() {
+    if (!cur) return;
+    const S = cur, m = minOf(S), nb = noBreath(S);
+    const beats = S.segs ? fitSegs(S).segs.map(x => Math.abs(x.R - x.L)) : (S.beat || []).map(Number);
+    const bands = []; beats.forEach(b => { const n = b < 0.2 ? '' : bandOf(b); if (n && bands[bands.length - 1] !== n) bands.push(n); });
+    const nat = LAYERS.filter(l => lvOf(S, l.id) > 0).map(l => l.label.toLowerCase());
+    const pills = [m === 0 ? 'No time limit' : m + ' min', bands.length ? bands.join(' → ') + ' pulse' : 'Pure tone',
+      nat.length ? nat.join(' & ').replace(/^./, c => c.toUpperCase()) : 'No nature sounds'];
+    const ul = $('sPills'); ul.innerHTML = ''; pills.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    $('sumHear').textContent = nb ? (spk ? 'One pulsing tone' : 'Two tones, one pulse') : (spk ? 'Tone · breath guide' : 'Tones · breath cues');
+    $('sumPlan').textContent = S.segs ? (fitSegs(S).segs.length === 1 ? 'One section' : fitSegs(S).segs.length + ' sections') : isFree(S) ? 'One steady stage' : (m === 0 ? 'No set end' : '3 guided stages');
+    const tg = []; (S.why || []).forEach(([k]) => { const t = TAGS[k] && TAGS[k][0]; if (t && !tg.includes(t)) tg.push(t); });
+    tg.sort((a, b) => ['Studies', 'Tradition', 'Our design'].indexOf(a) - ['Studies', 'Tradition', 'Our design'].indexOf(b));
+    $('sumWhy').textContent = tg.length > 2 ? tg[0] + ' & more' : tg.map((t, i) => i ? t.toLowerCase() : t).join(' & ');
+    $('sumEdit').textContent = (m === 0 ? 'No limit' : m + ' min') + ' · sounds · volume';
+  }
+  function accClose(b) { b.setAttribute('aria-expanded', 'false'); const p = $(b.getAttribute('aria-controls')); if (p) p.hidden = true; }
+  document.addEventListener('click', e => {
+    const h = e.target.closest && e.target.closest('.acc-h, .more'); if (!h) return;
+    const p = $(h.getAttribute('aria-controls')); if (!p) return;
+    const open = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(open)); p.hidden = !open;
+  });
   function renderWhy() {
     const box = $('why'); box.innerHTML = '';
     cur.why.forEach(([k, t]) => { const p = document.createElement('p'); const tg = document.createElement('span'); tg.className = 'tag ' + TAGS[k][1]; tg.textContent = TAGS[k][0]; p.appendChild(tg); p.appendChild(document.createTextNode(t)); box.appendChild(p); });
@@ -1312,7 +1403,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       c.addEventListener('click', () => { st.sleep = m; save(); armSleep(true); renderEdit(); }); sb.appendChild(c); });
     const LS = S.segs && S.min && !LENGTHS.includes(S.min) ? LENGTHS.filter(x => x && x < S.min).concat([S.min], LENGTHS.filter(x => !x || x > S.min)) : LENGTHS;
     LS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m); c.setAttribute('aria-pressed', String(minOf(S) === m));
-      c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); }); lens.appendChild(c); });
+      c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); renderSum(); }); lens.appendChild(c); });
     const gb = $('guides'); gb.innerHTML = '';
     [['wave', 'Wave sound'], ['tone', 'Soft tone'], ['off', 'No sound']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(st.guide === k));
       c.addEventListener('click', () => { st.guide = k; save(); if (engine) engine.setGuide(k); renderEdit(); renderHear(); }); gb.appendChild(c); });
@@ -1329,7 +1420,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     if (!noBreath(S)) slider('Breath guide', 'wave sound or tone', () => st.breathLv, v => { st.breathLv = v; if (engine) engine.setBreath(v); });
     if (!noBreath(S)) slider('Inhale and exhale cues', 'a tone at each change', () => st.markLv, v => { st.markLv = v; if (engine) engine.setMarks(v); renderHear(); });
     LAYERS.forEach(l => slider(l.label, 'nature sounds', () => lvOf(S, l.id), v => {
-      st.lv[S.id] = Object.assign({}, st.lv[S.id], { [l.id]: v }); if (engine) { engine.setLayerLevel(l.id, v); if (v > 0) ensureLayer(l.id); } renderHear();
+      st.lv[S.id] = Object.assign({}, st.lv[S.id], { [l.id]: v }); if (engine) { engine.setLayerLevel(l.id, v); if (v > 0) ensureLayer(l.id); } renderHear(); renderSum();
     }));
   }
 
@@ -1740,7 +1831,6 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   { const n = new Date(), doy = Math.floor((n - new Date(n.getFullYear(), 0, 0)) / 864e5); $('thought').textContent = THOUGHTS[doy % THOUGHTS.length]; }
   markToday(); renderWeek();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) markToday(); });
-  $('toEdit').addEventListener('click', e => { e.preventDefault(); $('h-edit').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('backExplore').addEventListener('click', () => show('home'));
   document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back, true)));
   document.querySelectorAll('.mi[data-go]').forEach(b => b.addEventListener('click', () => { if (b.dataset.go === 'quiz') { qi = 0; qa = {}; quizFrom = 'explore'; renderQuiz(); } show(b.dataset.go); }));
@@ -1876,7 +1966,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const n = (st.name || '').trim(); $('pHello').textContent = n ? 'Hi, ' + n : 'My profile';
     const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7)); let w = 0;
     for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); if (st.days && st.days[dkey(d)]) w++; }
-    const nAll = Object.keys(st.days || {}).length; $('stWeek').textContent = w; $('stAll').textContent = nAll; $('stProgs').textContent = st.progs.length; $('stWeekL').textContent = (w === 1 ? 'day' : 'days') + ' in the app this week'; $('stAllL').textContent = (nAll === 1 ? 'day' : 'days') + ' in the app in total'; $('stProgsL').textContent = st.progs.length === 1 ? 'my program' : 'my programs';
+    const nAll = Object.keys(st.days || {}).length; $('stWeek').textContent = w; $('stAll').textContent = nAll; $('stProgs').textContent = st.progs.length; $('stWeekL').textContent = (w === 1 ? 'day' : 'days') + ' this week'; $('stAllL').textContent = (nAll === 1 ? 'day' : 'days') + ' in total'; $('stProgsL').textContent = st.progs.length === 1 ? 'program' : 'programs';
     $('pSavedEmpty').hidden = !!st.progs.length; $('pFavEmpty').hidden = !!(st.favs || []).length;
     if ($('profCount')) $('profCount').textContent = st.progs.length || (st.favs || []).length ? st.progs.length + (st.progs.length === 1 ? ' program · ' : ' programs · ') + (st.favs || []).length + ((st.favs || []).length === 1 ? ' favourite' : ' favourites') : 'Your frequencies and favourites in one place.';
   }
