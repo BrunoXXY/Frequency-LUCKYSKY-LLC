@@ -38,7 +38,7 @@ p { margin:0 0 10px; }
 .screen[data-on="1"] { display:flex; animation:fadein .6s ease both; }
 @keyframes fadein { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 .card { background:var(--surface); border:1px solid var(--line); border-radius:26px; padding:18px; display:flex; flex-direction:column; gap:10px; box-shadow:0 10px 30px rgba(110,90,140,.07); }
-.card h4 { margin:0; font-size:11.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#8A7F92; }
+.card h4 { margin:0; font-size:11.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#716879; }
 .card p, .card li { font-size:14px; line-height:1.6; color:var(--muted); margin:0; }
 .card ul, .card ol { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
 .card b, .card strong { color:var(--text); font-weight:500; }
@@ -115,7 +115,7 @@ td,th { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); v
 th { color:var(--text); font-weight:500; }
 a { color:var(--accent); }
 .src li { font-size:13px; }
-.foot { text-align:center; margin:18px 0 6px; font-family:var(--display); font-size:15px; letter-spacing:.22em; color:#8A7F92; }
+.foot { text-align:center; margin:18px 0 6px; font-family:var(--display); font-size:15px; letter-spacing:.22em; color:#716879; }
 :focus-visible { outline:2px solid var(--accent-2); outline-offset:2px; }
 .brand { font-family:var(--display); font-weight:400; font-size:44px; letter-spacing:.3em; padding-left:.3em; line-height:1; margin-top:2px; }
 .brand small { display:block; font-size:16px; letter-spacing:.42em; padding-left:.42em; margin-top:8px; color:#4A4450; font-weight:500; }
@@ -129,12 +129,12 @@ a { color:var(--accent); }
 .seg .hd { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .seg .hd b { font-family:var(--display); font-size:20px; font-weight:500; }
 .seg .hd .bd { font-size:12.5px; color:var(--accent); background:#F3ECF9; border-radius:999px; padding:4px 10px; white-space:nowrap; }
-.seg .x { border:0; background:none; color:#9A90A2; font-size:22px; line-height:1; cursor:pointer; padding:2px 6px; }
+.seg .x { border:0; background:none; color:#746A7C; font-size:22px; line-height:1; cursor:pointer; padding:2px 6px; }
 .seg .gl { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .fld { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
 .fld input, .tin { width:100%; font:500 16px var(--body); color:var(--text); background:#FBF8FC; border:1px solid #E2D8E8; border-radius:12px; padding:10px 12px; font-variant-numeric:lining-nums tabular-nums; }
 .fld input:focus, .tin:focus { outline:2px solid #CDB7E2; outline-offset:0; }
-.trans { font-size:12.5px; color:#8A7F92; text-align:center; display:flex; align-items:center; gap:8px; }
+.trans { font-size:12.5px; color:#716879; text-align:center; display:flex; align-items:center; gap:8px; }
 .trans::before, .trans::after { content:""; flex:1; height:1px; background:var(--line); }
 #graph { width:100%; height:120px; display:block; }
 .primary { width:100%; height:56px; border:0; border-radius:28px; background:linear-gradient(90deg,#6A5480,#5A4870); color:#fff; font:500 16px var(--body); cursor:pointer; box-shadow:0 10px 24px rgba(90,72,112,.28); }
@@ -142,7 +142,7 @@ a { color:var(--accent); }
 .saved { display:flex; flex-direction:column; gap:10px; }
 .srow { display:flex; gap:8px; align-items:stretch; }
 .srow .sess { flex:1; }
-.srow .del { flex:none; width:68px; border:1px solid var(--line); background:rgba(255,255,255,.8); border-radius:18px; color:#9A90A2; font-size:13px; cursor:pointer; }
+.srow .del { flex:none; width:68px; border:1px solid var(--line); background:rgba(255,255,255,.8); border-radius:18px; color:#746A7C; font-size:13px; cursor:pointer; }
 .halo.sm { width:130px; height:118px; margin:0 auto -2px; }
 .halo.sm img { width:80px; }
 .halo.lg { width:290px; height:270px; margin:8px auto; }
@@ -164,9 +164,9 @@ div.brand small { font-size:12px; margin-top:6px; }
 .dots i { width:36px; height:36px; border-radius:50%; border:1.5px dashed #DCD2E2; }
 .dots i.on { border:0; }
 .dots .today { color:var(--text); font-weight:500; }
-.week .h { margin-top:10px; font-size:12.5px; color:#8A7F92; }
+.week .h { margin-top:10px; font-size:12.5px; color:#716879; }
 .thought { text-align:center; padding:18px 20px 20px; border-radius:26px; background:linear-gradient(135deg,#F3EAF9,#FBEFE8); }
-.thought .t { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8A7F92; margin-bottom:6px; }
+.thought .t { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#716879; margin-bottom:6px; }
 .thought q { font-family:var(--display); font-style:italic; font-size:23px; line-height:1.25; quotes:none; }
 .intro { min-height:calc(100vh - 60px); justify-content:center; align-items:center; text-align:center; }
 .intro h1 { font-size:50px; }
@@ -188,7 +188,7 @@ div.brand small { font-size:12px; margin-top:6px; }
 #ah{position:fixed;inset:0;z-index:58;background:rgba(40,30,50,.35);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
 #ah[hidden]{display:none}
 #ah .ahc{width:100%;max-width:400px;background:#FFFDF9;display:flex;flex-direction:column;gap:12px;text-align:center}
-#ah h4{margin:0;font-family:var(--display);font-size:26px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text)}
+#ah h4{margin:0;line-height:1.2;font-family:var(--display);font-size:26px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text)}
 #ah .fbs{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
 #ah .fbno{border:0;background:none;color:var(--muted);font:500 14px var(--body);cursor:pointer;padding:6px}
 #eg{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(120% 60% at 50% -10%, rgba(232,214,246,.7), rgba(251,248,244,0) 60%), radial-gradient(80% 40% at 100% 100%, rgba(250,226,206,.45), rgba(251,248,244,0) 70%), #FBF8F4;overflow:auto}
@@ -225,7 +225,7 @@ div.brand small { font-size:12px; margin-top:6px; }
 .mi .ic { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:22px; }
 .mi b { display:block; font-family:var(--display); font-weight:500; font-size:23px; line-height:1.1; }
 .mi .d { display:block; font-size:13px; color:var(--muted); line-height:1.4; margin-top:3px; }
-.mi .nb { display:block; font-size:11.5px; color:#8A7F92; margin-top:6px; font-style:italic; }
+.mi .nb { display:block; font-size:11.5px; color:#716879; margin-top:6px; font-style:italic; }
 .mi .ch { margin-left:auto; color:#B5A8C2; font-size:22px; }
 .learn h4 { margin:0; }
 .learn p { margin:0; }
@@ -254,7 +254,7 @@ body.paid .pm { display:none; }
 .hb[aria-pressed="true"] { background:#FBEAF2; border-color:#EBC3D9; }
 .pbtn { position:absolute; top:0; right:0; z-index:3; height:40px; padding:0 14px 0 10px; gap:6px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.85); display:flex; align-items:center; cursor:pointer; color:var(--accent); font:500 13px var(--body); }
 .pbtn svg { width:20px; height:20px; }
-.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:8px; }
 .stats div { text-align:center; padding:14px 6px; border-radius:20px; background:var(--surface); border:1px solid var(--line); }
 .stats b { display:block; font-family:var(--display); font-size:30px; font-weight:500; color:var(--accent); line-height:1.1; }
 .stats span { font-size:11.5px; color:var(--muted); }
@@ -315,11 +315,11 @@ body.paid .pm { display:none; }
 .hw-w{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;color:var(--muted)}.hw-w div{background:var(--surface-2);border-radius:12px;padding:8px 2px}.hw-w em{display:block;font-style:normal;font-size:18px}.hw-w b{display:block;font-size:17px;color:var(--text);font-weight:500}
 .hw-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hw-g div{background:var(--surface-2);border-radius:12px;padding:8px;text-align:center;font-size:12.5px;color:var(--muted)}.hw-g svg{width:100%;height:40px;display:block}
 .hw-ex{background:linear-gradient(135deg,#FFFFFF 30%,#F1E7FA)}
-.hw-tb{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 8px}.hw-tb th{font-weight:500;color:var(--muted);font-size:11px;text-align:left;padding:4px 3px}.hw-tb td{padding:6px 3px;border-top:1px solid #EDE3F3}.hw-tb td:first-child{color:var(--accent);font-weight:500}
-.sdesc{font-size:14px;line-height:1.55;color:var(--text);margin:-4px 0 6px;text-align:center;max-width:34em}
+.hw-tb{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 8px}.hw-tb th,.hw-tb td:first-child,.hw-tb td{white-space:nowrap}.hw-tb th{font-weight:500;color:var(--muted);font-size:11px;text-align:left;padding:4px 3px}.hw-tb td{padding:6px 3px;border-top:1px solid #EDE3F3}.hw-tb td:first-child{color:var(--accent);font-weight:500}
+.sdesc{font-size:14px;line-height:1.55;color:var(--text);margin:-4px 0 6px;text-align:left;max-width:34em}
 .codehint{font-size:12px;color:var(--muted);line-height:1.5;margin:8px auto 0;max-width:30em}
 .setnote{font-size:13px;line-height:1.5;color:var(--muted);text-align:center;margin:2px 8px 0;max-width:34em;align-self:center}.setnote a{color:var(--accent)}
-.codebox{align-self:stretch;margin-top:6px;text-align:center}.codebox summary{list-style:none;display:inline-block;cursor:pointer;font-size:14px;color:var(--accent);border-bottom:1px solid #CDB7E2;padding-bottom:1px}.codebox summary::-webkit-details-marker{display:none}
+.codebox{align-self:stretch;margin-top:6px;text-align:center}.codebox summary{list-style:none;display:inline-block;cursor:pointer;font-size:14px;color:var(--accent);padding:10px 0;text-decoration:underline;text-decoration-color:#CDB7E2;text-underline-offset:4px}.codebox summary::-webkit-details-marker{display:none}
 
 /* ===== vzdušnejšie rozloženie (farby ostávajú) ===== */
 #sess{ gap:18px; }
@@ -328,7 +328,7 @@ body.paid .pm { display:none; }
 .sbadge{ font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); }
 #sName{ margin:0; }
 .sbox{ background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:16px 18px; box-shadow:0 8px 24px rgba(110,90,140,.06); text-align:left; }
-.slab{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8A7F92; margin-bottom:6px; }
+.slab{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#716879; margin-bottom:6px; }
 .sbox p{ margin:0; font-size:15px; line-height:1.6; color:var(--text); }
 .sbox .sdesc{ text-align:left; max-width:none; color:var(--muted); }
 .setnote{ background:var(--surface-2); border-radius:16px; padding:12px 16px; text-align:left; margin:0; align-self:stretch; max-width:none; }
@@ -347,11 +347,11 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 #modes .chip .ci{margin:0;vertical-align:0}
 .hb{width:40px;height:40px}
 .back{min-height:40px}
-.fine a{display:inline-block;padding:10px 4px}
+.fine a{display:inline-block;padding:11px 6px;min-height:40px}
 #fb .stars button{padding:4px 6px}
 #fb .fbno,#ah .fbno{padding:12px}
 .srow .del{color:var(--muted);font-size:13px;width:60px}
-.linkbtn,#stop,.stg,.stats div,.srow .del,.hw-c,.fav,.hb{border-color:var(--gold) !important}
+.linkbtn,#stop,.stg,.stats div,.srow .del,.fav,.hb{border-color:var(--gold) !important}
 .row .l{gap:12px;align-items:baseline}
 .row .l label{flex:none}
 .row .l span{text-align:right}
@@ -360,6 +360,84 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 .egpeek .x{display:block;margin:8px auto 0;border:0;background:none;color:var(--muted);font:500 14px var(--body);padding:10px;cursor:pointer}
 
 .mi,.tile,.sess,.card,.hero,.sbox,.thought,.seg,.opt,.chip,.back,.pbtn,.mk,.inst,.locknote,.setnote,.bnote,#eg .egc,#ah .ahc,#splash .skip{ border:1.2px solid var(--gold) !important; }
+#eg .card:focus,#ah .card:focus,#fb .card:focus{outline:none}
+#bdel .bdelask{text-align:center}
+#bdel .bdelask p{margin:6px 0 2px;font-size:14px;color:var(--text)}
+#bdel .bdelask div{display:flex;gap:18px;justify-content:center}
+.screen:focus{outline:none}
+
+/* ===== restyle: menej textu naraz, informácie v rozbaľovačoch ===== */
+body{ font-size:15px; line-height:1.6; }
+.screen{ gap:18px; }
+#sess{ gap:20px; }
+.sr{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+/* accordion */
+.accs{ gap:0; padding:16px 18px 4px; }
+.accs > h4{ margin-bottom:2px; }
+.acc + .acc{ border-top:1px solid #EFE6D6; }
+.acc-h{ display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:12px 0; border:0; background:none; font:inherit; color:var(--text); text-align:left; cursor:pointer; }
+.acc-t{ font-family:var(--display); font-size:20px; font-weight:500; line-height:1.2; flex:1 0 auto; max-width:100%; }
+.acc-s{ font:400 12.5px/1.35 var(--body); color:#7D7286; text-align:right; flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.acc-h::after{ content:""; flex:none; width:7px; height:7px; margin:-4px 3px 0 4px; border-right:1.4px solid #A893C4; border-bottom:1.4px solid #A893C4; transform:rotate(45deg); transition:transform .2s; }
+.acc-h[aria-expanded="true"]::after{ transform:rotate(-135deg); margin-top:4px; }
+.acc-h:focus-visible{ outline-offset:-2px; border-radius:10px; }
+.acc-p{ padding:0 0 16px; display:flex; flex-direction:column; gap:10px; }
+.acc-p p, .acc-p li{ font-size:14.5px; line-height:1.6; color:var(--muted); margin:0; }
+.acc-p ol, .acc-p ul{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+.acc-p b{ color:var(--text); font-weight:500; }
+.acc-p .hear span, .acc-p .hear div{ font-size:14.5px; }
+.acc-solo{ background:var(--surface); border:1.2px solid var(--gold); border-radius:20px; padding:0 16px; }
+.acc-solo .acc-t{ font-size:19px; }
+.adj{ padding-top:4px; }
+.adj .acc-t{ font-size:22px; }
+.adj .acc-p{ gap:10px; }
+@media (max-width:380px){ .acc-t{ font-size:19px; } .acc-h{ gap:8px; } .accs{ padding-left:16px; padding-right:16px; } }
+/* štítky pod prehrávačom */
+.pills{ list-style:none; margin:-4px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.pills li{ font:500 12.5px/1.2 var(--body); letter-spacing:.02em; color:#6E5A8C; background:rgba(255,255,255,.72); border:1px solid #E8D9B8; border-radius:999px; padding:7px 12px; }
+.sintro{ text-align:center; padding:2px 14px 0; }
+.squote{ font-family:var(--display); font-style:italic; font-size:23px; line-height:1.3; color:var(--text); margin:0 auto; max-width:17em; text-wrap:balance; }
+.sinfo{ font-size:14.5px; line-height:1.55; color:var(--muted); margin:0 auto; max-width:30em; }
+.more{ margin-top:8px; border:0; background:none; padding:8px 6px; font:500 13px var(--body); letter-spacing:.02em; color:var(--accent); cursor:pointer; }
+.more::after{ content:" ⌄"; }
+.more[aria-expanded="true"]::after{ content:" ⌃"; }
+.sintro .sdesc{ margin:6px auto 0; max-width:30em; text-align:left; color:var(--muted); font-size:14.5px; line-height:1.6; }
+#sess .bnote{ font-size:12.5px; padding:6px 14px; border-radius:999px; letter-spacing:.02em; margin:0; }
+/* preskúmaj */
+.locknote{ background:none; padding:0; border:0 !important; margin:-6px auto 0; font-size:12.5px; color:var(--muted); }
+.mi .d{ font-size:13px; margin-top:2px; }
+.sess:not(:has(.n)) .m{ grid-row:1 / span 2; }
+/* návod: číslovaný rozbaľovač */
+.hw{ gap:8px; }
+.hw-c.acc{ display:block; padding:0 16px; border-radius:20px; }
+.hw-c .acc-h{ gap:12px; }
+.hw-c .acc-t{ font-size:19px; }
+.hw-c .hw-n{ font-size:13px; }
+.hw-ex .hw-n{ background:none; font-size:18px; }
+.hw-c .acc-p.hw-b{ display:block; font-size:14.5px; line-height:1.5; }
+.hw-c .acc-p.hw-b > :last-child{ margin-bottom:0; }
+/* vysvetlenie */
+#learn .accs{ padding-top:4px; }
+.lnote{ max-width:30em; align-self:center; }
+.learn .acc-p .bands div{ font-size:14px; }
+/* polish */
+.hwlist{ padding:0 16px; border-radius:22px; }
+.hwlist .hw-c.acc{ background:none; border:0 !important; border-radius:0; padding:0; box-shadow:none; }
+.hwlist .acc + .acc{ border-top:1px solid #EFE6D6; }
+.hw-tbw{ overflow-x:auto; }
+#plan.one{ list-style:none; padding-left:0; }
+.saved:empty{ display:none; }
+.hw-tb td:first-child{ text-align:center; }
+.hw-tb th,.hw-tb td{ padding-left:2px; padding-right:2px; }
+.hw-tb td{ font-size:12px; }
+.sintro .sdesc.inl{ margin-top:4px; text-align:center; }
+.favempty{ display:flex; flex-direction:column; gap:10px; align-items:center; }
+.favempty .linkbtn{ align-self:stretch; }
+#sess .hero{ padding-top:12px; gap:12px; }
+#sess .bstage{ margin:0 0 28px; }
+#sess .btxt{ bottom:-32px; }
+#sess{ gap:16px; }
+@media (max-height:760px){ #sess .bstage{ width:216px; height:216px; margin-bottom:24px; } #sess .bfig{ width:90px; } #sess .btxt{ bottom:-28px; } #sess .btxt span{ min-height:30px; font-size:30px; } #sess .stg{ padding:5px 4px; } }
 </style>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -399,14 +477,14 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="brand">shambala<small>frequency</small></div>
   <div class="week"><div class="t">Your week</div><div class="dots" id="dots"></div><div class="h" id="weekHint"></div></div>
   <div class="thought"><div class="t">Thought of the day</div><q id="thought"></q></div>
-  <p class="locknote" style="margin:4px auto 0">🔒 Everything you play here keeps playing even with your screen locked.</p>
+  <p class="locknote"><span aria-hidden="true">🔒</span> Keeps playing with your screen locked</p>
   <div class="menu">
     
-    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frequencies</b><span class="d">6 calm tones with a gentle pulse for stress, sleep, energy, focus and inner peace.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7"/></svg></span><span><b>Breathing</b><span class="d">8 guided breathing sessions with sound.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><span><b>Your own frequency</b><span class="d">Answer a few questions and the app builds a frequency made just for you.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4"/></svg></span><span><b>Create your own program</b><span class="d">Set your own Hz for each ear, lengths and smooth transitions.</span><span class="nb">* We recommend reading Frequencies explained first.</span></span><span class="ch">›</span></button>
-    <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20 M8 7h8"/></svg></span><span><b>Frequencies explained</b><span class="d">What Hz, pulses and bands are, and how to build your own program.</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-freqs"><span class="ic" style="background:#EFE5F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0"/></svg></span><span><b>Frequencies</b><span class="d">6 tones for stress, sleep, focus</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-breath"><span class="ic" style="background:#E5F0F8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7"/></svg></span><span><b>Breathing</b><span class="d">8 guided sessions</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="quiz"><span class="ic" style="background:#ECF7EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3"/></svg></span><span><b>Your own frequency</b><span class="d">A few questions, made for you</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="s-progs"><span class="ic" style="background:#FCF6DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4"/></svg></span><span><b>Create your own program</b><span class="d">Your Hz, your pulse, your length</span></span><span class="ch">›</span></button>
+    <button class="mi" type="button" data-go="learn"><span class="ic" style="background:#FCEDE2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20 M8 7h8"/></svg></span><span><b>Frequencies explained</b><span class="d">Hz, pulses and bands, simply</span></span><span class="ch">›</span></button>
   </div>
   <footer class="foot">LuckySky LLC</footer>
 </section>
@@ -417,14 +495,13 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="halo sm" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
   <h2 id="pHello">My profile</h2>
   <section class="card"><h4>What should we call you?</h4><input class="tin" id="pName" type="text" maxlength="30" autocomplete="given-name" placeholder="Your name" aria-label="Your name"></section>
-  <div class="stats"><div><b id="stWeek">0</b><span id="stWeekL">days in the app this week</span></div><div><b id="stAll">0</b><span id="stAllL">days in the app in total</span></div><div><b id="stProgs">0</b><span id="stProgsL">my programs</span></div></div>
+  <div class="stats"><div><b id="stWeek">0</b><span id="stWeekL">days this week</span></div><div id="stAllBox"><b id="stAll">0</b><span id="stAllL">days in total</span></div><div><b id="stProgs">0</b><span id="stProgsL">programs</span></div></div>
   <h3 class="sec-title">My programs</h3>
   <div class="saved" id="pSaved"></div>
-  <p class="fine" id="pSavedEmpty">None yet. Create your own program or enter a code from a video.</p>
   <button class="mk" id="pBuild" type="button"><span class="ico">+</span><span><b>Create a new program</b><span>or enter a code from a video</span></span></button>
   <h3 class="sec-title">My favourites</h3>
   <div id="pFavs" style="display:flex;flex-direction:column;gap:10px"></div>
-  <p class="fine" id="pFavEmpty">Nothing yet. Tap ♡ on anything you like.</p>
+  <div class="favempty" id="pFavEmpty"><p class="fine">Nothing yet. Tap ♡ on anything you like.</p><button class="linkbtn" type="button" data-browse>Browse frequencies</button></div>
   <p class="fine"><a href="#" id="feedProf">💬 Tell us what you think</a><br><a href="#" data-go2="install">Add the app to your home screen</a> · <a href="#" data-go2="terms">Terms and privacy</a></p>
 </section>
 
@@ -434,6 +511,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <h2>My favourites</h2>
   <p class="lead">Everything you marked with a heart. Start with one tap.</p>
   <div id="favs" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div class="favempty" id="favEmpty" hidden><p class="fine">Nothing yet. Tap ♡ on anything you like.</p><button class="linkbtn" type="button" data-browse>Browse frequencies</button></div>
 </section>
 
 <!-- ============ FREKVENCIE ============ -->
@@ -448,8 +526,11 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 <section class="screen" id="s-breath">
   <button class="back" data-back="explore" type="button">← Back</button>
   <h2>Breathing with sound</h2>
-  <p class="lead">The app sets your breath, tones and sounds and guides you through the whole session: warm-up, core and wind-down.</p>
-  <p class="bnote"><b>Breathe into your belly.</b> As you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, your belly slowly falls. Breathe through your nose if you can.</p>
+  <p class="lead">Breath, tones and sound, guided for you.</p>
+  <div class="acc acc-solo">
+    <button class="acc-h" type="button" aria-expanded="false" aria-controls="accBreathHow"><span class="acc-t">How to breathe</span><span class="acc-s">Belly, through the nose</span></button>
+    <div class="acc-p" id="accBreathHow" hidden><p><b>Breathe into your belly.</b> As you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, your belly slowly falls. Breathe through your nose if you can.</p><p>You can rest a hand on your belly and feel it rise and fall. This kind of breath is slower and deeper, and it may help the body let go more easily.</p><p>Each session guides you through a warm-up, a core and a wind-down.</p></div>
+  </div>
   <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
 
@@ -467,50 +548,53 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="saved" id="saved"></div>
 
   <div class="hw">
-    <div class="hw-h"><span>How it works</span><b>Simple guide</b><i>Read it once and you'll be set.</i></div>
+    <div class="hw-h"><span>How it works</span><b>Simple guide</b></div>
+    <section class="card accs hwlist" aria-label="How it works">
 
-    <div class="hw-c"><div class="hw-n">1</div><div class="hw-b"><b>What is your own program?</b>
-      <p>It's <b>your very own frequency</b>. You decide which tone plays, how it should tune you and for how long.</p></div></div>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw1"><span class="hw-n">1</span><span class="acc-t">What is your own program?</span></button>
+      <div class="acc-p hw-b" id="hw1" hidden><p>It's <b>your very own frequency</b>. You decide which tone plays, how it should tune you and for how long.</p></div></div>
 
-    <div class="hw-c"><div class="hw-n">2</div><div class="hw-b"><b>Have headphones?</b>
-      <p>Choose at the top how you'll listen.</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw2"><span class="hw-n">2</span><span class="acc-t">Have headphones?</span></button>
+      <div class="acc-p hw-b" id="hw2" hidden><p>Choose at the top how you'll listen.</p>
       <div class="hw-two"><div><em>🎧</em><b>With headphones</b><span>fill in the left and right ear</span></div><div><em>🔈</em><b>Without headphones</b><span>fill in the tone and pulse</span></div></div></div></div>
 
-    <div class="hw-c"><div class="hw-n">3</div><div class="hw-b"><b>What is a section?</b>
-      <p>A section is <b>one part</b> of your frequency. Like train carriages, they play one after another.</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw3"><span class="hw-n">3</span><span class="acc-t">What is a section?</span></button>
+      <div class="acc-p hw-b" id="hw3" hidden><p>A section is <b>one part</b> of your frequency. Like train carriages, they play one after another.</p>
       <div class="hw-train"><div style="background:#E9DDF6">Section 1<span>relaxes</span></div><div style="background:#DCD3F2">Section 2<span>calms</span></div><div style="background:#CFC6EC">Section 3<span>sends you to sleep</span></div></div>
       <p class="hw-s">Even <b>one section</b> is enough. You only need more sections if you want the frequency to change gradually. Add another with <b>+ Add section</b>; remove one with <b>×</b>.</p></div></div>
 
-    <div class="hw-c"><div class="hw-n">4</div><div class="hw-b"><b>What goes into a section?</b>
-      <p><b>🎧 With headphones:</b></p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw4"><span class="hw-n">4</span><span class="acc-t">What goes into a section?</span></button>
+      <div class="acc-p hw-b" id="hw4" hidden><p><b>🎧 With headphones:</b></p>
       <div class="hw-fl"><div><span>Left ear</span>285</div><div><span>Right ear</span>295</div><div><span>Length</span>3</div></div>
       <ul class="hw-l"><li><b>Left ear</b> = the tone. Pick one from the table below.</li><li><b>Right ear</b> = the same tone <b>+ the pulse</b>. For example 285 + 10 = 295.</li><li><b>Length</b> = how many minutes the section plays.</li></ul>
       <p><b>🔈 Without headphones</b> it's even simpler:</p>
       <div class="hw-fl"><div><span>Tone</span>285</div><div><span>Pulse</span>10</div><div><span>Length</span>3</div></div>
       <ul class="hw-l"><li><b>Tone</b> = a tone from the table.</li><li><b>Pulse</b> = how many times per second it pulses (just the number).</li></ul></div></div>
 
-    <div class="hw-c"><div class="hw-n">5</div><div class="hw-b"><b>Which tone?</b><p>Depending on what you need:</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw5"><span class="hw-n">5</span><span class="acc-t">Which tone?</span></button>
+      <div class="acc-p hw-b" id="hw5" hidden><p>Depending on what you need:</p>
       <div class="hw-t"><div><b>285</b>when you can't fall asleep</div><div><b>396</b>when you're stressed</div><div><b>432</b>when you just want calm</div><div><b>440</b>when you need to focus</div><div><b>528</b>when you're low on energy</div><div><b>639</b>when things are hard with people</div></div>
       <p class="hw-s">You'll find more tones in <a href="#" class="toLearn2">Frequencies explained</a>.</p></div></div>
 
-    <div class="hw-c"><div class="hw-n">6</div><div class="hw-b"><b>Which pulse?</b>
-      <p>Just remember one thing: <b>a lower number tends to calm, a higher one to wake you up.</b></p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw6"><span class="hw-n">6</span><span class="acc-t">Which pulse?</span></button>
+      <div class="acc-p hw-b" id="hw6" hidden><p>Just remember one thing: <b>a lower number tends to calm, a higher one to wake you up.</b></p>
       <div class="hw-w"><div><em>🌙</em><b>3</b>sleep</div><div><em>🪷</em><b>6</b>deep calm</div><div><em>🍃</em><b>10</b>ease</div><div><em>☀️</em><b>14</b>energy</div></div></div></div>
 
-    <div class="hw-c"><div class="hw-n">7</div><div class="hw-b"><b>Smooth transition</b>
-      <p>Appears from section 2 onwards. It sets how slowly the sound changes from the previous section. <b>Type 60</b> and the sound will change slowly and pleasantly.</p>
-      <div class="hw-g"><div><svg viewBox="0 0 120 50"><path d="M4 12 H40 C70 12 80 38 116 38" fill="none" stroke="#8E70B2" stroke-width="3" stroke-linecap="round"/></svg><span>60 = gentle ✓</span></div><div><svg viewBox="0 0 120 50"><path d="M4 12 H60 V38 H116" fill="none" stroke="#C9B9D8" stroke-width="3" stroke-linecap="round"/></svg><span>0 = sudden</span></div></div></div></div>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw7"><span class="hw-n">7</span><span class="acc-t">Smooth transition</span></button>
+      <div class="acc-p hw-b" id="hw7" hidden><p>Appears from section 2 onwards. It sets how slowly the sound changes from the previous section. <b>Type 60</b> (seconds) and the sound will change slowly and pleasantly.</p>
+      <div class="hw-g"><div><svg viewBox="0 0 120 50"><path d="M4 12 H40 C70 12 80 38 116 38" fill="none" stroke="#8E70B2" stroke-width="3" stroke-linecap="round"/></svg><span>60&nbsp;s = gentle ✓</span></div><div><svg viewBox="0 0 120 50"><path d="M4 12 H60 V38 H116" fill="none" stroke="#C9B9D8" stroke-width="3" stroke-linecap="round"/></svg><span>0&nbsp;s = sudden</span></div></div></div></div>
 
-    <div class="hw-c"><div class="hw-n">8</div><div class="hw-b"><b>Save and play</b>
-      <p>Give your program a name, for example <i>My evening</i>, and tap <b>Save</b>. Then tap <b>Start</b>. Next time you'll find it up here and just press play.</p>
+    <div class="hw-c acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hw8"><span class="hw-n">8</span><span class="acc-t">Save and play</span></button>
+      <div class="acc-p hw-b" id="hw8" hidden><p>Give your program a name, for example <i>My evening</i>, and tap <b>Save</b>. Then tap <b>Start</b>. Next time you'll find it up here and just press play.</p>
       <p class="hw-s">The <b>Pulse over time</b> graph doesn't need any setting up. It just shows how your frequency changes: a lower line tends to calm, a higher line to wake you up.</p></div></div>
 
-    <div class="hw-c hw-ex"><div class="hw-b"><b>✍️ Example to copy: an evening to fall asleep</b>
-      <table class="hw-tb"><tr><th></th><th>🎧 Left / Right</th><th>🔈 Tone / Pulse</th><th>Length</th><th>Transition</th></tr>
-      <tr><td>Section 1</td><td>285 / 295</td><td>285 / 10</td><td>3</td><td>–</td></tr>
-      <tr><td>Section 2</td><td>285 / 291</td><td>285 / 6</td><td>7</td><td>60</td></tr>
-      <tr><td>Section 3</td><td>285 / 288</td><td>285 / 3</td><td>10</td><td>90</td></tr></table>
+    <div class="hw-c hw-ex acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="hwEx"><span class="hw-n" aria-hidden="true">✍️</span><span class="acc-t">Example to copy</span><span class="acc-s">For falling asleep</span></button>
+      <div class="acc-p hw-b" id="hwEx" hidden><div class="hw-tbw"><table class="hw-tb"><tr><th>Section</th><th>🎧 Left&nbsp;/ Right</th><th>🔈 Tone&nbsp;/ Pulse</th><th>Length</th><th>Transition</th></tr>
+      <tr><td>1</td><td>285 / 295</td><td>285 / 10</td><td>3&nbsp;min</td><td>–</td></tr>
+      <tr><td>2</td><td>285 / 291</td><td>285 / 6</td><td>7&nbsp;min</td><td>60&nbsp;s</td></tr>
+      <tr><td>3</td><td>285 / 288</td><td>285 / 3</td><td>10&nbsp;min</td><td>90&nbsp;s</td></tr></table></div>
       <p class="hw-s">Listen at a comfortable volume, not at full blast.</p></div></div>
+    </section>
   </div>
 </section>
 
@@ -518,21 +602,29 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 <section class="screen" id="learn">
   <button class="back" data-back="explore" type="button">← Back</button>
   <h2>Frequencies explained</h2>
-  <section class="card learn"><h4>What is Hz?</h4><p>Every tone vibrates. <b>Hz (hertz)</b> tells you how many times per second. 200 Hz is a deep, soft tone; 800 Hz is bright and high.</p></section>
-  <section class="card learn"><h4>Two tones, one pulse</h4><p>With headphones each ear gets a different tone, for example left <b>200 Hz</b> and right <b>206 Hz</b>. From the difference, your brain perceives a gentle pulse <b>6 times per second</b>. In the app we call this difference the <b>pulse</b>.</p><p>Without headphones a single tone plays, pulsing at the same speed. It works through a speaker too.</p></section>
-  <section class="card learn"><h4>Pulse bands</h4><div class="bands">
-    <div><b>Delta</b><span>0.5 – 4 Hz</span><span>deep sleep, complete calm</span></div>
-    <div><b>Theta</b><span>4 – 8 Hz</span><span>meditation, dreaming, letting go</span></div>
-    <div><b>Alpha</b><span>8 – 13 Hz</span><span>calm wakefulness, rest</span></div>
-    <div><b>Beta</b><span>13 – 30 Hz</span><span>focus, activity</span></div>
-    <div><b>Gamma</b><span>30+ Hz</span><span>high alertness</span></div></div></section>
-  <section class="card learn"><h4>Tone map</h4><p>You can set the base tone from 20 to 1500 Hz. Roughly, this is how it sounds and what it suits:</p><div class="bands tones">
+  <p class="lead">Tap a topic to open it.</p>
+  <section class="card accs learn" aria-label="Topics">
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn0"><span class="acc-t">What is Hz?</span><span class="acc-s">Vibrations per second</span></button>
+      <div class="acc-p" id="lrn0" hidden><p>Every tone vibrates. <b>Hz (hertz)</b> tells you how many times per second. 200 Hz is a deep, soft tone; 800 Hz is bright and high.</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn1"><span class="acc-t">Two tones, one pulse</span><span class="acc-s">One per ear</span></button>
+      <div class="acc-p" id="lrn1" hidden><p>With headphones each ear gets a different tone, for example left <b>200 Hz</b> and right <b>206 Hz</b>. From the difference, your brain perceives a gentle pulse <b>6 times per second</b>. In the app we call this difference the <b>pulse</b>.</p><p>Without headphones a single tone plays, pulsing at the same speed. It works through a speaker too.</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn2"><span class="acc-t">Pulse bands</span><span class="acc-s">Delta to Gamma</span></button>
+      <div class="acc-p" id="lrn2" hidden><div class="bands tones">
+    <div><b>Delta</b><span>0.5–4&nbsp;Hz · e.g. 2–3</span><span>deep sleep, complete calm</span></div>
+    <div><b>Theta</b><span>4–8&nbsp;Hz · e.g. 6</span><span>meditation, dreaming, letting go</span></div>
+    <div><b>Alpha</b><span>8–13&nbsp;Hz · e.g. 10</span><span>calm wakefulness, relaxation</span></div>
+    <div><b>Beta</b><span>13–30&nbsp;Hz · e.g. 14</span><span>focus, activity</span></div>
+    <div><b>Gamma</b><span>30+&nbsp;Hz · e.g. 40</span><span>high alertness, full attention</span></div></div>
+    <p><b>7.83&nbsp;Hz</b> (Schumann) is known as "the Earth's rhythm", the natural resonance of the atmosphere around the planet. It sits at the edge of Theta and Alpha.</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn3"><span class="acc-t">Tone map</span><span class="acc-s">20 to 1500 Hz</span></button>
+      <div class="acc-p" id="lrn3" hidden><p>You can set the base tone from 20 to 1500 Hz. Roughly, this is how it sounds and what it suits:</p><div class="bands tones">
     <div><b>20–100</b><span>very deep</span><span>rumbling, felt more in the body than in the ears. For short grounding.</span></div>
     <div><b>100–300</b><span>deep</span><span>soft and enveloping. Best for sleep, evenings and long listening.</span></div>
     <div><b>300–500</b><span>warm</span><span>a pleasant middle. For calm, meditation and all-day listening.</span></div>
     <div><b>500–800</b><span>bright</span><span>fresh and awakening. For mornings, energy and focus.</span></div>
-    <div><b>800–1500</b><span>high</span><span>sharper; ears tire of them sooner. Better for shorter sections.</span></div></div></section>
-  <section class="card learn"><h4>Well-known tones and what they're associated with</h4><p>These tones come from the solfeggio tradition and from music. You can use them in your own program.</p><div class="bands tones">
+    <div><b>800–1500</b><span>high</span><span>sharper; ears tire of them sooner. Better for shorter sections.</span></div></div></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn4"><span class="acc-t">Well-known tones</span><span class="acc-s">174 to 963 Hz</span></button>
+      <div class="acc-p" id="lrn4" hidden><p>These tones come from the solfeggio tradition and from music. You can use them in your own program.</p><div class="bands tones">
     <div><b>174 Hz</b><span>Grounding</span><span>a feeling of safety and solid ground under your feet</span></div>
     <div><b>285 Hz</b><span>Renewal</span><span>body rest, recovery, deep relaxation</span></div>
     <div><b>396 Hz</b><span>Release</span><span>letting go of fear, guilt and tension</span></div>
@@ -543,23 +635,18 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <div><b>639 Hz</b><span>Relationships</span><span>understanding, closeness, harmony with people</span></div>
     <div><b>741 Hz</b><span>Expression</span><span>clear thinking, self-expression, creativity</span></div>
     <div><b>852 Hz</b><span>Intuition</span><span>inner voice, awakening</span></div>
-    <div><b>963 Hz</b><span>Connection</span><span>inner light, a sense of oneness</span></div></div></section>
-  <section class="card learn"><h4>Well-known pulse rhythms</h4><div class="bands tones">
-    <div><b>2–3 Hz</b><span>Delta</span><span>deep sleep</span></div>
-    <div><b>6 Hz</b><span>Theta</span><span>meditation, dreaming</span></div>
-    <div><b>7.83 Hz</b><span>Schumann</span><span>"the Earth's rhythm", the natural resonance of the atmosphere around the planet</span></div>
-    <div><b>10 Hz</b><span>Alpha</span><span>calm wakefulness, relaxation</span></div>
-    <div><b>14 Hz</b><span>Beta</span><span>focus at work</span></div>
-    <div><b>40 Hz</b><span>Gamma</span><span>full attention</span></div></div></section>
-  <section class="card learn"><h4>Tones in the app</h4><p><b>285 Hz</b> Sleep · <b>396 Hz</b> Stress relief · <b>432 Hz</b> Calm during the day · <b>440 Hz</b> Focus · <b>528 Hz</b> Morning energy · <b>852 Hz</b> Inner peace</p></section>
-  <section class="card learn"><h4>How to build your own program</h4><ol>
-    <li><b>Base tone</b> (left ear): set it between 100 and 500 Hz. That's the most pleasant range for long listening.</li>
-    <li><b>Right ear:</b> set it higher or lower by the pulse you want. 200 and 206 Hz give a 6 Hz pulse.</li>
-    <li><b>Direction:</b> for sleep and calm, start higher and go lower (10 → 6 → 3 Hz). For energy and focus, the other way round (8 → 12 → 15 Hz).</li>
-    <li><b>Transition:</b> give it at least 30 to 60 seconds so the change is smooth and pleasant.</li>
-    <li><b>Evening example:</b> 2 min 200/210, then 8 min 200/206, then 5 min 200/203.</li></ol></section>
-  <section class="card learn"><h4>How to breathe</h4><p><b>Breathe into your belly.</b> As you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, your belly slowly falls. Breathe through your nose if you can. You can rest a hand on your belly and feel it rise and fall. This kind of breath is slower and deeper, and it can help the body let go more easily.</p></section>
-  <section class="card learn"><h4>While listening</h4><p>Keep the volume low and comfortable. Don't listen while driving or doing anything that needs your full attention.</p></section>
+    <div><b>963 Hz</b><span>Connection</span><span>inner light, a sense of oneness</span></div></div></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn6"><span class="acc-t">Tones in the app</span><span class="acc-s">The 6 app tones</span></button>
+      <div class="acc-p" id="lrn6" hidden><p><b>285 Hz</b> Sleep · <b>396 Hz</b> Stress relief · <b>432 Hz</b> Calm during the day · <b>440 Hz</b> Focus · <b>528 Hz</b> Morning energy · <b>852 Hz</b> Inner peace</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="lrn7"><span class="acc-t">Build your own program</span><span class="acc-s">4 simple steps</span></button>
+      <div class="acc-p" id="lrn7" hidden><ol>
+    <li><b>Tone</b> (left ear): pick one between 100 and 500&nbsp;Hz. That's the most pleasant range for long listening.</li>
+    <li><b>Pulse</b> (right ear): the same tone + the pulse. 285 and 295&nbsp;Hz give a 10&nbsp;Hz pulse.</li>
+    <li><b>Direction:</b> for sleep and calm, go from a higher pulse to a lower one (10 → 6 → 3&nbsp;Hz). For energy and focus, the other way round.</li>
+    <li><b>Smooth transition:</b> type 60 (seconds) so the sound changes slowly and pleasantly.</li></ol>
+    <p>A step-by-step guide with an example to copy is in <a href="#" class="toProgs">Create your own program</a>.</p></div></div>
+  </section>
+  <p class="fine lnote">Keep the volume low and comfortable. Don't listen while driving or doing anything that needs your full attention.</p>
 </section>
 
 <!-- ============ NÁVOD: PRIDAŤ NA PLOCHU ============ -->
@@ -592,9 +679,10 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   </section>
   <section class="card learn" id="privacy"><h4>Privacy</h4>
     <p><b>Who processes your data:</b> LuckySky LLC, the operator of the Shambala Frequency app.</p>
-    <p><b>Email:</b> when you first open the app, we ask for your email. We store it together with your consent choices so we know who uses the app. We'll send you news, new frequencies and info about the book <b>only if you tick that box</b>. You can unsubscribe at any time via the link in the email or by messaging us on Instagram <b>@soundsofbeing</b>. On request, we'll also delete your email.</p>
+    <p><b>Contact:</b> <a href="mailto:ssoundsofbeing@gmail.com">ssoundsofbeing@gmail.com</a>. Write to us at any time to unsubscribe, to see what we store about you, or to have it corrected or deleted.</p>
+    <p><b>Email:</b> when you first open the app, we ask for your email. We store it together with your consent choices so we know who uses the app. We'll send you news, new frequencies and info about the book <b>only if you tick that box</b>. You can unsubscribe at any time via the link in the email or by writing to <b>ssoundsofbeing@gmail.com</b> or messaging us on Instagram <b>@soundsofbeing</b>. We keep your email until you unsubscribe or ask us to delete it.</p>
     <p><b>Feedback:</b> the rating and text you send us are stored together with your email and used only to improve the app.</p>
-    <p>Emails and feedback are stored using Google Forms and Google Sheets (Google). We never sell them to anyone.</p>
+    <p>Emails and feedback are stored using Google Forms and Google Sheets (Google), which may keep them on servers outside your country, including in the USA. We never sell them to anyone.</p>
     <p>Your quiz answers, settings, your own programs and your week are stored <b>only on your device</b>. We don't use advertising tracking.</p>
     <p>The app is hosted on GitHub Pages, which may record technical data such as your IP address when the page loads.</p>
     <p>You can delete all data by clearing the site data in your browser or by removing the app.</p>
@@ -612,8 +700,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="hero">
     <div class="stages" id="stages" aria-hidden="true"></div>
     <div class="bstage"><i class="bcircle" id="bcircle"></i><img class="bfig" src="img/figure.png" alt=""><div class="btxt"><b id="blabel">Ready</b><span id="bcount"></span></div></div>
-    <div class="legend" aria-hidden="true"><span><i style="background:#7CC7B4"></i>inhale</span><span><i style="background:#F0A97A"></i>exhale</span><span><i style="background:#B79CD6"></i>hold</span><span><i style="background:#9DB4E0"></i>pause</span></div>
-    <p class="bnote" id="bnote">Breathe into your belly: it gently rises while your chest and shoulders stay relaxed.</p>
+    <div class="legend" id="legend" aria-hidden="true" hidden><span><i style="background:#7CC7B4"></i>inhale</span><span><i style="background:#F0A97A"></i>exhale</span><span><i style="background:#B79CD6"></i>hold</span><span><i style="background:#9DB4E0"></i>pause</span></div>
     <div id="remain"></div>
     <div id="attn"></div>
     <div class="modes" id="modes" role="group" aria-label="Listening mode"></div>
@@ -628,29 +715,26 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <button id="fixSnd" type="button" hidden>🔈 No sound? Tap here</button>
   </div>
 
-  <p class="setnote">💡 Everything is already set: tone, volume, nature sounds and length. If you like, <a href="#h-edit" id="toEdit">you can change or turn off anything below under Adjust ↓</a></p>
+  <ul class="pills" id="sPills" aria-label="Session at a glance"></ul>
 
-  <div class="sbox"><span class="slab" id="sBlurbLab">Sound familiar?</span><p id="sBlurb"></p></div>
-  <div class="sbox" id="sDescBox" hidden><span class="slab">What it's for</span><p class="sdesc" id="sDesc"></p></div>
+  <div class="sintro">
+    <span class="slab sr" id="sBlurbLab">Sound familiar?</span><p class="squote" id="sBlurb"></p>
+    <div id="sDescBox" hidden><button class="more" id="sDescBtn" type="button" aria-expanded="false" aria-controls="sDescP">What it's for</button><div id="sDescP" hidden><p class="sdesc" id="sDesc"></p></div></div>
+  </div>
 
-  <section class="card" aria-labelledby="h-hear">
-    <h4 id="h-hear">What you're hearing</h4>
-    <div class="hear" id="hear"></div>
+  <section class="card accs" aria-labelledby="h-about">
+    <h4 id="h-about">About this session</h4>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="pHear"><span class="acc-t">What you're hearing</span><span class="acc-s" id="sumHear"></span></button>
+      <div class="acc-p" id="pHear" hidden><div class="hear" id="hear"></div></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="pPlan"><span class="acc-t">What will happen</span><span class="acc-s" id="sumPlan"></span></button>
+      <div class="acc-p" id="pPlan" hidden><ol id="plan"></ol><p id="how"></p><p id="bfull"><b>Belly breathing:</b> as you breathe in, your belly gently rises while your chest and shoulders stay relaxed. As you breathe out, it slowly falls.</p></div></div>
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="pWhy"><span class="acc-t">The science</span><span class="acc-s" id="sumWhy"></span></button>
+      <div class="acc-p" id="pWhy" hidden><div id="why" style="display:flex;flex-direction:column;gap:10px"></div></div></div>
   </section>
 
-  <section class="card" aria-labelledby="h-plan">
-    <h4 id="h-plan">What will happen</h4>
-    <ol id="plan"></ol>
-    <p id="how"></p>
-  </section>
-
-  <section class="card" aria-labelledby="h-why">
-    <h4 id="h-why">Why it's done this way</h4>
-    <div id="why" style="display:flex;flex-direction:column;gap:10px"></div>
-  </section>
-
-  <section class="card" aria-labelledby="h-edit">
-    <h4 id="h-edit">Adjust</h4>
+  <section class="card accs adj" aria-label="Adjust">
+    <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="pEdit"><span class="acc-t" id="h-edit">Adjust</span><span class="acc-s" id="sumEdit"></span></button>
+    <div class="acc-p" id="pEdit" hidden>
     <div class="row" id="lensLbl"><div class="l"><label>Session length</label><span>choose before starting</span></div></div>
     <div class="chips" id="lens" role="group" aria-label="Session length"></div>
     <div class="row" id="sleepLbl"><div class="l"><label>Turn off after</label><span>the sound fades out slowly at the end</span></div></div>
@@ -658,6 +742,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
     <div class="row" id="guidesLbl"><div class="l"><label>Breath guide</label><span>what tells you when to inhale and exhale</span></div></div>
     <div class="chips" id="guides" role="group" aria-label="Breath guide"></div>
     <div id="sliders" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div></div>
   </section>
 </section>
 
@@ -672,7 +757,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <div class="opts" id="qOpts"></div>
   <div class="res" id="qRes" hidden></div>
   <button class="primary" id="qNext" type="button">Continue</button>
-  <p class="lead" style="font-size:12px;color:#9A90A2">Your answers stay only on this device.</p>
+  <p class="lead" style="font-size:12px;color:#746A7C">Your answers stay only on this device.</p>
 </section>
 
 <!-- ============ VLASTNÝ PROGRAM ============ -->
@@ -680,7 +765,7 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <button class="back" id="backBuild" type="button">← Back</button>
   <div>
     <h2>My own program</h2>
-    <p class="lead">Choose two tones with headphones or one tone without them, and set your sections in order. Between sections the sound changes smoothly during the transition.</p>
+    <p class="lead">Pick your tones and sections. Sound glides smoothly between them.</p>
   </div>
   <section class="card" aria-labelledby="h-segs">
     <h4 id="h-segs">Sections</h4>
@@ -708,9 +793,9 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
 
 </main>
 <audio id="audio" playsinline></audio>
-<div id="eg" hidden><div class="egc card">
+<div id="eg" hidden role="dialog" aria-modal="true" aria-labelledby="egH"><div class="egc card" tabindex="-1">
   <div class="halo" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div>
-  <h4>Welcome to Shambala&nbsp;🤍</h4>
+  <h4 id="egH">Welcome to Shambala&nbsp;🤍</h4>
   <p class="egs">The app is completely free. All we need to let you in is your email.</p>
   <input class="tin" id="egMail" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" aria-label="Email">
   <label class="chk"><input type="checkbox" id="egTerms"><span>I agree to the <a href="#" id="egT">terms of use</a> and acknowledge the <a href="#" id="egP">privacy policy</a>.</span></label>
@@ -718,23 +803,23 @@ body{ background:radial-gradient(130% 38% at 50% 0%, rgba(233,224,247,.95), rgba
   <p class="err" id="egErr"></p>
   <button class="primary" id="egGo" type="button" disabled>Enter the app</button>
 </div></div>
-<div id="ah" hidden><div class="ahc card">
-  <h4>Add Shambala to your home screen now</h4>
+<div id="ah" hidden role="dialog" aria-modal="true" aria-labelledby="ahH"><div class="ahc card" tabindex="-1">
+  <h4 id="ahH">Add Shambala to your home screen now</h4>
   <p class="fbs">On iPhone, Safari and the home screen app keep <b>separate data</b>. If you add the app later, it will ask for your email again and your favourites and programs from Safari won't be there.</p>
   <p class="fbs">Add it now and from then on open Shambala only from the icon on your home screen. One tap, full screen, and everything stays in one place.</p>
   <button class="primary" id="ahGo" type="button">Show me how</button>
   <button class="fbno" id="ahNo" type="button">Later</button>
 </div></div>
-<div id="fb" hidden><div class="fbc card">
-  <h4>How do you like Shambala?</h4>
+<div id="fb" hidden role="dialog" aria-modal="true" aria-labelledby="fbH"><div class="fbc card" tabindex="-1">
+  <h4 id="fbH">How are you finding Shambala?</h4>
   <p class="fbs">We're still improving the app and your opinion really helps. A few words are enough.</p>
-  <div class="stars" id="fbStars"><button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button></div>
+  <div class="stars" id="fbStars" role="group" aria-label="Rating"><button type="button" data-v="1" aria-label="1 star" aria-pressed="false">★</button><button type="button" data-v="2" aria-label="2 stars" aria-pressed="false">★</button><button type="button" data-v="3" aria-label="3 stars" aria-pressed="false">★</button><button type="button" data-v="4" aria-label="4 stars" aria-pressed="false">★</button><button type="button" data-v="5" aria-label="5 stars" aria-pressed="false">★</button></div>
   <label>What do you like?<textarea class="tin" id="fbGood" rows="2"></textarea></label>
   <label>What didn't work or bothered you?<textarea class="tin" id="fbBad" rows="2"></textarea></label>
   <label>What else would help you here?<textarea class="tin" id="fbMore" rows="2"></textarea></label>
   <button class="primary" id="fbSend" type="button">Send</button>
   <button class="fbno" id="fbNo" type="button">Not now</button>
-</div><div class="fbc card" id="fbThx" hidden><h4>Thank you 🤍</h4><p class="fbs">We've received your feedback. It will really help us make the app even better.</p><button class="primary" id="fbX" type="button">Close</button></div></div>
+</div><div class="fbc card" id="fbThx" hidden tabindex="-1"><h4>Thank you 🤍</h4><p class="fbs">We've received your feedback. It will really help us make the app even better.</p><button class="primary" id="fbX" type="button">Close</button></div></div>
 
 <script id="core">
 // ==CORE-START==
@@ -762,7 +847,7 @@ const SESSIONS = {
     rhythm: 'inhale 4 s, exhale gradually 6 to 14 s and back',
     how: 'Inhale through your nose, exhale through your nose or mouth. Breathe into your belly, not your chest.',
     why: [
-      ['ok', 'Balban et al. (2023) tested cyclic sighing (a double inhale and a long exhale) in a randomised study: 5 minutes a day for a month improved mood and slowed resting breathing more than mindfulness meditation.'],
+      ['ok', 'Balban et al. (2023) tested cyclic sighing (a double inhale and a long exhale) in a randomised study: 5 minutes a day for a month improved mood and lowered resting breathing rate more than mindfulness meditation.'],
       ['own', 'This exercise is inspired by that principle (a long exhale that gradually lengthens from 6 to 14 s), but it isn\'t the same exercise. We haven\'t found a study on it specifically.'],
       ['tr', 'Tones: the pulse slows from 12 to 8 Hz, within the Alpha band. Alpha is traditionally associated with calm wakefulness.']
     ]
@@ -866,7 +951,7 @@ const SESSIONS = {
 };
 const ORDER = ['zostup', 'prazdnota', 'hojdacka', 'uder', 'pokles', 'horizont', 'bdelost', 'zaostrenie'];
 // hlasitosť zvukov prírody: súbory sú vyrovnané na rovnakú hlasitosť, krivka je mäkšia, aby boli počuť aj pri nízkom nastavení
-const layerGain = v => Math.pow(Math.max(0, v) / 100, 0.5) * 1.1;
+const layerGain = v => Math.pow(Math.max(0, v) / 100, 1.3) * 0.9; // gentler: default 15–22 % is now about 4× quieter than before
 const LAYERS = [{ id: 'birds', label: 'Birds', file: 'audio/birds.mp3', L: 120 }, { id: 'chimes', label: 'Chimes', file: 'audio/chimes.mp3', L: 48 }];
 const LENGTHS = [5, 10, 15, 20, 30, 45, 60, 0];
 const ICO = {"sparkle": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 3.5v3 M17 5h3\"/></svg>", "waves": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8c3-2 6 2 9 0s6-2 9 0 M3 12.5c3-2 6 2 9 0s6-2 9 0 M3 17c3-2 6 2 9 0s6-2 9 0\"/></svg>", "wind": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7\"/></svg>", "sliders": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4v16 M12 4v16 M19 4v16 M3 9h4 M10 15h4 M17 7h4\"/></svg>", "book": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20 M8 7h8\"/></svg>", "lotus": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19c-4 0-8-2-9-6 3 0 6 1 9 6zm0 0c4 0 8-2 9-6-3 0-6 1-9 6zm0 0c-2-3-3-6 0-11 3 5 2 8 0 11z\"/></svg>", "cloud": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 10.5 3.8 3.8 0 0 0 7 18z\"/></svg>", "moon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/></svg>", "drop": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z\"/></svg>", "spiral": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 12m-1.6 0a1.6 1.6 0 1 0 3.2 0a3.6 3.6 0 1 0-7.2 0a5.6 5.6 0 1 0 11.2 0a7.6 7.6 0 1 0-15.2 0\"/></svg>", "sun": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z M12 2.5v2 M12 19.5v2 M2.5 12h2 M19.5 12h2 M5.3 5.3l1.4 1.4 M17.3 17.3l1.4 1.4 M5.3 18.7l1.4-1.4 M17.3 6.7l1.4-1.4\"/></svg>", "target": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z M12 11.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z\"/></svg>", "med": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z M12 10v4.5 M6 12.5l3 1.5 3 .5 3-.5 3-1.5 M4.5 19c2.5-2.5 5-3 7.5-3s5 .5 7.5 3\"/></svg>", "bolt": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2L5 13.5h6L10 22l8-11.5h-6z\"/></svg>", "sunrise": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 18h18 M6.5 18a5.5 5.5 0 0 1 11 0 M12 4v4 M4.5 10.5l2 1.5 M19.5 10.5l-2 1.5\"/></svg>", "day": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z M12 2v2 M12 20v2 M2 12h2 M20 12h2\"/></svg>", "dusk": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 18h18 M7 18a5 5 0 0 1 10 0 M5 14h1 M18 14h1\"/></svg>", "bed": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 18V7 M3 14h18v4 M21 14v-2a3 3 0 0 0-3-3h-7v5 M6.5 11.5a1.5 1.5 0 1 0 0-.01\"/></svg>", "clock": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2\"/></svg>", "inf": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 9a3 3 0 1 0 0 6c3 0 7-6 10-6a3 3 0 1 1 0 6c-3 0-7-6-10-6z\"/></svg>", "hp": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 15v-3a8 8 0 0 1 16 0v3 M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2z M20 15a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z\"/></svg>", "spk": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5h3.5L12 5.5v13L7.5 14.5H4z M15.5 9a4 4 0 0 1 0 6 M18 6.5a7.5 7.5 0 0 1 0 11\"/></svg>", "music": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l11-2v12 M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M20 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z\"/></svg>", "plus": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14 M5 12h14\"/></svg>", "phone": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5z M11 18.5h2 M12 7v6 M9 10h6\"/></svg>"};
@@ -880,7 +965,7 @@ function fillCore(tl, S, until, outroDur) {
   for (;;) {
     const c = S.core[tl.k % S.core.length], d = sumDur(c);
     const over = tl.total + d + outroDur - until, under = until - (tl.total + outroDur);
-    if (over > 0 && (over > under || over > 30)) break;
+    if (over > 0 && over >= under) break;   // najbližšia dĺžka k zvolenej, ako to celé cykly dovolia
     tl.add(c, 'core'); tl.k++;
   }
 }
@@ -1117,7 +1202,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   const rate = ab.sampleRate, PAD = 2048, X = 2 * rate, len = Math.min(Math.round(secs * rate), ab.length - PAD), nb = ctx.createBuffer(2, len, rate);
   for (let ch = 0; ch < 2; ch++) {
     const src = ab.getChannelData(Math.min(ch, ab.numberOfChannels - 1)).subarray(PAD), out = nb.getChannelData(ch), Xe = Math.max(0, Math.min(X, src.length - len));
-    for (let i = 0; i < len; i++) out[i] = src[i];
+    out.set(src.subarray(0, len));   // rýchla natívna kópia namiesto cyklu (menej blokovania pri štarte)
     for (let i = 0; i < Xe; i++) { const w = (i / Xe) * Math.PI / 2; out[i] = src[i] * Math.sin(w) + src[len + i] * Math.cos(w); }
   }
   return nb;
@@ -1130,25 +1215,81 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   'use strict';
   const $ = id => document.getElementById(id);
   const audio = $('audio');
-  const KEY = 'stastie2';
-  let st = { lvv: 3, toneLv: 70, breathLv: 7, markLv: 14, guide: 'wave', spk: false, mix: false, sleep: 0, favs: [], min: {}, lv: {}, progs: [], days: {} };
-  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') st = Object.assign(st, sv, { min: Object.assign({}, sv.min || {}), lv: Object.assign({}, sv.lv || {}) }); if (sv.lvv !== 3) { st.lvv = 3; st.breathLv = 7; st.markLv = 14; } if (!Array.isArray(st.progs)) st.progs = []; } catch (e) {}
-  st.mix = false;
+  // testovacia kópia (/test/) má vlastné úložisko a jej odoslania do formulára sú označené
+  const IS_TEST = /\/test\//.test(location.pathname);
+  const TAGS = { ok: ['Studies', 'ok'], tr: ['Tradition', 'tr'], own: ['Our design', 'own'] };
+  const KEY = IS_TEST ? 'stastie2-test' : 'stastie2';
+  const FREQ_IDS = ['f396', 'f285', 'f528', 'f440', 'f432', 'f852'];   // vstavané frekvencie (obľúbené môžu byť uložené len ako id)
+  let st = { lvv: 3, toneLv: 70, breathLv: 7, markLv: 14, guide: 'wave', spk: false, sleep: 0, favs: [], min: {}, lv: {}, progs: [], days: {} };
+  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object' && !Array.isArray(sv)) st = cleanState(sv, st); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+  // ---------- kontrola uloženého stavu: staré alebo poškodené dáta nesmú zhodiť appku
+  function cleanState(sv, def) {
+    const o = Object.assign({}, def);
+    const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+    const pct = (v, d) => (typeof v === 'number' && isFinite(v)) ? Math.max(0, Math.min(100, Math.round(v))) : d;
+    const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+    if (sv.lvv === 3) { o.lvv = 3; o.toneLv = pct(sv.toneLv, def.toneLv); o.breathLv = pct(sv.breathLv, def.breathLv); o.markLv = pct(sv.markLv, def.markLv); }
+    else o.toneLv = pct(sv.toneLv, def.toneLv);
+    o.guide = ['wave', 'tone', 'off'].includes(sv.guide) ? sv.guide : def.guide;
+    o.spk = sv.spk === true;
+    o.sleep = [0, 15, 30, 60, 120, 480].includes(sv.sleep) ? sv.sleep : 0;
+    ['email', 'name'].forEach(k => { if (typeof sv[k] === 'string') o[k] = str(sv[k], 200); });
+    ['news', 'fbAsked', 'paid'].forEach(k => { if (sv[k]) o[k] = 1; });
+    if (typeof sv.uses === 'number' && isFinite(sv.uses) && sv.uses > 0) o.uses = Math.floor(sv.uses);
+    const okMin = v => typeof v === 'number' && isFinite(v) && v >= 0 && v <= 240;
+    o.min = {}; if (isObj(sv.min)) Object.keys(sv.min).slice(-300).forEach(k => { if (okMin(sv.min[k])) o.min[k] = sv.min[k]; });
+    o.lv = {}; if (isObj(sv.lv)) Object.keys(sv.lv).slice(-300).forEach(k => { const v = sv.lv[k]; if (!isObj(v)) return; const r = {}; LAYERS.forEach(l => { if (typeof v[l.id] === 'number' && isFinite(v[l.id])) r[l.id] = pct(v[l.id], 0); }); o.lv[k] = r; });
+    o.days = {}; if (isObj(sv.days)) Object.keys(sv.days).forEach(k => { if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(k) && sv.days[k]) o.days[k] = 1; });
+    o.progs = Array.isArray(sv.progs) ? sv.progs.map(cleanProg).filter(Boolean) : [];
+    o.favs = Array.isArray(sv.favs) ? sv.favs.filter(f => validS(f, o.progs)).slice(0, 200) : [];
+    o.outbox = Array.isArray(sv.outbox) ? sv.outbox.filter(isObj).map(d => { const r = {}; Object.keys(d).forEach(k => { if (typeof d[k] === 'string' || typeof d[k] === 'number') r[k] = String(d[k]).slice(0, 2000); }); return r; }).filter(d => d.type).slice(-20) : [];
+    return o;
+  }
+  function cleanProg(P) {
+    if (!P || typeof P !== 'object' || typeof P.id !== 'string' || !Array.isArray(P.segs) || !P.segs.length) return null;
+    const segs = P.segs.map(s => s && typeof s === 'object' ? { L: +s.L, R: +s.R, min: +s.min, glide: +s.glide || 0 } : null);
+    if (segs.some(s => !s || ![s.L, s.R, s.min, s.glide].every(isFinite))) return null;
+    const lv = {}; if (P.lv && typeof P.lv === 'object') LAYERS.forEach(l => { const v = +P.lv[l.id]; if (isFinite(v)) lv[l.id] = Math.max(0, Math.min(100, v)); });
+    const C = { id: P.id.slice(0, 60), name: typeof P.name === 'string' ? P.name.slice(0, 40) : '', breath: P.breath !== 'free' && SESSIONS[P.breath] ? P.breath : 'free', out: P.out === 'spk' ? 'spk' : 'hp', lv: lv, segs: segs };
+    return check(C) ? null : C;
+  }
+  function validS(S, progs) {   // obľúbená položka musí mať tvar, ktorý vie appka prehrať
+    try {
+      if (!S || typeof S !== 'object' || typeof S.id !== 'string' || !S.id) return false;
+      if (SESSIONS[S.id] || FREQ_IDS.includes(S.id)) return true;   // tie sa berú z aktuálnych dát
+      if (/^p_/.test(S.id) && (progs || st.progs).some(p => 'p_' + p.id === S.id)) return true;
+      const ph = c => Array.isArray(c) && c.length && c.every(p => Array.isArray(p) && typeof p[0] === 'string' && typeof p[1] === 'number' && p[1] > 0 && isFinite(p[2]) && isFinite(p[3]));
+      const cyc = a => Array.isArray(a) && a.every(ph);
+      if (typeof S.name !== 'string' || !cyc(S.intro) || !cyc(S.core) || !S.core.length || !cyc(S.outro)) return false;
+      if (typeof S.rhythm !== 'string' || typeof S.how !== 'string' || !Array.isArray(S.why) || !S.why.every(w => Array.isArray(w) && TAGS[w[0]] && typeof w[1] === 'string')) return false;
+      if (!(typeof S.min === 'number' && S.min >= 0 && isFinite(S.min)) || !isFinite(S.fl) || !Array.isArray(S.beat) || S.beat.length !== 2 || !S.beat.every(isFinite)) return false;
+      if (S.lv != null && typeof S.lv !== 'object') return false;
+      if (S.segs != null && (!Array.isArray(S.segs) || !S.segs.length || !S.segs.every(s => s && [s.L, s.R, s.min].every(v => typeof v === 'number' && isFinite(v)) && s.min > 0))) return false;
+      return true;
+    } catch (e) { return false; }
+  }
   const fmt = v => String(Math.round(v * 10) / 10);
+  const art = n => { const d = String(Math.round(Math.abs(+n) || 0)); return /^8/.test(d) || ((d.length === 2 || d.length === 4) && /^1[18]/.test(d)) ? 'an' : 'a'; };   // an 852 Hz, an 18 Hz, an 1100 Hz
+  const nbsp = t => String(t).replace(/(\d) (s|Hz|min|%)(?![A-Za-z])/g, '$1\u00a0$2');
+  const cap = t => String(t || '').replace(/^\s*./, c => c.toUpperCase());
   const bandOf = b => b < 4 ? 'Delta' : b < 8 ? 'Theta' : b < 13 ? 'Alpha' : b < 30 ? 'Beta' : 'Gamma';
+  const bandsOf = (a, b) => bandOf(a) === bandOf(b) ? bandOf(b) : bandOf(a) + ' → ' + bandOf(b);
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
   let cur = null, engine = null, actx = null, dest = null, playing = false, paused = false, raf = 0, bufs = {}, loading = {}, finishedFlag = false, needRebuild = false, resumeRel = 0, sleepLeft = 0;
-  const minOf = S => (S.id in st.min) ? st.min[S.id] : S.min;
-  const lvOf = (S, id) => (S.id in st.lv && id in st.lv[S.id]) ? st.lv[S.id][id] : ((S.lv && S.lv[id]) || 0);
+  const minOf = S => { const m = Object.prototype.hasOwnProperty.call(st.min, S.id) ? st.min[S.id] : S.min; return typeof m === 'number' && isFinite(m) && m >= 0 ? m : (+S.min >= 0 ? +S.min : 15); };
+  const lvOf = (S, id) => { const o = st.lv[S.id], v = o && typeof o === 'object' && id in o ? o[id] : ((S.lv && S.lv[id]) || 0); return typeof v === 'number' && isFinite(v) ? v : 0; };
 
   // ---------- navigácia
-  const scrollAt = {};
+  const scrollAt = {}; let shownOnce = false;
   function show(id, keep) {
     const curScr = document.querySelector('.screen[data-on="1"]'); if (curScr) scrollAt[curScr.id] = window.scrollY;
     document.querySelectorAll('.screen').forEach(s => s.dataset.on = s.id === id ? '1' : '0');
     window.scrollTo(0, keep && scrollAt[id] ? scrollAt[id] : 0);
+    const scr = $(id); if (shownOnce && scr && $('eg').hidden) { scr.tabIndex = -1; try { scr.focus({ preventScroll: true }); } catch (e) {} }   // čítačky obrazovky ostanú na novej obrazovke
+    shownOnce = true;
   }
   function lenLabel(m) { return m === 0 ? '∞' : m + ' min'; }
   // domov
@@ -1157,39 +1298,45 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const S = SESSIONS[id], b = document.createElement('button');
     b.type = 'button'; b.className = 'sess';
     b.innerHTML = '<span class="n"></span><span class="p"></span><span class="b"></span><span class="m"></span>';
-    b.querySelector('.n').textContent = 'Guided breathing'; b.querySelector('.p').textContent = S.name;  b.querySelector('.b').textContent = S.purpose; b.querySelector('.m').textContent = lenLabel(S.min);
+    b.querySelector('.n').remove(); b.querySelector('.p').textContent = S.name;  b.querySelector('.b').textContent = S.purpose; b.querySelector('.m').textContent = lenLabel(S.min);
     b.addEventListener('click', () => openSession(id, null, 's-breath')); list.appendChild(wrapFav(b, S));
   });
   let backTo = 'home';
-  $('back').addEventListener('click', () => { if (playing || paused) endSession(); cur = null; show(backTo, true); });
+  $('back').addEventListener('click', () => { cancelStart(); if (playing || paused) endSession(); cur = null; show(backTo, true); });
 
   // ---------- obrazovka relácie
   const stagesBox = $('stages');
   ['intro', 'core', 'outro'].forEach(k => { const d = document.createElement('div'); d.className = 'stg'; d.dataset.k = k; d.textContent = STAGE[k]; stagesBox.appendChild(d); });
 
+  let spk = !!st.spk;   // režim pre otvorenú reláciu; vlastný program alebo dotazník nemení globálne nastavenie
   function openSession(id, S, from) {
-    if (engine) endSession();
-    cur = S || SESSIONS[id]; finishedFlag = false; backTo = from || 'home';
-    if (cur.out) { st.spk = cur.out === 'spk'; save(); }
+    const N = S || SESSIONS[id]; if (!N) return;
+    cancelStart();
+    if (engine || playing || paused) endSession();
+    cur = N; finishedFlag = false; backTo = from || 'home';
+    spk = cur.out ? cur.out === 'spk' : !!st.spk;
     const isBr = ORDER.includes(cur.id);
     const isFr = /^f\d/.test(cur.id || '');
-    $('sName').textContent = (isBr || isFr) ? cur.name : cur.name + ' · ' + cur.purpose;
-    $('sHz').textContent = isFr ? cur.hz + ' Hz · ' + (cur.sub || '') : (isBr ? 'Guided breathing' : '');
+    const nm = cur.name || 'My program';
+    $('sName').textContent = (isBr || isFr || !cur.purpose) ? nm : nm + ' · ' + cur.purpose;
+    $('sHz').textContent = isFr ? [cur.hz ? cur.hz + ' Hz' : '', cur.sub || ''].filter(Boolean).join(' · ') : (isBr ? 'Guided breathing' : '');
     $('sHz').hidden = !(isFr || isBr);
    
     $('sBlurbLab').textContent = (isFr || isBr) ? 'Sound familiar?' : 'About this program';
-    $('sBlurb').textContent = isBr ? cur.purpose : cur.blurb;
-    const dsc = cur.desc || (isBr ? cur.blurb : ''); $('sDesc').textContent = dsc; $('sDescBox').hidden = !dsc;
-    renderPlan(); renderWhy(); renderEdit(); renderModes(); renderHear(); drawIdle(); setBtn(); idleStatus(); renderFav();
-    const nb = noBreath(cur); $('stages').hidden = nb; document.querySelector('#sess .legend').hidden = nb; $('bnote').hidden = nb; $('guidesLbl').hidden = $('guides').hidden = nb;
+    $('sBlurb').textContent = (isBr ? cur.purpose : cur.blurb) || ''; $('sBlurb').className = (isFr || isBr) ? 'squote' : 'sinfo';
+    const dsc = cur.desc || (isBr ? cur.blurb : '') || ''; $('sDesc').textContent = dsc; $('sDescBox').hidden = !dsc;
+    document.querySelectorAll('#sess [aria-expanded]').forEach(accClose);
+    { const inl = !!dsc && (isBr || dsc.length <= 100); $('sDescBtn').hidden = inl; $('sDescP').hidden = !inl; $('sDesc').classList.toggle('inl', inl); }   // krátky popis bez rozbaľovača
+    [renderPlan, renderWhy, renderEdit, renderModes, renderHear, renderSum, drawIdle, setBtn, idleStatus, renderFav].forEach(f => { try { f(); } catch (e) { console.warn(e); } });
+    const nb = noBreath(cur); $('stages').hidden = nb; $('bfull').hidden = nb; $('guidesLbl').hidden = $('guides').hidden = nb; setLegend();
     show('sess');
   }
-  function playMsg() { return st.mix ? 'Plays along with your music. Keep the app open; the screen will stay on. Can\'t hear anything? Turn off silent mode.' : 'Playing. You can close your eyes and lock the screen.'; }
-  function idleStatus() { $('status').textContent = st.mix ? 'Turn off silent mode on your phone, otherwise you won\'t hear the frequency. Then play music in Spotify, come back here and press Start.' : st.spk ? 'Plays through the speaker or headphones alike. Press Start.' : 'Put on your headphones. Without them the two tones won\'t blend.'; }
+  function playMsg() { return 'Playing. You can close your eyes and lock the screen.'; }
+  function idleStatus() { $('status').textContent = spk ? 'Plays through the speaker or headphones alike. Press Start.' : 'Put on your headphones. Without them the two tones won\'t blend.'; }
   function renderModes() {
     const m = $('modes'); m.innerHTML = '';
-    [[false, 'With headphones', 'hp'], [true, 'Without headphones', 'spk']].forEach(([v, t, ic]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[ic] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String(st.spk === v));
-      c.addEventListener('click', () => { st.spk = v; save(); if (engine) engine.setSpeaker(v); renderModes(); renderHear(); if (!playing) idleStatus(); }); m.appendChild(c); });
+    [[false, 'With headphones', 'hp'], [true, 'Without headphones', 'spk']].forEach(([v, t, ic]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[ic] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String(spk === v));
+      c.addEventListener('click', () => { spk = v; if (!cur.out) { st.spk = v; save(); } if (engine) engine.setSpeaker(v); renderModes(); renderHear(); renderSum(); if (!playing) idleStatus(); }); m.appendChild(c); });
   }
   function segLine(s) { const b = Math.abs(s.R - s.L); return fmt(s.L) + ' / ' + fmt(s.R) + ' Hz, pulse ' + fmt(b) + ' Hz (' + bandOf(b) + ')'; }
   let sleepAt = 0;
@@ -1204,13 +1351,15 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     if (cur.segs) {
       const ol = $('plan'); ol.innerHTML = '';
       const segsV = fitSegs(cur).segs, inf = minOf(cur) === 0;
-      segsV.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = inf && i === segsV.length - 1 ? (segsV.length > 1 ? 'Then without limit:' : 'Without limit:') : fmt(Math.round(s.min * 10) / 10) + ' min:'; li.querySelector('span').textContent = (i > 0 && s.glide > 0 ? 'smooth transition ' + fmt(s.glide) + ' s, then ' : '') + segLine(s) + '.'; ol.appendChild(li); });
-      $('how').textContent = 'How to breathe: ' + cur.how; return;
+      segsV.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = nbsp(inf && i === segsV.length - 1 ? (segsV.length > 1 ? 'Then without limit:' : 'Without limit:') : fmt(Math.round(s.min * 10) / 10) + ' min:'); li.querySelector('span').textContent = nbsp(cap((i > 0 && s.glide > 0 ? 'smooth transition ' + fmt(s.glide) + ' s, then ' : '') + segLine(s)) + '.'); ol.appendChild(li); });
+      planEnd(ol); return;
     }
     if (isFree(cur)) {
-      const ol = $('plan'); ol.innerHTML = ''; const li = document.createElement('li');
-      li.textContent = 'Throughout: a ' + cur.fl + ' Hz tone; the pulse changes smoothly from ' + fmt(cur.beat[0]) + ' to ' + fmt(cur.beat[1]) + ' Hz (' + bandOf(cur.beat[1]) + '). At the end the sound fades out slowly.';
-      ol.appendChild(li); $('how').textContent = 'How to breathe: ' + cur.how; return;
+      const ol = $('plan'); ol.innerHTML = ''; const li = document.createElement('li'), b0 = +cur.beat[0], b1 = +cur.beat[1];
+      const pulse = Math.abs(b0 - b1) < 0.05 ? 'a steady ' + fmt(b1) + ' Hz pulse (' + bandOf(b1) + ')' : 'the pulse changes smoothly from ' + fmt(b0) + ' to ' + fmt(b1) + ' Hz (' + bandsOf(b0, b1) + ')';
+      const end = minOf(cur) !== 0 ? 'At the end the sound fades out slowly.' : st.sleep ? 'It plays until the sleep timer turns it off, then fades out slowly.' : 'It plays until you stop it.';
+      li.textContent = nbsp('Throughout: ' + art(cur.fl) + ' ' + cur.fl + ' Hz tone with ' + pulse + '. ' + end);
+      ol.appendChild(li); planEnd(ol); return;
     }
     const S = cur, d = planOf(S, minOf(S) * 60), ol = $('plan'); ol.innerHTML = '';
     const items = [
@@ -1218,11 +1367,35 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       ['Core', d.core, 'Main rhythm: ' + S.rhythm + '.'],
       ['Wind-down', d.outro, 'Your breath settles, the sound fades and playback ends on its own.']
     ];
-    if (minOf(S) === 0) { items[1][1] = 0; items[2] = ['Ending', 0, 'The session has no end. Stop it with the End button.']; }
-    items.forEach(([n, sec, t]) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = n + (minOf(S) === 0 ? (n === 'Core' ? ' (no end)' : '') : ' (about ' + Math.max(1, Math.round(sec / 60)) + ' min)') + ':'; li.querySelector('span').textContent = t; ol.appendChild(li); });
-    $('how').textContent = 'How to breathe: ' + S.how;
+    if (minOf(S) === 0) { items[1][1] = 0; items[2] = ['Ending', 0, st.sleep ? 'It plays until the sleep timer turns it off, then fades out slowly.' : 'The session has no end. Stop it with the End button.']; }
+    items.forEach(([n, sec, t]) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.querySelector('b').textContent = nbsp(n + (minOf(S) === 0 ? (n === 'Core' ? ' (no end)' : '') : ' (about ' + Math.max(1, Math.round(sec / 60)) + ' min)') + ':'); li.querySelector('span').textContent = nbsp(t); ol.appendChild(li); });
+    planEnd(ol);
   }
-  const TAGS = { ok: ['Studies', 'ok'], tr: ['Tradition', 'tr'], own: ['Our design', 'own'] };
+  function planEnd(ol) { ol.classList.toggle('one', ol.children.length === 1); $('how').textContent = cur.how ? nbsp('How to breathe: ' + cur.how) : ''; $('how').hidden = !cur.how; }
+  // ---------- prehľad: štítky pod prehrávačom a zhrnutia v rozbaľovačoch (vždy podľa skutočného nastavenia)
+  function renderSum() {
+    if (!cur) return;
+    const S = cur, m = minOf(S), nb = noBreath(S);
+    const beats = S.segs ? fitSegs(S).segs.map(x => Math.abs(x.R - x.L)) : (S.beat || []).map(Number);
+    const bands = []; beats.forEach(b => { const n = b < 0.2 ? '' : bandOf(b); if (n && bands[bands.length - 1] !== n) bands.push(n); });
+    const nat = LAYERS.filter(l => lvOf(S, l.id) > 0).map(l => l.label.toLowerCase());
+    let real = m * 60; if (m && !S.segs && !isFree(S)) { const d = planOf(S, m * 60); real = d.intro + d.core + d.outro; }   // dych končí na celých nádychoch
+    const pills = [m === 0 ? 'No time limit' : (Math.abs(real - m * 60) >= 5 ? '≈' : '') + m + ' min', bands.length ? bands.join(' → ') + ' pulse' : 'Pure tone',
+      nat.length ? nat.join(' & ').replace(/^./, c => c.toUpperCase()) : 'No nature sounds'];
+    const ul = $('sPills'); ul.innerHTML = ''; pills.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    $('sumHear').textContent = nb ? (spk ? 'One pulsing tone' : 'Two tones, one pulse') : (spk ? 'Tone · breath guide' : 'Tones · breath cues');
+    $('sumPlan').textContent = S.segs ? (fitSegs(S).segs.length === 1 ? 'One section' : fitSegs(S).segs.length + ' sections') : isFree(S) ? 'One stage' : (m === 0 ? 'No set end' : '3 guided stages');
+    const tg = []; (S.why || []).forEach(([k]) => { const t = TAGS[k] && TAGS[k][0]; if (t && !tg.includes(t)) tg.push(t); });
+    tg.sort((a, b) => ['Studies', 'Tradition', 'Our design'].indexOf(a) - ['Studies', 'Tradition', 'Our design'].indexOf(b));
+    $('sumWhy').textContent = tg.length > 2 ? tg[0] + ' & more' : tg.map((t, i) => i ? t.toLowerCase() : t).join(' & ');
+    $('sumEdit').textContent = (m === 0 ? 'No limit' : m + ' min') + ' · sounds · volume';
+  }
+  function accClose(b) { b.setAttribute('aria-expanded', 'false'); const p = $(b.getAttribute('aria-controls')); if (p) p.hidden = true; }
+  document.addEventListener('click', e => {
+    const h = e.target.closest && e.target.closest('.acc-h, .more'); if (!h) return;
+    const p = $(h.getAttribute('aria-controls')); if (!p) return;
+    const open = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(open)); p.hidden = !open;
+  });
   function renderWhy() {
     const box = $('why'); box.innerHTML = '';
     cur.why.forEach(([k, t]) => { const p = document.createElement('p'); const tg = document.createElement('span'); tg.className = 'tag ' + TAGS[k][1]; tg.textContent = TAGS[k][0]; p.appendChild(tg); p.appendChild(document.createTextNode(t)); box.appendChild(p); });
@@ -1231,16 +1404,17 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function renderHear() {
     const S = cur, h = $('hear'), rel = engine && playing && actx ? actx.currentTime - engine.t0 : 0, p = engine ? engine.lrAt(rel) : lrAt(keyframes(S, 300), 0), b = Math.abs(p.R - p.L);
     const g = st.guide, glabel = g === 'wave' ? 'Wave sound: it grows louder and brighter as you inhale and fades into silence as you exhale.' : g === 'tone' ? 'Soft tone: it rises and grows louder as you inhale and falls as you exhale.' : 'Off. Follow your breath using the circle only.';
-    const nat = LAYERS.filter(l => lvOf(S, l.id) > 0).map(l => l.label.toLowerCase() + ' ' + lvOf(S, l.id) + '%');
-    h.innerHTML = '';
-    const add = (t, body) => { const d = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = t; const p = document.createElement('span'); p.innerHTML = body; d.appendChild(bb); d.appendChild(p); h.appendChild(d); };
-    const flow = S.segs ? ' Program: ' + S.segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz, transitions are smooth.' : (S.beat[0] === S.beat[1] ? ' The pulse stays at ' + S.beat[0] + ' Hz the whole time.' : ' In the first ' + rampMin(S) + ' min of the session, the pulse changes smoothly from ' + S.beat[0] + ' to ' + S.beat[1] + ' Hz and then stays constant.');
-    if (st.spk) add('One tone that gently pulses', (b < 0.2 ? 'A pure tone of <span class="v">' + fmt(p.L) + ' Hz</span> in both ears, without pulsing. Works through a speaker too.' : 'A tone of <span class="v">' + fmt(p.L) + ' Hz</span> plays in both ears and its volume pulses <span class="v">' + fmt(b) + ' times</span> per second (' + bandOf(b) + ' band). Works through a speaker too, no headphones needed.') + flow);
+    const nat = LAYERS.filter(l => lvOf(S, l.id) > 0).map((l, i) => (i ? l.label.toLowerCase() : l.label) + '\u00a0' + lvOf(S, l.id) + '%');
+    const box = document.createElement('div'), esc = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const add = (t, body) => { const d = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = t; const p = document.createElement('span'); p.innerHTML = nbsp(body); d.appendChild(bb); d.appendChild(p); box.appendChild(d); };
+    const flow = S.segs ? ' Program: ' + S.segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz, transitions are smooth.' : (S.beat[0] === S.beat[1] ? ' The pulse stays at ' + +S.beat[0] + ' Hz the whole time.' : ' In the first ' + rampMin(S) + ' min of the session, the pulse changes smoothly from ' + +S.beat[0] + ' to ' + +S.beat[1] + ' Hz and then stays constant.');
+    if (spk) add('One tone that gently pulses', (b < 0.2 ? 'A pure tone of <span class="v">' + fmt(p.L) + ' Hz</span> in both ears, without pulsing. Works through a speaker too.' : 'A tone of <span class="v">' + fmt(p.L) + ' Hz</span> plays in both ears and its volume pulses <span class="v">' + fmt(b) + ' times</span> per second (' + bandOf(b) + ' band). Works through a speaker too, no headphones needed.') + flow);
     else add('Two tones, one in each ear', 'Left ear <span class="v">' + fmt(p.L) + ' Hz</span>, right ear <span class="v">' + fmt(p.R) + ' Hz</span>. The difference is <span class="v">' + fmt(b) + ' Hz</span>, so your brain perceives a pulse ' + fmt(b) + ' times per second (' + bandOf(b) + ').' + flow);
     if (!noBreath(S)) add('Breath guide', glabel);
     if (!noBreath(S)) add('Inhale and exhale cues', st.markLv > 0 ? 'A short tone at each change: <b>rising</b> means inhale, <b>falling</b> means exhale, <b>two soft chimes</b> mean hold and <b>one low fading tone</b> means pause. This lets you follow your breath even with your eyes closed.' : 'Off. You can tell phase changes only from the wave sound and the circle.');
     add('Nature sounds', nat.length ? nat.join(', ') + '. Just a soft background. You can turn them down or off under Adjust below.' : 'Off. You can turn them on below under Adjust.');
-    if (!noBreath(S)) add('Rhythm', S.rhythm + '.');
+    if (!noBreath(S) && S.rhythm) add('Rhythm', esc(cap(S.rhythm)) + '.');
+    if (box.innerHTML !== h.innerHTML) h.innerHTML = box.innerHTML;   // prekresliť len pri zmene
   }
   setInterval(() => { if (playing) tickPlay(); if (cur && $('sess').dataset.on === '1' && playing) renderHear(); }, 1000);
 
@@ -1250,10 +1424,10 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     lens.hidden = $('lensLbl').hidden = false;
     const sb = $('sleep'); sb.innerHTML = ''; sb.hidden = $('sleepLbl').hidden = minOf(S) !== 0;
     [[0, 'Never'], [15, '15 min'], [30, '30 min'], [60, '1 h'], [120, '2 h'], [480, '8 h']].forEach(([m, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String((st.sleep || 0) === m));
-      c.addEventListener('click', () => { st.sleep = m; save(); armSleep(true); renderEdit(); }); sb.appendChild(c); });
+      c.addEventListener('click', () => { st.sleep = m; save(); armSleep(true); renderEdit(); renderPlan(); }); sb.appendChild(c); });
     const LS = S.segs && S.min && !LENGTHS.includes(S.min) ? LENGTHS.filter(x => x && x < S.min).concat([S.min], LENGTHS.filter(x => !x || x > S.min)) : LENGTHS;
     LS.forEach(m => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = lenLabel(m); c.setAttribute('aria-pressed', String(minOf(S) === m));
-      c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); }); lens.appendChild(c); });
+      c.addEventListener('click', () => { if (playing || paused) return; st.min[S.id] = m; save(); renderEdit(); renderPlan(); renderSum(); }); lens.appendChild(c); });
     const gb = $('guides'); gb.innerHTML = '';
     [['wave', 'Wave sound'], ['tone', 'Soft tone'], ['off', 'No sound']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(st.guide === k));
       c.addEventListener('click', () => { st.guide = k; save(); if (engine) engine.setGuide(k); renderEdit(); renderHear(); }); gb.appendChild(c); });
@@ -1266,11 +1440,11 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       inp.addEventListener('input', () => { set(+inp.value); out.textContent = inp.value + '%'; save(); });
       row.appendChild(inp); row.appendChild(out); sl.appendChild(row);
     };
-    slider('Tones in your ears', 'two tones that create the pulse', () => st.toneLv, v => { st.toneLv = v; if (engine) engine.setTone(v); });
-    if (!noBreath(S)) slider('Breath guide', 'wave sound or tone', () => st.breathLv, v => { st.breathLv = v; if (engine) engine.setBreath(v); });
+    slider('Tones in your ears', 'creates the pulse', () => st.toneLv, v => { st.toneLv = v; if (engine) engine.setTone(v); });
+    if (!noBreath(S)) slider('Breath guide volume', 'wave sound or tone', () => st.breathLv, v => { st.breathLv = v; if (engine) engine.setBreath(v); });
     if (!noBreath(S)) slider('Inhale and exhale cues', 'a tone at each change', () => st.markLv, v => { st.markLv = v; if (engine) engine.setMarks(v); renderHear(); });
     LAYERS.forEach(l => slider(l.label, 'nature sounds', () => lvOf(S, l.id), v => {
-      st.lv[S.id] = Object.assign({}, st.lv[S.id], { [l.id]: v }); if (engine) { engine.setLayerLevel(l.id, v); if (v > 0) ensureLayer(l.id); } renderHear();
+      st.lv[S.id] = Object.assign({}, st.lv[S.id], { [l.id]: v }); if (engine) { engine.setLayerLevel(l.id, v); if (v > 0) ensureLayer(l.id); } renderHear(); renderSum();
     }));
   }
 
@@ -1282,48 +1456,54 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     playBtn.dataset.state = on ? 'on' : 'off';
     playBtn.setAttribute('aria-label', on ? 'Pause' : paused ? 'Continue' : 'Start');
     stopBtn.dataset.on = (playing || paused) ? '1' : '0';
+    setLegend();
   }
+  function setLegend() { $('legend').hidden = !cur || noBreath(cur) || !(playing || paused); }   // farby fáz až počas prehrávania
   function drawIdle() {
     bcircle.style.transform = 'scale(.55)'; bcircle.style.removeProperty('--ring'); bcircle.style.removeProperty('--glow'); blabel.textContent = finishedFlag ? 'Done' : 'Ready'; bcount.textContent = ''; $('remain').textContent = ''; $('attn').textContent = '';
     stagesBox.childNodes.forEach(s => s.dataset.on = '0');
   }
-  // hrať spolu s hudbou (Spotify): iPhone zvuky zmieša, appka musí ostať otvorená, preto držíme obrazovku zapnutú
-  function applySession() { try { if (navigator.audioSession) navigator.audioSession.type = st.mix ? 'ambient' : 'playback'; } catch (e) {} }
-  let wl = null;
-  async function wake(on) {
-    try {
-      if (on && st.mix && 'wakeLock' in navigator && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); }
-      else if (!on && wl) { const w = wl; wl = null; await w.release(); }
-    } catch (e) {}
-  }
-  function playKeep() { if (st.mix) { audio.pause(); return; } const pl = audio.play(); if (pl && pl.catch) pl.catch(() => {}); }
+  // zvuk hrá ako bežné prehrávanie (samostatne, nie popri inej hudbe)
+  function applySession() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} }
+  function playKeep() { const pl = audio.play(); if (pl && pl.catch) pl.catch(() => {}); }
   function ensureCtx() {
     applySession();
     if (!actx) {
       const C = window.AudioContext || window.webkitAudioContext;
       // zvuk ide priamo do reproduktora s väčšou rezervou (menej praskania); tichá slučka v <audio> drží prehrávanie pri zamknutí
       try { actx = new C({ latencyHint: 'playback' }); } catch (e) { actx = new C(); }
+      const ctx = actx;
       dest = actx.destination; audio.src = 'audio/silence.wav'; audio.loop = true;
-      actx.addEventListener('statechange', () => { if (actx.state === 'running' && playing && !paused) kick(); });
+      actx.addEventListener('statechange', () => { if (ctx === actx && ctx.state === 'running' && playing && !paused) kick(); });
     }
     if (actx.state !== 'running') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
   }
-  async function loadLayerBuf(l) {
+  function closeCtx() {
+    const old = actx; actx = null; dest = null; bufs = {}; loading = {};
+    if (old && old.state !== 'closed') { try { const p = old.close(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  }
+  let idleT = 0;
+  function idleCtx(ms) {   // po skončení zvuk úplne vypneme: nešetrí sa batéria, ak graf beží naprázdno
+    clearTimeout(idleT); const ctx = actx;
+    idleT = setTimeout(() => { if (ctx && ctx === actx && !playing && !paused && !starting && !engine) closeCtx(); }, ms);
+  }
+  async function loadLayerBuf(l, ctx) {
     const resp = await fetch(l.file); if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.arrayBuffer();
-    return await new Promise((res, rej) => { const p = actx.decodeAudioData(data, res, rej); if (p && p.then) p.then(res, rej); });
+    return await new Promise((res, rej) => { const p = ctx.decodeAudioData(data, res, rej); if (p && p.then) p.then(res, rej); });
   }
   async function ensureLayer(id) {
     if (!actx || loading[id]) return;
     if (bufs[id]) { if (engine) engine.addLayer(id, bufs[id]); return; }
-    const l = LAYERS.find(x => x.id === id); loading[id] = 1;
-    try { const ab = await loadLayerBuf(l); bufs[id] = makeLoopBuf(actx, ab, l.L); if (engine) engine.addLayer(id, bufs[id]); }
-    catch (e) { $('status').textContent = 'The ' + l.label.toLowerCase() + ' sound couldn\'t be loaded.'; }
+    const l = LAYERS.find(x => x.id === id), ctx = actx, ld = loading; ld[id] = 1;
+    try { const ab = await loadLayerBuf(l, ctx); if (ctx !== actx) return; bufs[id] = makeLoopBuf(ctx, ab, l.L); if (engine && engine.ctx === ctx) engine.addLayer(id, bufs[id]); }
+    catch (e) { if (ctx === actx) $('status').textContent = 'The ' + l.label.toLowerCase() + ' sound couldn\'t be loaded.'; }
+    finally { delete ld[id]; }   // pri chybe sa dá skúsiť znova (posuvník alebo ďalšie spustenie)
   }
   function meta() {
     if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: ORDER.includes(cur.id) ? cur.name : cur.name + ' · ' + cur.purpose, artist: 'Shambala Frequency' });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: ORDER.includes(cur.id) || !cur.purpose ? (cur.name || 'Shambala') : (cur.name || 'My program') + ' · ' + cur.purpose, artist: 'Shambala Frequency' });
       navigator.mediaSession.setActionHandler('play', () => { if (paused) resume(); });
       navigator.mediaSession.setActionHandler('pause', () => { if (playing && !paused) pause(); });
       navigator.mediaSession.setActionHandler('stop', () => endSession());
@@ -1339,71 +1519,102 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function unlock() {   // iOS: krátky tichý zvuk priamo v ťuknutí odomkne zvukový výstup
     try { const b = actx.createBuffer(1, 1, actx.sampleRate), s0 = actx.createBufferSource(); s0.buffer = b; s0.connect(actx.destination); s0.start(0); } catch (e) {}
   }
-  const waitRun = ms => actx.state === 'running' ? Promise.resolve() : Promise.race([new Promise(r => { const f = () => { if (actx.state === 'running') { actx.removeEventListener('statechange', f); r(); } }; actx.addEventListener('statechange', f); }), new Promise(r => setTimeout(r, ms))]);
-  let starting = false, wasAway = false;
+  const waitRun = (ctx, ms) => ctx.state === 'running' ? Promise.resolve() : Promise.race([new Promise(r => { const f = () => { if (ctx.state === 'running') { ctx.removeEventListener('statechange', f); r(); } }; ctx.addEventListener('statechange', f); }), new Promise(r => setTimeout(r, ms))]);
+  const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise(r => setTimeout(r, ms))]);   // resume() sa na iPhone občas nikdy nevyrieši
+  let starting = false, startTok = 0;
   // iPhone občas po odchode z appky zvuk potichu zastaví (appka ukazuje, že hrá, ale nič nepočuť).
   // Vtedy reláciu prepneme na pauzu a ďalšie ťuknutie na ▶ postaví zvuk nanovo a pokračuje tam, kde prestal.
   function markInterrupted() {
     if (!playing || needRebuild) return;
-    resumeRel = engine ? Math.max(0, actx.currentTime - engine.t0) : resumeRel;
-    sleepLeft = sleepAt ? Math.max(1, sleepAt - actx.currentTime) : 0;
+    resumeRel = engine && actx ? Math.max(0, actx.currentTime - engine.t0) : resumeRel;
+    sleepLeft = sleepAt && actx ? Math.max(1, sleepAt - actx.currentTime) : 0;
     if (engine) { engine.stop(); engine = null; }
     try { audio.pause(); } catch (e) {}
-    wake(false); needRebuild = true; paused = true; setBtn(); $('fixSnd').hidden = true;
+    needRebuild = true; paused = true; setBtn(); $('fixSnd').hidden = true;
     $('status').textContent = 'The sound was interrupted. Tap ▶ and it will continue where it stopped.';
   }
   async function rebuildAndResume() {
-    const old = actx; actx = null; dest = null; bufs = {}; loading = {};
-    try { if (old) old.close(); } catch (e) {}
+    if (starting) return;
+    closeCtx();
     needRebuild = false; playing = false;
     await startSession(resumeRel);
   }
   async function checkAlive() {
-    if (!playing || paused || !actx || needRebuild) return;
-    const ct = actx.currentTime;
-    if (actx.state !== 'running') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
-    if (!st.mix && audio.paused) playKeep();
+    if (!playing || paused || !actx || needRebuild || starting) return;
+    const ctx = actx, ct = ctx.currentTime, t = performance.now();
+    if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+    if (audio.paused) playKeep();
     await new Promise(r => setTimeout(r, 700));
-    if (!playing || paused || needRebuild || !actx) return;
-    const ok = actx.state === 'running' && actx.currentTime - ct > 0.3 && (st.mix || !audio.paused);
-    if (!ok) markInterrupted();
+    if (!playing || paused || needRebuild || ctx !== actx) return;
+    const adv = ctx.currentTime - ct, real = (performance.now() - t) / 1000;
+    const ok = ctx.state === 'running' && adv > 0.3 && !audio.paused;
+    if (!ok) { markInterrupted(); $('fixSnd').hidden = false; return; }
+    // zvuk beží, len čas ide podozrivo pomaly: ponúkneme opravu, inak tlačidlo neukazujeme
+    $('fixSnd').hidden = !(adv < real * 0.6);
+  }
+  // spustenie, ktoré ešte len „pripravuje zvuk“, sa zruší, keď používateľ odíde alebo otvorí inú reláciu
+  function cancelStart() {
+    if (!starting) return;
+    startTok++; starting = false;
+    try { audio.pause(); } catch (e) {}
+    if (!playing) { needRebuild = false; resumeRel = 0; sleepLeft = 0; idleCtx(300); if (cur) idleStatus(); }
+  }
+  function startFailed(rs) {
+    try { audio.pause(); } catch (e) {}
+    closeCtx();
+    if (rs) { playing = true; paused = true; needRebuild = true; } else { playing = false; paused = false; }
+    setBtn(); $('status').textContent = 'The sound didn\'t start. Tap ▶ to try again.';
   }
   async function startSession(resumeAt) {
-    if (starting) return; starting = true;
-    if (!(resumeAt > 0) && actx) { const old = actx; actx = null; dest = null; bufs = {}; loading = {}; try { old.close(); } catch (e) {} }
-    $('fixSnd').hidden = true; wasAway = false;
-    ensureCtx(); unlock();
-    playKeep(); wake(true);
-    if (actx.state !== 'running') { $('status').textContent = 'Preparing sound…'; await waitRun(1500); if (actx.state !== 'running') { try { await actx.resume(); } catch (e) {} await waitRun(800); } }
-    starting = false;
-    const S = cur, lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
-    engine = new Engine(actx, dest, fitSegs(S), { total: minOf(S) * 60, spk: st.spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs, resumeAt: resumeAt > 0 ? resumeAt : 0 }).start();
-    LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
-    if (!(resumeAt > 0)) { armSleep(false); st.uses = (st.uses || 0) + 1; save(); } else if (sleepLeft) sleepAt = actx.currentTime + sleepLeft;
-    playing = true; paused = false; finishedFlag = false; setBtn(); meta();
-    $('status').textContent = playMsg();
-    renderPlan(); renderHear(); kick();
+    if (starting || !cur) return;
+    const S = cur, rs = resumeAt > 0, tok = ++startTok; starting = true;
+    clearTimeout(idleT);
+    try {
+      if (!rs && actx) closeCtx();
+      $('fixSnd').hidden = true;
+      ensureCtx(); unlock();
+      playKeep();
+      const ctx = actx;
+      if (ctx.state !== 'running') {
+        $('status').textContent = 'Preparing sound…';
+        await waitRun(ctx, 1500); if (tok !== startTok) return;
+        if (ctx.state === 'suspended' || ctx.state === 'interrupted') { await within(ctx.resume(), 2500); if (tok !== startTok) return; await waitRun(ctx, 800); }
+        if (tok !== startTok) return;
+        if (ctx.state !== 'running') { startFailed(rs); return; }
+      }
+      if (cur !== S || ctx !== actx) return;
+      const lv = {}; LAYERS.forEach(l => { lv[l.id] = lvOf(S, l.id); });
+      engine = new Engine(ctx, dest, fitSegs(S), { total: minOf(S) * 60, spk: spk, toneLv: st.toneLv, breathLv: st.breathLv, markLv: st.markLv, guide: st.guide, lv: lv, bufs: bufs, resumeAt: rs ? resumeAt : 0 }).start();
+      LAYERS.forEach(l => { if (lv[l.id] > 0) ensureLayer(l.id); });
+      if (!rs) { armSleep(false); st.uses = (st.uses || 0) + 1; save(); }
+      else if (sleepLeft && !engine.finite) { sleepAt = ctx.currentTime + sleepLeft; engine.setSleep(sleepAt); }   // časovač aj stíšenie platia aj po oprave zvuku
+      playing = true; paused = false; finishedFlag = false; setBtn(); meta();
+      $('status').textContent = playMsg();
+      renderPlan(); renderHear(); kick();
+    } catch (e) {
+      console.warn(e); if (tok === startTok) { if (engine) { try { engine.stop(); } catch (x) {} engine = null; } startFailed(rs); }
+    } finally { if (tok === startTok) starting = false; }
   }
-  function pause() { if (!actx) return; actx.suspend(); audio.pause(); wake(false); paused = true; setBtn(); $('status').textContent = 'Paused.'; }
-  function resume() { if (needRebuild) { rebuildAndResume(); return; } if (!actx) return; actx.resume(); applySession(); playKeep(); wake(true); paused = false; setBtn(); $('status').textContent = 'Playing. You can close your eyes and lock the screen.'; kick(); }
+  function pause() { if (!actx) return; const p = actx.suspend(); if (p && p.catch) p.catch(() => {}); audio.pause(); paused = true; setBtn(); $('status').textContent = 'Paused.'; }
+  function resume() { if (needRebuild) { rebuildAndResume(); return; } if (!actx) return; const p = actx.resume(); if (p && p.catch) p.catch(() => {}); applySession(); playKeep(); paused = false; setBtn(); $('status').textContent = 'Playing. You can close your eyes and lock the screen.'; kick(); }
   function endSession() {
-    $('fixSnd').hidden = true; wasAway = false;
-    sleepAt = 0; needRebuild = false; resumeRel = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 1500);
+    $('fixSnd').hidden = true;
+    sleepAt = 0; needRebuild = false; resumeRel = 0; sleepLeft = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 1500);
     if (engine) { engine.stop(); engine = null; }
-    if (actx && actx.state === 'suspended') actx.resume();
-    audio.pause(); wake(false);
+    audio.pause();
     playing = false; paused = false; setBtn(); drawIdle(); $('status').textContent = 'Ended.';
+    idleCtx(1200);
   }
   function finished() {
-    $('fixSnd').hidden = true; wasAway = false;
-    sleepAt = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 2500);
+    $('fixSnd').hidden = true;
+    sleepAt = 0; sleepLeft = 0; setTimeout(() => window.__askFeedback && window.__askFeedback(), 2500);
     if (engine) { engine.stop(); engine = null; }
-    audio.pause(); wake(false);
+    audio.pause();
     playing = false; paused = false; finishedFlag = true; setBtn(); drawIdle(); $('status').textContent = 'The session is over. Slowly open your eyes and take a moment before you get up.';
+    idleCtx(1200);
   }
   playBtn.addEventListener('click', () => { if (!cur || starting) return; if (!playing) startSession(); else if (paused) resume(); else if (actx && actx.state !== 'running') { markInterrupted(); resume(); } else pause(); });
   stopBtn.addEventListener('click', () => endSession());
-
   function tickPlay() {
     if (!engine || !actx) return;
     const rel = actx.currentTime - engine.t0;
@@ -1433,12 +1644,13 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   }
   function kick() { if (!raf) raf = requestAnimationFrame(draw); }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (playing && !paused) wasAway = true; return; }
+    if (document.hidden) return;
     tickPlay(); kick();
-    if (playing && !paused) { wake(true); checkAlive(); if (wasAway) $('fixSnd').hidden = false; }
+    if (playing && !paused) checkAlive();   // „No sound?“ sa ukáže len vtedy, keď kontrola naznačí problém
   });
   $('fixSnd').addEventListener('click', () => {
     $('fixSnd').hidden = true;
+    if (starting) return;
     if (!playing) { startSession(); return; }
     if (!needRebuild) markInterrupted();
     rebuildAndResume();
@@ -1469,12 +1681,12 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   function field(label, val, on, step) {
     const w = document.createElement('label'); w.className = 'fld'; w.textContent = label;
     const i = document.createElement('input'); i.type = 'text'; i.inputMode = 'decimal'; i.value = String(val);
-    i.addEventListener('input', () => { on(num(i.value)); refresh(false); }); w.appendChild(i); return w;
+    i.addEventListener('input', () => { on(num(i.value)); refresh(false); unsaved(); }); w.appendChild(i); return w;
   }
   function renderOut() {
     const m = $('bout'); m.innerHTML = '';
     [['hp', 'Two tones · with headphones'], ['spk', 'One tone · without headphones']].forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.innerHTML = '<span class="ci">' + ICO[k] + '</span>'; c.appendChild(document.createTextNode(t)); c.setAttribute('aria-pressed', String((draft.out || 'hp') === k));
-      c.addEventListener('click', () => { draft.out = k; renderOut(); renderSegs(); }); m.appendChild(c); });
+      c.addEventListener('click', () => { draft.out = k; renderOut(); renderSegs(); unsaved(); }); m.appendChild(c); });
     const n = document.createElement('p'); n.className = 'fine'; n.style.textAlign = 'left'; n.style.width = '100%';
     n.textContent = draft.out === 'spk' ? 'One tone in both ears. Pulse 0 = a pure tone; for example 4 = a gentle pulse 4 times per second.' : 'Each ear gets a different tone and the difference creates the pulse. You need headphones.';
     m.appendChild(n);
@@ -1486,7 +1698,7 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const d = document.createElement('div'); d.className = 'seg';
       const hd = document.createElement('div'); hd.className = 'hd'; hd.innerHTML = '<b></b><span class="bd"></span>'; hd.querySelector('b').textContent = 'Section ' + (i + 1);
       const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove section ' + (i + 1));
-      x.addEventListener('click', () => { draft.segs.splice(i, 1); if (draft.segs[0]) draft.segs[0].glide = 0; renderSegs(); refresh(); });
+      x.addEventListener('click', () => { draft.segs.splice(i, 1); if (draft.segs[0]) draft.segs[0].glide = 0; renderSegs(); refresh(); unsaved(); });
       if (draft.segs.length > 1) hd.appendChild(x);
       d.appendChild(hd);
       const g = document.createElement('div'); g.className = 'gl';
@@ -1507,35 +1719,46 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const err = check(draft); $('berr').textContent = err;
     const svg = $('graph'), tot = draft.segs.reduce((a, s) => a + (s.min > 0 ? s.min : 0), 0);
     if (err || !tot) { svg.innerHTML = ''; $('bsum').textContent = ''; return; }
-    const kf = keyframes({ segs: draft.segs }, 0), T = tot * 60, bs = kf.map(k => Math.abs(k.R - k.L)), mx = Math.max(4, ...bs) * 1.15;
-    const pts = kf.map(k => [k.t / T * 320, 112 - Math.abs(k.R - k.L) / mx * 100]); pts.push([320, pts[pts.length - 1][1]]);
+    const kf = keyframes({ segs: draft.segs }, 0), T = tot * 60, bs = kf.map(k => Math.abs(k.R - k.L)), mx = Math.max(4, ...bs) * 1.3;   // rezerva hore aj dole, rovná čiara nesedí na okraji
+    const pts = kf.map(k => [k.t / T * 320, 106 - Math.abs(k.R - k.L) / mx * 92]); pts.push([320, pts[pts.length - 1][1]]);
     const line = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-    let bands = ''; [[4, 'Delta'], [8, 'Theta'], [13, 'Alpha'], [30, 'Beta']].forEach(([v]) => { if (v < mx) { const y = (112 - v / mx * 100).toFixed(1); bands += '<line x1="0" x2="320" y1="' + y + '" y2="' + y + '" stroke="#ECE3F0" stroke-dasharray="3 4"/>'; } });
+    let bands = ''; [[4, 'Delta'], [8, 'Theta'], [13, 'Alpha'], [30, 'Beta']].forEach(([v]) => { if (v < mx) { const y = (106 - v / mx * 92).toFixed(1); bands += '<line x1="0" x2="320" y1="' + y + '" y2="' + y + '" stroke="#ECE3F0" stroke-dasharray="3 4"/>'; } });
     svg.innerHTML = '<defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" x2="320" y1="0" y2="0"><stop offset="0" stop-color="#9DB4E0"/><stop offset=".5" stop-color="#B79CD6"/><stop offset="1" stop-color="#F0A97A"/></linearGradient></defs>' + bands +
-      '<polygon points="0,112 ' + line + ' 320,112" fill="url(#gg)" opacity=".18"/><polyline points="' + line + '" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
-    $('bsum').textContent = 'Total ' + fmt(tot) + ' min · pulse ' + draft.segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz.';
+      '<polygon points="0,106 ' + line + ' 320,106" fill="url(#gg)" opacity=".18"/><polyline points="' + line + '" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+    $('bsum').textContent = nbsp('Total ' + fmt(tot) + ' min · pulse ' + draft.segs.map(s => fmt(Math.abs(s.R - s.L))).join(' → ') + ' Hz.');
   }
   function renderBreath() {
     const bb = $('bbreath'); bb.innerHTML = '';
     [['free', 'Free breathing']].concat(ORDER.map(id => [id, SESSIONS[id].name])).forEach(([k, t]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', String(draft.breath === k));
-      c.addEventListener('click', () => { draft.breath = k; renderBreath(); }); bb.appendChild(c); });
+      c.addEventListener('click', () => { draft.breath = k; renderBreath(); unsaved(); }); bb.appendChild(c); });
   }
   function openBuild(P, id) {
     draft = JSON.parse(JSON.stringify(P || DEF())); editId = id || null;
+    if (!editId) { delete st.min.p_draft; delete st.lv.p_draft; }   // nový koncept nepreberá dĺžku ani zvuky z predošlého
     $('bname').value = draft.name || ''; $('bsave').textContent = editId ? 'Save changes' : 'Save to My programs';
     const od = $('bdel'); if (od) od.remove(); if (editId) addDel();
     renderOut(); renderSegs(); renderBreath(); show('build');
   }
   function addDel() {
     if ($('bdel')) return;
-    const d = document.createElement('button'); d.type = 'button'; d.className = 'linkbtn'; d.id = 'bdel'; d.textContent = 'Delete program'; d.style.color = '#B4584A';
-    d.addEventListener('click', () => { st.progs = st.progs.filter(p => p.id !== editId); save(); renderSaved(); d.remove(); show('s-progs'); });
-    $('bsave').after(d);
+    const w = document.createElement('div'); w.id = 'bdel';
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'linkbtn'; d.textContent = 'Delete program'; d.style.color = '#B4584A';
+    const ask = document.createElement('div'); ask.className = 'bdelask'; ask.hidden = true; ask.setAttribute('role', 'alertdialog'); ask.setAttribute('aria-label', 'Delete this program?');
+    ask.innerHTML = '<p>Delete this program? This can\'t be undone.</p><div><button type="button" class="linkbtn" data-a="yes" style="color:#B4584A">Yes, delete</button><button type="button" class="linkbtn" data-a="no">Cancel</button></div>';
+    d.addEventListener('click', () => { d.hidden = true; ask.hidden = false; ask.querySelector('[data-a="no"]').focus(); });
+    ask.querySelector('[data-a="no"]').addEventListener('click', () => { ask.hidden = true; d.hidden = false; d.focus(); });
+    ask.querySelector('[data-a="yes"]').addEventListener('click', () => {
+      const pid = 'p_' + editId; st.progs = st.progs.filter(p => p.id !== editId);
+      st.favs = st.favs.filter(f => f.id !== pid); delete st.min[pid]; delete st.lv[pid];
+      save(); renderSaved(); renderFavs(); syncHearts(); w.remove(); show('s-progs');
+    });
+    w.appendChild(d); w.appendChild(ask);
+    $('bsave').after(w);
   }
   function renderSaved() { ['saved', 'pSaved'].forEach(bid => renderSavedIn($(bid), bid === 'pSaved' ? 'profile' : 's-progs')); renderProfile(); }
   function renderSavedIn(box, from) {
     box.innerHTML = '';
-    st.progs.forEach(P => {
+    st.progs.forEach(P => { try {
       const S = progToS(P, P.id), r = document.createElement('div'); r.className = 'srow';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
       b.innerHTML = '<span class="n">My program</span><span class="p"></span><span class="b"></span><span class="m"></span>';
@@ -1544,18 +1767,19 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const e = document.createElement('button'); e.type = 'button'; e.className = 'del'; e.textContent = 'Edit';
       e.addEventListener('click', () => openBuild(P, P.id));
       r.appendChild(wrapFav(b, S)); r.appendChild(e); box.appendChild(r);
-    });
+    } catch (err) { console.warn(err); } });
   }
   $('goBuild').addEventListener('click', () => openBuild());
   $('backBuild').addEventListener('click', () => { renderSaved(); show('s-progs', true); });
-  $('addSeg').addEventListener('click', () => { const l = draft.segs[draft.segs.length - 1] || { L: 200, R: 206 }; draft.segs.push({ L: l.L, R: l.R, min: 5, glide: draft.segs.length ? 60 : 0 }); renderSegs(); });
-  $('bname').addEventListener('input', () => { draft.name = $('bname').value.trim(); });
+  $('addSeg').addEventListener('click', () => { const l = draft.segs[draft.segs.length - 1] || { L: 200, R: 206 }; draft.segs.push({ L: l.L, R: l.R, min: 5, glide: draft.segs.length ? 60 : 0 }); renderSegs(); unsaved(); });
+  function unsaved() { if ($('bsave').textContent === 'Saved ✓') $('bsave').textContent = editId ? 'Save changes' : 'Save to My programs'; }
+  $('bname').addEventListener('input', () => { draft.name = $('bname').value.trim(); unsaved(); });
   $('bsave').addEventListener('click', () => {
     const err = check(draft); if (err) { $('berr').textContent = err; return; }
     draft.name = $('bname').value.trim() || 'My program ' + (st.progs.length + 1);
-    if (editId) { const i = st.progs.findIndex(p => p.id === editId); if (i >= 0) st.progs[i] = Object.assign({}, draft, { id: editId }); }
+    if (editId) { const i = st.progs.findIndex(p => p.id === editId); if (i >= 0) st.progs[i] = Object.assign({}, draft, { id: editId }); delete st.min['p_' + editId]; }   // nová dĺžka programu platí hneď
     else { editId = 'u' + Date.now().toString(36); st.progs.push(Object.assign({}, draft, { id: editId })); }
-    save(); renderSaved(); $('bname').value = draft.name; $('bsave').textContent = 'Saved ✓'; addDel();
+    save(); renderSaved(); renderFavs(); $('bname').value = draft.name; $('bsave').textContent = 'Saved ✓'; addDel();
   });
   $('bstart').addEventListener('click', () => {
     const err = check(draft); if (err) { $('berr').textContent = err; return; }
@@ -1590,21 +1814,22 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   $('codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') redeem(); });
 
   // ---------- frekvencie (tón + vlnenie, voľné dýchanie)
-  const NOTE = 'A gentle pulse and a calm tone. Give yourself this time, just for you.';
+  const SCI = ['ok', 'A meta-analysis (Garcia-Argibay et al., 2019) found a medium effect of binaural beats on attention and memory, depending on frequency, length and timing.'];
+  const toneWhy = hz => ['tr', 'The tone (' + hz + '\u00a0Hz) comes from sound-healing tradition; its specific effect hasn\'t been studied.'];
   const FREQS = [
     { id: 'f396', name: 'Stress relief', hz: 396, beat: [10, 8], min: 15, lv: { chimes: 15 }, sub: 'Alpha', blurb: 'You have a hundred things on your mind and can\'t switch off.',
-      desc: 'Fear, guilt, the stress you carry inside. Shoulders up, a tight stomach. This warm tone may help you let go of tension so you feel some relief. Listen at a comfortable volume, not at full blast. If you\'d like a background sound, chimes work beautifully.' },
+      desc: 'Fear, guilt, the stress you carry inside. Shoulders up, a tight stomach. This warm tone may help you let go of tension so you feel some relief. If you\'d like a background sound, chimes work beautifully.' },
     { id: 'f285', name: 'Sleep', hz: 285, beat: [6, 3], min: 15, lv: { birds: 0, chimes: 0 }, sub: 'Theta → Delta', blurb: 'You\'re lying in bed, it\'s midnight and your mind won\'t stop.',
       desc: 'A deep, soft tone for the evening. The pulse slowly falls to a rhythm associated with sleep. It may help your body slow down, let go of the day\'s tension and fall asleep more easily. Listen quietly, ideally in bed with dimmed lights. It works best in silence, without background sounds.' },
     { id: 'f528', name: 'Morning energy', hz: 528, beat: [12, 16], min: 15, lv: { birds: 22, chimes: 0 }, sub: 'Alpha → Beta', blurb: 'The alarm goes off and you don\'t know where to find the strength to get up.',
-      desc: 'A bright, fresh tone for the morning. The pulse gradually speeds up from calm to alert. It may help you wake up gently, lift your mood and start the day with a clear head. Listen at a comfortable volume, not at full blast. If you\'d like a background sound, birdsong works beautifully.' },
-    { id: 'f440', name: 'Focus', hz: 440, beat: [12, 14], min: 15, lv: { birds: 0, chimes: 0 }, sub: 'Beta', blurb: 'You sit down to work and two minutes later you\'re scrolling your phone.',
-      desc: 'A clean tone for work and study. The pulse is associated with an alert, focused mind. It may help you filter out distractions and keep your attention on one thing. Listen at a comfortable volume, not at full blast. It works best without background sounds.' },
+      desc: 'A bright, fresh tone for the morning. The pulse gradually speeds up from calm to alert. It may help you wake up gently, lift your mood and start the day with a clear head. If you\'d like a background sound, birdsong works beautifully.' },
+    { id: 'f440', name: 'Focus', hz: 440, beat: [12, 14], min: 15, lv: { birds: 0, chimes: 0 }, sub: 'Alpha → Beta', blurb: 'You sit down to work and two minutes later you\'re scrolling your phone.',
+      desc: 'A clean tone for work and study. The pulse is associated with an alert, focused mind. It may help you filter out distractions and keep your attention on one thing. It works best without background sounds.' },
     { id: 'f432', name: 'Calm during the day', hz: 432, beat: [10, 10], min: 15, lv: { birds: 20 }, sub: 'Alpha', blurb: 'You\'re cooking, tidying or reading and want it to feel pleasant.',
-      desc: 'A harmonious tone that can play any time of day. It may help your body relax while your head stays clear. Listen at a comfortable volume, not at full blast. If you\'d like a background sound, birdsong works beautifully.' },
+      desc: 'A harmonious tone that can play any time of day. It may help your body relax while your head stays clear. If you\'d like a background sound, birdsong works beautifully.' },
     { id: 'f852', name: 'Inner peace', hz: 852, beat: [8, 6], min: 15, lv: { chimes: 18 }, sub: 'Alpha → Theta', blurb: 'You want to quiet down and hear what your inner self is saying.',
       desc: 'A high, gentle tone for meditation and stillness. It suits moments when you\'re looking for an answer within, not around you. It may help quiet the noise in your head. It\'s a higher tone, so listen quietly. If you\'d like a background sound, chimes work beautifully.' }
-  ].map(f => Object.assign({}, FREE, f, { purpose: f.hz + ' Hz', fl: f.hz, why: [['own', 'Tone ' + f.hz + ' Hz. ' + NOTE]] }));
+  ].map(f => Object.assign({}, FREE, f, { purpose: f.hz + ' Hz', fl: f.hz, why: [SCI, toneWhy(f.hz)] }));
   const fbox = $('freqs');
   FREQS.forEach(S => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
@@ -1633,7 +1858,6 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   { const n = new Date(), doy = Math.floor((n - new Date(n.getFullYear(), 0, 0)) / 864e5); $('thought').textContent = THOUGHTS[doy % THOUGHTS.length]; }
   markToday(); renderWeek();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) markToday(); });
-  $('toEdit').addEventListener('click', e => { e.preventDefault(); $('h-edit').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('backExplore').addEventListener('click', () => show('home'));
   document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(b.dataset.back, true)));
   document.querySelectorAll('.mi[data-go]').forEach(b => b.addEventListener('click', () => { if (b.dataset.go === 'quiz') { qi = 0; qa = {}; quizFrom = 'explore'; renderQuiz(); } show(b.dataset.go); }));
@@ -1681,18 +1905,19 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       while (sec + sumDur(B0.core[k % B0.core.length]) <= bm * 60 || k === 0) { const c = B0.core[k % B0.core.length]; pre.push(c); sec += sumDur(c); k++; }
       B0.outro.forEach(c => pre.push(c));
       B = { name: B0.name, intro: pre, core: FREE.core, outro: [], rhythm: B0.rhythm,
-        how: 'For the first ' + bm + ' min you\'re guided by the "' + B0.name + '" breathing exercise (' + B0.rhythm + '). After that you breathe freely and just listen.' };
+        how: 'For the first ' + bm + ' min you\'re guided by the \u201c' + B0.name + '\u201d breathing exercise (' + B0.rhythm + '). After that you breathe freely and just listen.' };
     }
     if (qa.when === 'bed') lv.birds = 0;
+    const qid = 'q_' + [qa.mood, qa.when, T, qa.out === 'spk' ? 'spk' : 'hp', B0 ? 'b' + (+qa.brMin || 3) : 'nb'].join('_');   // každá kombinácia odpovedí má vlastnú dĺžku aj srdiečko
     const names = { stress: 'Release', anx: 'Safe harbour', sleep: 'Deep sleep', sad: 'Light within', think: 'Quiet mind', tired: 'New breath', focus: 'Clear head', med: 'Inner stillness' };
-    if (T === 0) return { id: 'q_' + qa.mood + '_' + qa.when + '_inf', name: names[qa.mood], purpose: '∞', min: 0, fl: c, beat: [b0, b1], lv: lv,
-      blurb: c + ' Hz · pulse ' + fmt(b0) + ' → ' + fmt(b1) + ' Hz · no limit' + (B === FREE ? ' · listening only' : ' · ' + (+qa.brMin || 3) + ' min breathing "' + B.name + '"'),
+    if (T === 0) return { id: qid, out: qa.out === 'spk' ? 'spk' : 'hp', name: names[qa.mood], purpose: '∞', min: 0, fl: c, beat: [b0, b1], lv: lv,
+      blurb: c + ' Hz · pulse ' + fmt(b0) + ' → ' + fmt(b1) + ' Hz · no limit' + (B === FREE ? ' · listening only' : ' · starts with ' + (+qa.brMin || 3) + ' min of guided breathing (' + B.name + ')'),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
-      why: [['own', 'Based on your answers: "' + M[2] + '" · ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tone ' + c + ' Hz. ' + NOTE]] };
-    return { id: 'q_' + qa.mood + '_' + qa.when, name: names[qa.mood], purpose: T + ' min', min: T, fl: c, beat: [b0, segs[segs.length - 1].R - c], lv: lv, segs: segs,
-      blurb: c + ' Hz · pulse ' + segs.map(s => fmt(s.R - s.L)).join(' → ') + ' Hz' + (B === FREE ? ' · listening only' : ' · ' + Math.min(+qa.brMin || 3, Math.max(1, T - 1)) + ' min breathing "' + B.name + '"'),
+      why: [['own', 'Based on your answers: "' + M[2] + '" · ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], SCI, toneWhy(c)] };
+    return { id: qid, out: qa.out === 'spk' ? 'spk' : 'hp', name: names[qa.mood], purpose: T + ' min', min: T, fl: c, beat: [b0, segs[segs.length - 1].R - c], lv: lv, segs: segs,
+      blurb: c + ' Hz · pulse ' + segs.map(s => fmt(s.R - s.L)).join(' → ') + ' Hz' + (B === FREE ? ' · listening only' : ' · starts with ' + Math.min(+qa.brMin || 3, Math.max(1, T - 1)) + ' min of guided breathing (' + B.name + ')'),
       intro: B.intro, core: B.core, outro: B.outro, rhythm: B.rhythm, how: B.how,
-      why: [['own', 'Based on your answers: "' + M[2] + '" · ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], ['own', 'Tone ' + c + ' Hz. ' + NOTE]] };
+      why: [['own', 'Based on your answers: "' + M[2] + '" · ' + WHEN.find(w => w[0] === qa.when)[2].toLowerCase() + '.'], SCI, toneWhy(c)] };
   }
   function renderQuiz() {
     const done = qi >= Q.length;
@@ -1720,14 +1945,14 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
       const S = profile(); $('qNum').textContent = 'Done'; $('qTitle').textContent = 'Your frequency is ready'; $('qLead').textContent = '';
       $('qRes').innerHTML = '<div class="halo" aria-hidden="true"><i class="aura"></i><img src="img/figure.png" alt=""></div><h2></h2><div class="hz"></div><p class="lead"></p>';
       $('qRes').querySelector('h2').textContent = S.name; $('qRes').querySelector('.hz').textContent = S.fl + ' Hz · ' + lenLabel(S.min);
-      $('qRes').querySelector('p').textContent = S.blurb.replace(S.fl + ' Hz · ', '').replace(/^./, x => x.toUpperCase()) + '.';
+      $('qRes').querySelector('p').textContent = nbsp(cap(S.blurb.replace(S.fl + ' Hz · ', '')));
       const qh = heart(S); qh.classList.add('qfav'); qh.style.position = 'static'; $('qRes').appendChild(qh);
       $('qNext').textContent = 'Start'; $('qNext').disabled = false;
     }
   }
   $('goQuiz').addEventListener('click', () => { qi = 0; qa = {}; quizFrom = 'home'; renderQuiz(); show('quiz'); });
   $('qBack').addEventListener('click', () => { if (qi > 0) { qi--; renderQuiz(); } else show(quizFrom, true); });
-  $('qNext').addEventListener('click', () => { if (qi < Q.length) { qi++; renderQuiz(); window.scrollTo(0, 0); } else { st.spk = qa.out === 'spk'; save(); openSession(null, profile(), quizFrom); } });
+  $('qNext').addEventListener('click', () => { if (qi < Q.length) { qi++; renderQuiz(); window.scrollTo(0, 0); } else openSession(null, profile(), quizFrom); });
 
   // ---------- obľúbené
   if (!Array.isArray(st.favs)) st.favs = [];
@@ -1737,20 +1962,20 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     if (!cur) return;
     toggleFav(cur);
   });
-  function renderFavs() { ['favs', 'pFavs'].forEach(bid => renderFavsIn($(bid), bid === 'pFavs' ? 'profile' : 's-favs')); renderProfile(); }
-  const liveOf = S => (S && (SESSIONS[S.id] || FREQS.find(f => f.id === S.id))) || S;
+  function renderFavs() { ['favs', 'pFavs'].forEach(bid => renderFavsIn($(bid), bid === 'pFavs' ? 'profile' : 's-favs')); $('favEmpty').hidden = !!(st.favs || []).length; renderProfile(); }
+  const liveOf = S => { if (!S) return S; const P = /^p_/.test(S.id) && st.progs.find(p => 'p_' + p.id === S.id); return SESSIONS[S.id] || FREQS.find(f => f.id === S.id) || (P ? progToS(P, P.id) : S); };
   function renderFavsIn(box, from) {
     box.innerHTML = '';
-    st.favs.forEach(S0 => { const S = liveOf(S0);
+    st.favs.forEach(S0 => { try { const S = liveOf(S0);
       const r = document.createElement('div'); r.className = 'srow';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sess';
       b.innerHTML = '<span class="n">♥ Favourites</span><span class="p"></span><span class="b"></span><span class="m"></span>';
-      b.querySelector('.p').textContent = S.name; b.querySelector('.b').textContent = S.blurb || S.purpose || ''; b.querySelector('.m').textContent = lenLabel(minOf(S));
+      b.querySelector('.p').textContent = S.name || 'My program'; b.querySelector('.b').textContent = S.blurb || S.purpose || ''; b.querySelector('.m').textContent = lenLabel(minOf(S));
       b.addEventListener('click', () => openSession(null, S, from));
       const d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = 'Remove'; d.style.fontSize = '11px';
       d.addEventListener('click', () => { st.favs = st.favs.filter(f => f.id !== S.id); save(); renderFavs(); syncHearts(); });
       r.appendChild(b); r.appendChild(d); box.appendChild(r);
-    });
+    } catch (err) { console.warn(err); } });
   }
   // srdiečka a profil
   function favOn(S) { return (st.favs || []).some(f => f.id === S.id); }
@@ -1768,8 +1993,8 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const n = (st.name || '').trim(); $('pHello').textContent = n ? 'Hi, ' + n : 'My profile';
     const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7)); let w = 0;
     for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); if (st.days && st.days[dkey(d)]) w++; }
-    const nAll = Object.keys(st.days || {}).length; $('stWeek').textContent = w; $('stAll').textContent = nAll; $('stProgs').textContent = st.progs.length; $('stWeekL').textContent = (w === 1 ? 'day' : 'days') + ' in the app this week'; $('stAllL').textContent = (nAll === 1 ? 'day' : 'days') + ' in the app in total'; $('stProgsL').textContent = st.progs.length === 1 ? 'my program' : 'my programs';
-    $('pSavedEmpty').hidden = !!st.progs.length; $('pFavEmpty').hidden = !!(st.favs || []).length;
+    const nAll = Object.keys(st.days || {}).length; $('stAllBox').hidden = nAll <= w; $('stWeek').textContent = w; $('stAll').textContent = nAll; $('stProgs').textContent = st.progs.length; $('stWeekL').textContent = (w === 1 ? 'day' : 'days') + ' this week'; $('stAllL').textContent = (nAll === 1 ? 'day' : 'days') + ' in total'; $('stProgsL').textContent = st.progs.length === 1 ? 'program' : 'programs';
+    $('pSaved').hidden = !st.progs.length; $('pFavEmpty').hidden = !!(st.favs || []).length;
     if ($('profCount')) $('profCount').textContent = st.progs.length || (st.favs || []).length ? st.progs.length + (st.progs.length === 1 ? ' program · ' : ' programs · ') + (st.favs || []).length + ((st.favs || []).length === 1 ? ' favourite' : ' favourites') : 'Your frequencies and favourites in one place.';
   }
   var profReady = true;
@@ -1778,6 +2003,8 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   $('backProfile').addEventListener('click', () => show(profFrom, true));
   $('pName').addEventListener('input', () => { st.name = $('pName').value.trim(); save(); renderProfile(); });
   $('pBuild').addEventListener('click', () => show('s-progs'));
+  document.querySelectorAll('[data-browse]').forEach(b => b.addEventListener('click', () => show('s-freqs')));
+  document.querySelectorAll('.toProgs').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show('s-progs'); }));
   document.querySelectorAll('[data-go2]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.go2); }));
   renderSaved(); syncHearts();
   renderFavs();
@@ -1785,9 +2012,25 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     $('goInstall').hidden = sa; $('goInstall').addEventListener('click', () => show('install')); }
   if (st.paid) document.body.classList.add('paid');
 
+  // ---------- dialógy: zameranie, aria-modal; appka za dialógom je neaktívna (inert)
+  const MAIN = document.querySelector('main'), MODALS = ['fb', 'ah', 'eg'], lastFocus = {};
+  function modal(el, on) {
+    if (on && el.hidden) { lastFocus[el.id] = document.activeElement; el.hidden = false; const c = [...el.children].find(x => !x.hidden); if (c) try { c.focus({ preventScroll: true }); } catch (e) {} }
+    else if (!on && !el.hidden) { el.hidden = true; const f = lastFocus[el.id]; if (f && f.isConnected && f.focus) try { f.focus({ preventScroll: true }); } catch (e) {} }
+    const any = MODALS.some(id => !$(id).hidden);
+    MAIN.inert = any; if (any) MAIN.setAttribute('aria-hidden', 'true'); else MAIN.removeAttribute('aria-hidden');
+  }
+  document.addEventListener('keydown', e => {
+    const m = MODALS.map($).find(x => !x.hidden); if (!m) return;
+    if (e.key === 'Escape' && m.id !== 'eg') { modal(m, false); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...m.querySelectorAll('button,input,textarea,a[href]')].filter(x => !x.disabled && x.offsetParent !== null); if (!f.length) return;
+    const a = f[0], z = f[f.length - 1], ae = document.activeElement;
+    if (e.shiftKey && (ae === a || !m.contains(ae))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (ae === z || !m.contains(ae))) { e.preventDefault(); a.focus(); }
+  });
   // krátke privítanie: samo zmizne, ťuknutím sa preskočí
   { const sp = $('splash'); let gone = false;
-    if (!st.email) $('eg').hidden = false;
+    if (!st.email) modal($('eg'), true);
     const hide = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 1700); };
     sp.addEventListener('click', hide); setTimeout(hide, 3000); }
 
@@ -1795,21 +2038,29 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
   // ---------- odosielanie do Google formulára (e-mail + spätná väzba); kým nie je nastavený, čaká to v zariadení
   const FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSfDlHhsxo60iKKhRuJzjUxXfKiqpM-5eeuBiW_ajP2ZbAPrcA/formResponse', f: { email: 'entry.567268326', consent: 'entry.1392480106', type: 'entry.438909838', rating: '', good: 'entry.2031701057', bad: 'entry.851682267', more: 'entry.440959338' } };
   const formReady = () => !!(FORM.url && FORM.f.email);
+  // no-cors nevie potvrdiť doručenie; položka sa zmaže až po odoslaní, pri chybe siete sa skúsi znova
   async function sendForm(d) {
     if (!formReady()) throw new Error('form');
-    const b = new URLSearchParams(); Object.keys(d).forEach(k => FORM.f[k] && b.append(FORM.f[k], d[k] || ''));
-    await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: b });
+    const b = new URLSearchParams(); Object.keys(d).forEach(k => FORM.f[k] && b.append(FORM.f[k], k === 'type' && IS_TEST ? 'TEST ' + (d[k] || '') : (d[k] || '')));
+    await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: b, keepalive: true });
   }
-  function queue(d) { st.outbox = (st.outbox || []).concat([d]).slice(-20); save(); flush(); }
-  let flushing = false;
+  let qn = 0;
+  function queue(d) { d = Object.assign({ qid: Date.now().toString(36) + '-' + (qn++) }, d); st.outbox = (Array.isArray(st.outbox) ? st.outbox : []).concat([d]).slice(-20); save(); flush(); }
+  let flushing = false, retryT = 0, retryN = 0;
+  const sent = new Set();   // ochrana proti dvojitému odoslaniu tej istej položky
   async function flush() {
-    if (flushing || !formReady() || !(st.outbox || []).length || !navigator.onLine) return;
-    flushing = true;
-    const batch = st.outbox.slice(); st.outbox = []; save();
-    const left = [];
-    for (const d of batch) { try { await sendForm(d); } catch (e) { left.push(d); } }
-    st.outbox = left.concat(st.outbox || []); save(); flushing = false;
-    if (left.length === 0 && (st.outbox || []).length) flush();
+    if (!Array.isArray(st.outbox)) st.outbox = [];
+    if (flushing || !formReady() || !st.outbox.length || !navigator.onLine) return;
+    flushing = true; clearTimeout(retryT);
+    let failed = false;
+    try {
+      while (st.outbox.length) {
+        const d = st.outbox[0], id = d.qid || JSON.stringify(d);
+        if (!sent.has(id)) { try { await sendForm(d); sent.add(id); } catch (e) { failed = true; break; } }
+        st.outbox = st.outbox.filter(x => x !== d); save();
+      }
+    } finally { flushing = false; }
+    if (failed) { retryN = Math.min(retryN + 1, 6); retryT = setTimeout(flush, 5000 * Math.pow(2, retryN - 1)); } else retryN = 0;
   }
   addEventListener('online', flush); setTimeout(flush, 4000);
 
@@ -1819,33 +2070,35 @@ function makeLoopBuf(ctx, ab, secs) {   // plynulá slučka prelínaná do zači
     const upd = () => { go.disabled = !(ok() && t.checked); err.textContent = ''; };
     [m, t, n].forEach(x => x.addEventListener('input', upd)); t.addEventListener('change', upd);
     m.addEventListener('blur', () => { if (m.value.trim() && !ok()) err.textContent = 'Please check your email address.'; });
+    m.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); upd(); if (!go.disabled) go.click(); else if (!ok()) err.textContent = 'Please check your email address.'; else err.textContent = 'Please agree to the terms of use to continue.'; });
     const peek = id => e => { e.preventDefault(); const src = id === 'terms' ? $('terms').querySelector('.card.learn') : $(id); if (!src) return; const old = $('eg').querySelector('.egpeek'); if (old) old.remove(); const box = document.createElement('div'); box.className = 'card egpeek'; box.innerHTML = src.innerHTML; const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = 'Close'; x.addEventListener('click', () => box.remove()); box.appendChild(x); go.after(box); box.scrollIntoView({ block: 'nearest' }); };
     $('egT').addEventListener('click', peek('terms')); $('egP').addEventListener('click', peek('privacy'));
     go.addEventListener('click', () => {
       if (!(ok() && t.checked)) return;
       st.email = m.value.trim(); st.news = n.checked ? 1 : 0; save();
       queue({ email: st.email, consent: 'terms: yes; news: ' + (n.checked ? 'yes' : 'no') + '; ' + new Date().toISOString(), type: 'signup' });
-      $('eg').hidden = true;
+      modal($('eg'), false);
       let sa = false; try { sa = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) {}
       const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (ios && !sa) setTimeout(() => { $('ah').hidden = false; }, 600);
+      if (ios && !sa) setTimeout(() => modal($('ah'), true), 600);
     });
-    $('ahGo').addEventListener('click', () => { $('ah').hidden = true; show('install'); });
-    $('ahNo').addEventListener('click', () => { $('ah').hidden = true; });
+    $('ahGo').addEventListener('click', () => { modal($('ah'), false); show('install'); });
+    $('ahNo').addEventListener('click', () => modal($('ah'), false));
   }
   // ---------- spätná väzba: po 3. spustení sa raz jemne opýtame, inak cez odkaz 💬
   { let stars = 0;
-    const fb = $('fb'), open = () => { fb.querySelector('.fbc').hidden = false; $('fbThx').hidden = true; fb.hidden = false; }, close = () => { fb.hidden = true; };
-    window.__askFeedback = () => { if (!st.fbAsked && (st.uses || 0) >= 3 && !playing) { st.fbAsked = 1; save(); setTimeout(open, 900); } };
-    $('fbStars').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; $('fbStars').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.v <= stars)); }));
+    const fb = $('fb'), open = () => { fb.querySelector('.fbc').hidden = false; $('fbThx').hidden = true; modal(fb, true); }, close = () => modal(fb, false);
+    const canAsk = () => !st.fbAsked && (st.uses || 0) >= 3 && !playing && !paused && !starting && $('eg').hidden && $('ah').hidden;
+    window.__askFeedback = () => { if (canAsk()) setTimeout(() => { if (canAsk()) { st.fbAsked = 1; save(); open(); } }, 900); };   // nevyskočí nad práve spustenou reláciou
+    $('fbStars').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; $('fbStars').querySelectorAll('button').forEach(x => { x.classList.toggle('on', +x.dataset.v <= stars); x.setAttribute('aria-pressed', String(+x.dataset.v === stars)); }); }));
     $('fbNo').addEventListener('click', close); $('fbX').addEventListener('click', close);
     fb.addEventListener('click', e => { if (e.target === fb) close(); });
     $('fbSend').addEventListener('click', async () => {
       if (!stars && !$('fbGood').value.trim() && !$('fbBad').value.trim() && !$('fbMore').value.trim()) { close(); return; }
       queue({ email: st.email || '', type: stars ? 'review ' + stars + '/5 ★' : 'review', rating: stars ? String(stars) : '', good: $('fbGood').value.trim(), bad: $('fbBad').value.trim(), more: $('fbMore').value.trim() });
       st.fbAsked = 1; save();
-      ['fbGood', 'fbBad', 'fbMore'].forEach(id => $(id).value = ''); stars = 0; $('fbStars').querySelectorAll('button').forEach(x => x.classList.remove('on'));
-      fb.querySelector('.fbc').hidden = true; $('fbThx').hidden = false;
+      ['fbGood', 'fbBad', 'fbMore'].forEach(id => $(id).value = ''); stars = 0; $('fbStars').querySelectorAll('button').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      fb.querySelector('.fbc').hidden = true; $('fbThx').hidden = false; try { $('fbThx').focus({ preventScroll: true }); } catch (e) {}
     });
     ['feedHome', 'feedProf'].forEach(id => $(id) && $(id).addEventListener('click', e => { e.preventDefault(); open(); }));
   }
