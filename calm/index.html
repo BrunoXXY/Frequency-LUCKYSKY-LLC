@@ -40,6 +40,8 @@ h1 span{color:var(--gold);display:none} h1 em{font-style:italic;font-weight:400;
   box-shadow:0 8px 30px rgba(0,0,0,.25);transition:opacity .4s;-webkit-tap-highlight-color:transparent}
 .vplay svg{width:34px;height:34px;fill:var(--gold-deep);margin-left:4px}
 .vwrap.on .vplay{opacity:0;pointer-events:none}
+.vwrap.load .vplay{opacity:1;pointer-events:none;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(.92)}}
 .meta{margin-top:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 html{scroll-behavior:smooth}
 .more{display:block;margin-top:6px;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
@@ -72,7 +74,7 @@ footer{margin-top:40px;font-size:11px;color:#A59DAD}
   <p class="lead">Thank you for being here 🤍 Press play and follow the light for as long as you like.</p>
 
   <div class="vwrap" id="vwrap">
-    <video id="vid" src="breathing-4-6-5min.mp4" poster="poster.jpg" playsinline webkit-playsinline preload="metadata"></video>
+    <video id="vid" src="breathing-4-6-5min.mp4" poster="poster.jpg" playsinline webkit-playsinline preload="auto"></video>
     <button class="vplay" id="vbtn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button>
   </div>
   <div class="meta" id="time">5:00 · sound on 🔈</div>
@@ -107,12 +109,18 @@ footer{margin-top:40px;font-size:11px;color:#A59DAD}
   fit(); window.addEventListener('resize',fit); window.addEventListener('orientationchange',function(){setTimeout(fit,300)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
-  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
-  b.addEventListener('click',play);
-  v.addEventListener('click',function(){v.paused?play():v.pause();});
-  v.addEventListener('play',function(){w.classList.add('on')});
-  v.addEventListener('pause',function(){w.classList.remove('on')});
-  v.addEventListener('ended',function(){w.classList.remove('on')});
+  // one tap = play; while it loads the button stays visible (pulsing) and extra taps are ignored
+  var asked=0;
+  function play(){asked=Date.now();w.classList.add('load');var p=v.play();if(p&&p.catch)p.catch(function(){w.classList.remove('load');});}
+  b.addEventListener('click',function(e){e.preventDefault();play();});
+  v.addEventListener('click',function(){
+    if(w.classList.contains('load')||Date.now()-asked<1200)return;
+    if(v.paused)play();else v.pause();
+  });
+  v.addEventListener('playing',function(){w.classList.remove('load');w.classList.add('on');});
+  v.addEventListener('waiting',function(){if(!v.paused)w.classList.add('load');});
+  v.addEventListener('pause',function(){w.classList.remove('on');w.classList.remove('load');});
+  v.addEventListener('ended',function(){w.classList.remove('on');w.classList.remove('load');});
   v.addEventListener('timeupdate',function(){var d=isFinite(v.duration)?v.duration:300;tm.textContent=fmt(d-v.currentTime);});
 })();
 </script>
