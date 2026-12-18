@@ -1,4 +1,4 @@
-const V='beaty-v52';
+const V='beaty-v53';
 // len to, čo appka naozaj potrebuje na prvé spustenie; MP3 zvuky prírody sa uložia až pri prvom použití
 const F=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./audio/silence.wav','./img/figure.png','./fonts/cormorant-latin-400-normal.woff2','./fonts/cormorant-latin-500-normal.woff2','./fonts/cormorant-latin-400-italic.woff2','./fonts/inter-latin-400-normal.woff2','./fonts/inter-latin-500-normal.woff2','./fonts/cormorant-latin-ext-400-normal.woff2','./fonts/cormorant-latin-ext-500-normal.woff2','./fonts/cormorant-latin-ext-400-italic.woff2','./fonts/inter-latin-ext-400-normal.woff2','./fonts/inter-latin-ext-500-normal.woff2'];
 const NAV_TIMEOUT=4000;
@@ -19,6 +19,8 @@ async function rangeFromCache(req){
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   const u=new URL(req.url);if(u.origin!==location.origin)return;
+  // samostatné stránky (kniha, mini stránky) nechávame úplne na sieti
+  if(/^\/(book|528|calm)(\/|$)/.test(u.pathname))return;
   // zvuk (Range) ide vždy na sieť, aby prehrávač dostal 206; offline sa poskladá z cache
   if(req.headers.has('range')){e.respondWith(fetch(req).catch(()=>rangeFromCache(req)));return}
   const html=req.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html');
